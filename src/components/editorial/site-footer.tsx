@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useCurrentHost } from "@/lib/use-site-nav";
 import {
+  CONTACT_EMAIL,
   CORE_REPO_URL,
-  REGISTRY_RAW_URL,
-  REGISTRY_REPO_URL,
-  REGISTRY_SUBMIT_URL,
+  DISCORD_URL,
+  DISCUSSIONS_URL,
+  GITHUB_ORG_URL,
+  YOUTUBE_URL,
 } from "@/config/apps";
-import { resolveSiteHref, ROOT_DOMAIN, SITES, type SiteKey } from "@/lib/sites";
+import { resolveSiteHref, SITES, type SiteKey } from "@/lib/sites";
 import { LithoMark } from "./litho-mark";
 
 interface FooterLinkItem {
@@ -36,57 +38,89 @@ const FOOTER_COLUMNS: ReadonlyArray<{
   {
     title: "Templates",
     items: [
-      { label: "All Templates", site: "marketplace" },
-      { label: "UET Thesis & FYP", site: "marketplace", suffix: "#uet-thesis" },
+      { label: "All Categories", site: "marketplace" },
       {
-        label: "University Assignment",
+        label: "Academic & Thesis",
         site: "marketplace",
-        suffix: "#uni-assignment",
+        suffix: "?category=academic-thesis",
       },
-      { label: "Modern Technical Notes", site: "marketplace", suffix: "#modern-notes" },
-      { label: "Kids Physics Book", site: "marketplace", suffix: "#kids-physics" },
       {
-        label: "Submit a Template",
-        href: REGISTRY_SUBMIT_URL,
-        external: true,
+        label: "Assignment & Lab",
+        site: "marketplace",
+        suffix: "?category=assignment-lab",
+      },
+      {
+        label: "Notes & Study",
+        site: "marketplace",
+        suffix: "?category=notes-study",
+      },
+      {
+        label: "Book & Guide",
+        site: "marketplace",
+        suffix: "?category=book-guide",
+      },
+      {
+        label: "Paper & Journal",
+        site: "marketplace",
+        suffix: "?category=paper-journal",
+      },
+      {
+        label: "Presentation",
+        site: "marketplace",
+        suffix: "?category=presentation",
+      },
+      {
+        label: "Report & Proposal",
+        site: "marketplace",
+        suffix: "?category=report-proposal",
+      },
+      {
+        label: "Resume & CV",
+        site: "marketplace",
+        suffix: "?category=resume-cv",
       },
     ],
   },
   {
-    title: "Resources",
+    title: "Documentation",
     items: [
-      { label: "3-Tier Dialect Spec", site: "docs" },
-      { label: "Template Registry", href: REGISTRY_REPO_URL, external: true },
-      { label: "Raw registry.json", href: REGISTRY_RAW_URL, external: true },
-      {
-        label: "Manifest Schema",
-        href: `${REGISTRY_REPO_URL}/blob/main/schemas/manifest.schema.json`,
-        external: true,
-      },
-      {
-        label: "Submission Guide",
-        href: `${REGISTRY_REPO_URL}/blob/main/SUBMISSION.md`,
-        external: true,
-      },
+      { label: "Getting Started", site: "docs", suffix: "#getting-started" },
+      { label: "Authoring", site: "docs", suffix: "#authoring" },
+      { label: "Templates", site: "docs", suffix: "#templates" },
+      { label: "Compiler", site: "docs", suffix: "#compiler" },
+      { label: "CLI & Tooling", site: "docs", suffix: "#cli-tooling" },
+      { label: "Integrations", site: "docs", suffix: "#integrations" },
+      { label: "AI & Agents", site: "docs", suffix: "#ai-agents" },
+      { label: "Reference", site: "docs", suffix: "#reference" },
     ],
   },
   {
     title: "Community",
     items: [
       {
+        label: "GitHub Discussions",
+        href: DISCUSSIONS_URL,
+        external: true,
+      },
+      {
+        label: "Discord",
+        href: DISCORD_URL,
+        external: true,
+      },
+      {
+        label: "YouTube",
+        href: YOUTUBE_URL,
+        external: true,
+      },
+      {
         label: "Litho-MD on GitHub",
-        href: "https://github.com/Litho-MD",
+        href: GITHUB_ORG_URL,
         external: true,
       },
       { label: "Litho Core", href: CORE_REPO_URL, external: true },
       {
         label: "Report an Issue",
         href: `${CORE_REPO_URL}/issues`,
-        external: true,
-      },
-      {
-        label: "MIT License",
-        href: `${REGISTRY_REPO_URL}/blob/main/LICENSE`,
         external: true,
       },
     ],
@@ -121,10 +155,14 @@ export function SiteFooter() {
               </span>
             </div>
             <p className="mt-4 max-w-xs leading-relaxed text-muted">
-              Open-source, template-driven Markdown-to-LaTeX publishing with
-              lossless ISO 16684-1 XMP source recovery.
+              Template-driven Markdown-to-LaTeX publishing ecosystem with lossless PDF source recovery.
             </p>
-            <p className="hud-label mt-6 text-faint">{ROOT_DOMAIN}</p>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="hud-label mt-6 inline-block text-faint transition-colors hover:text-ink"
+            >
+              {CONTACT_EMAIL}
+            </a>
           </div>
 
           {FOOTER_COLUMNS.map((col) => (
@@ -166,10 +204,10 @@ export function SiteFooter() {
 
         <div className="flex flex-col items-start justify-between gap-2 border-t border-line bg-bg px-6 py-4 sm:flex-row sm:items-center md:px-10">
           <p className="hud-label text-faint">
-            © 2026 Litho-MD · Reproducible Technical Publishing
+            © 2026 Litho-MD
           </p>
           <p className="hud-label text-faint">
-            3-Tier Dialect · Declarative LaTeX · XMP Round-Trip
+            Free and open source
           </p>
         </div>
       </div>

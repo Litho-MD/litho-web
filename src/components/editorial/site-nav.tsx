@@ -6,12 +6,7 @@ import { ChevronDownIcon, MenuIcon, XIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useCurrentHost } from "@/lib/use-site-nav";
-import {
-  CORE_REPO_URL,
-  REGISTRY_RAW_URL,
-  REGISTRY_REPO_URL,
-  REGISTRY_SUBMIT_URL,
-} from "@/config/apps";
+import { GITHUB_ORG_URL } from "@/config/apps";
 import { resolveSiteHref, SITES, type SiteKey } from "@/lib/sites";
 import { LithoMark } from "./litho-mark";
 import { ThemeToggle } from "./theme-toggle";
@@ -56,36 +51,6 @@ const NAV_GROUPS: Record<string, NavGroup> = {
         label: "Documentation",
         description: "Dialect spec, schemas, and CLI reference",
         site: "docs",
-      },
-    ],
-  },
-  resources: {
-    id: "resources",
-    label: "Resources",
-    children: [
-      {
-        label: "Template Registry",
-        description: "GitHub repository and automated vetting workflows",
-        href: REGISTRY_REPO_URL,
-        external: true,
-      },
-      {
-        label: "Raw registry.json",
-        description: "Machine-readable JSON catalog feed",
-        href: REGISTRY_RAW_URL,
-        external: true,
-      },
-      {
-        label: "Submit a Template",
-        description: "Publish your template via GitHub issue form",
-        href: REGISTRY_SUBMIT_URL,
-        external: true,
-      },
-      {
-        label: "Litho CLI & Core",
-        description: "Python interpreter, binder, and Tectonic runner",
-        href: CORE_REPO_URL,
-        external: true,
       },
     ],
   },
@@ -293,18 +258,7 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
             <ul className="flex h-full flex-wrap items-stretch">
               {renderSiteNavLink("home", "Home")}
               {renderDropdown(NAV_GROUPS.workspace)}
-              {renderDropdown(NAV_GROUPS.resources)}
               {renderSiteNavLink("docs", "Docs")}
-              <li className="flex items-stretch">
-                <a
-                  href={REGISTRY_REPO_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={twMerge(linkWrap, "text-muted hover:text-ink")}
-                >
-                  <span className={pillBase}>Registry</span>
-                </a>
-              </li>
               {renderSiteNavLink(
                 "marketplace",
                 "Templates",
@@ -314,20 +268,11 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
           </nav>
         </div>
 
-        {/* Right: Submit, GitHub, ThemeToggle, Launch Editor CTA, Mobile Menu */}
+        {/* Right: GitHub, ThemeToggle, Open Editor CTA, Mobile Menu */}
         <div className="flex shrink-0 items-stretch">
           <div className="hidden items-stretch md:flex">
             <a
-              href={REGISTRY_SUBMIT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={twMerge(linkWrap, "text-muted hover:text-ink")}
-            >
-              <span className={pillBase}>Submit</span>
-            </a>
-
-            <a
-              href={CORE_REPO_URL}
+              href={GITHUB_ORG_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Litho on GitHub"
@@ -396,20 +341,8 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
               { label: "Templates", ...marketplaceLink },
               { label: "Docs", ...docsLink },
               {
-                label: "Template Registry",
-                href: REGISTRY_REPO_URL,
-                external: true,
-                newTab: true,
-              },
-              {
-                label: "Submit a Template",
-                href: REGISTRY_SUBMIT_URL,
-                external: true,
-                newTab: true,
-              },
-              {
                 label: "GitHub",
-                href: CORE_REPO_URL,
+                href: GITHUB_ORG_URL,
                 external: true,
                 newTab: true,
               },

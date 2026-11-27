@@ -18,28 +18,28 @@ import {
   PenToolIcon,
   ShieldCheckIcon,
   TerminalIcon,
-  UploadIcon,
   type LucideIcon,
 } from "lucide-react";
+import { type ComponentType } from "react";
 import Link from "next/link";
 import { twMerge } from "tailwind-merge";
 import {
   ActionLink,
+  AssignmentCategoryPreview,
+  BookCategoryPreview,
+  type CategoryPreviewProps,
   ChoreoSection,
   HeroCanvas,
   HeroWordmark,
+  NotesCategoryPreview,
   ScrollChoreo,
   SiteFooter,
   SiteNav,
+  ThesisCategoryPreview,
 } from "@/components/editorial";
 import { DynamicIcon } from "@/components/ui";
 import { useCurrentHost } from "@/lib/use-site-nav";
-import {
-  CORE_REPO_URL,
-  REGISTRY_RAW_URL,
-  REGISTRY_REPO_URL,
-  REGISTRY_SUBMIT_URL,
-} from "@/config/apps";
+import { CORE_REPO_URL, GITHUB_ORG_URL } from "@/config/apps";
 import { resolveSiteHref, SITES, type SiteKey } from "@/lib/sites";
 
 interface DockApp {
@@ -75,11 +75,12 @@ const ECOSYSTEM_DOCK: DockApp[] = [
     site: "docs",
   },
   {
-    id: "registry",
-    label: "Registry",
+    id: "dialect",
+    label: "3-Tier Spec",
     appClass: "app-registry",
-    icon: DatabaseIcon,
-    href: REGISTRY_REPO_URL,
+    icon: FileCode2Icon,
+    site: "docs",
+    suffix: "#dialect",
   },
   {
     id: "extractor",
@@ -113,87 +114,89 @@ const ECOSYSTEM_DOCK: DockApp[] = [
   },
 ];
 
-interface TemplateShowcase {
+interface CategoryShowcase {
   number: string;
   id: string;
   appClass: string;
-  category: string;
+  eyebrow: string;
   titlePrefix: string;
   titleAccent: string;
   description: string;
-  previewSrc: string;
-  previewAlt: string;
+  Preview: ComponentType<CategoryPreviewProps>;
   icon: LucideIcon;
   accentTags: string[];
   metaTags: string[];
-  anchor: string;
+  query: string;
 }
 
-const TEMPLATE_LINEUP: TemplateShowcase[] = [
+const FEATURED_CATEGORIES: CategoryShowcase[] = [
   {
     number: "01",
-    id: "io.github.litho-md.template-uet-thesis",
+    id: "academic-thesis",
     appClass: "app-thesis",
-    category: "Thesis & FYP",
-    titlePrefix: "UET ",
+    eyebrow: "Dissertations & FYP",
+    titlePrefix: "Academic & ",
     titleAccent: "Thesis",
     description:
-      "Official book-class thesis and FYP report with title page, TOC/LOF/LOT, certification, and appendices.",
-    previewSrc: "/images/templates/uet-thesis.png",
-    previewAlt: "Rendered page 1 of the UET Thesis & FYP Document template",
+      "Book-class theses, final-year project reports, certification pages, TOC/LOF/LOT, citations, and structured appendices.",
+    Preview: ThesisCategoryPreview,
     icon: GraduationCapIcon,
-    accentTags: ["Verified", "v1.0.0"],
-    metaTags: ["manifest.json", "schema.json", "Tectonic", "XMP"],
-    anchor: "#uet-thesis",
+    accentTags: ["Book Class", "TOC / LOF"],
+    metaTags: ["Citations", "Appendices", "Tectonic", "XMP"],
+    query: "?category=academic-thesis",
   },
   {
     number: "02",
-    id: "io.github.litho-md.template-uni-assignment",
+    id: "assignment-lab",
     appClass: "app-assignment",
-    category: "Coursework & Lab",
-    titlePrefix: "Uni ",
-    titleAccent: "Assignment",
+    eyebrow: "Coursework & Labs",
+    titlePrefix: "Assignment & ",
+    titleAccent: "Lab",
     description:
-      "Clean coursework cover, Submitted By/To table, numbered question cards, alerts, and syntax-highlighted code.",
-    previewSrc: "/images/templates/uni-assignment.png",
-    previewAlt: "Rendered page 1 of the University Assignment & Lab Report template",
+      "Clean coursework covers, submission metadata tables, numbered question cards, callouts, and syntax-highlighted code.",
+    Preview: AssignmentCategoryPreview,
     icon: ClipboardListIcon,
-    accentTags: ["Verified", "v1.0.0"],
-    metaTags: ["manifest.json", "schema.json", "Tectonic", "XMP"],
-    anchor: "#uni-assignment",
+    accentTags: ["Cover Sheet", "Problem Sets"],
+    metaTags: ["Code Blocks", "Tables", "Tectonic", "XMP"],
+    query: "?category=assignment-lab",
   },
   {
     number: "03",
-    id: "io.github.litho-md.template-modern-notes",
+    id: "notes-study",
     appClass: "app-notes",
-    category: "Study Guide",
-    titlePrefix: "Modern ",
-    titleAccent: "Notes",
+    eyebrow: "Technical Guides",
+    titlePrefix: "Notes & ",
+    titleAccent: "Study",
     description:
-      "Shadowed title card, GitHub alerts, keycaps, 3-state task lists, definition lists, and rounded code blocks.",
-    previewSrc: "/images/templates/modern-notes.png",
-    previewAlt: "Rendered page 1 of the Modern Technical Notes & Study Guide template",
+      "Lecture notes, cheat sheets, and study guides featuring alerts, keycaps, 3-state checklists, and definition lists.",
+    Preview: NotesCategoryPreview,
     icon: NotebookTextIcon,
-    accentTags: ["Verified", "v1.0.0"],
-    metaTags: ["manifest.json", "schema.json", "Tectonic", "XMP"],
-    anchor: "#modern-notes",
+    accentTags: ["Cheat Sheets", "Keycaps"],
+    metaTags: ["Alerts", "Checklists", "Definitions", "XMP"],
+    query: "?category=notes-study",
   },
   {
     number: "04",
-    id: "io.github.litho-md.template-kids-physics-book",
+    id: "book-guide",
     appClass: "app-physics",
-    category: "Illustrated Book",
-    titlePrefix: "Kids ",
-    titleAccent: "Physics",
+    eyebrow: "Long-Form & Illustrated",
+    titlePrefix: "Book & ",
+    titleAccent: "Guide",
     description:
-      "Playful illustrated book layout with vector TikZ atom cover art, experiments, fun facts, and mini quizzes.",
-    previewSrc: "/images/templates/kids-physics-book.png",
-    previewAlt: "Rendered page 1 of the Children's Physics Book template",
+      "Multi-chapter handbooks, documentation books, and illustrated editions with vector TikZ artwork and callout panels.",
+    Preview: BookCategoryPreview,
     icon: AtomIcon,
-    accentTags: ["Verified", "v1.0.0"],
-    metaTags: ["manifest.json", "schema.json", "TikZ", "XMP"],
-    anchor: "#kids-physics",
+    accentTags: ["Multi-Chapter", "TikZ Art"],
+    metaTags: ["Handbooks", "Callouts", "Vector", "XMP"],
+    query: "?category=book-guide",
   },
+];
+
+const MORE_CATEGORIES: ReadonlyArray<{ label: string; query: string }> = [
+  { label: "Paper & Journal", query: "?category=paper-journal" },
+  { label: "Presentation", query: "?category=presentation" },
+  { label: "Report & Proposal", query: "?category=report-proposal" },
+  { label: "Resume & CV", query: "?category=resume-cv" },
 ];
 
 interface PrincipleItem {
@@ -332,22 +335,6 @@ export function LandingPage() {
                         Explore Templates
                       </ActionLink>
                     </div>
-                    <div className="flex flex-col items-center gap-2">
-                      <span
-                        aria-hidden="true"
-                        className="hud-label min-h-4 text-faint"
-                      >
-                        &nbsp;
-                      </span>
-                      <a
-                        href={REGISTRY_RAW_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-muted underline decoration-line-strong underline-offset-4 hover:text-ink"
-                      >
-                        Inspect the raw registry.json feed
-                      </a>
-                    </div>
                   </div>
                 </div>
 
@@ -427,17 +414,12 @@ export function LandingPage() {
                       <PenToolIcon className="h-4 w-4" />
                       Launch Editor
                     </ActionLink>
-                    <ActionLink
-                      href={REGISTRY_SUBMIT_URL}
-                      external
-                      variant="outline"
-                      size="lg"
-                    >
-                      <UploadIcon className="h-4 w-4" />
-                      Submit a Template
+                    <ActionLink site="marketplace" variant="outline" size="lg">
+                      <LayoutGridIcon className="h-4 w-4" />
+                      Explore Templates
                     </ActionLink>
                     <ActionLink
-                      href="https://github.com/Litho-MD"
+                      href={GITHUB_ORG_URL}
                       external
                       variant="outline"
                       size="lg"
@@ -511,20 +493,20 @@ export function LandingPage() {
           </div>
         </ChoreoSection>
 
-        {/* ======================== 02 / TEMPLATE LINEUP ======================== */}
+        {/* ======================== 02 / TEMPLATE CATEGORIES ======================== */}
         <ChoreoSection
           id="lineup"
-          rulerLabel="Templates"
+          rulerLabel="Categories"
           number="02"
-          eyebrow="The Templates"
-          tagline="Pick a declarative template to explore"
+          eyebrow="Template Categories"
+          tagline="Browse declarative LaTeX layouts by category"
         >
           <div
             data-reveal-group="true"
             className="grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-4"
           >
-            {TEMPLATE_LINEUP.map((tpl) => {
-              const target = resolveLink("marketplace", tpl.anchor);
+            {FEATURED_CATEGORIES.map((cat) => {
+              const target = resolveLink("marketplace", cat.query);
 
               const cardContent = (
                 <>
@@ -533,49 +515,42 @@ export function LandingPage() {
                     className="absolute inset-x-0 top-0 z-10 h-0.5 origin-left scale-x-0 bg-(--app) transition-transform duration-300 group-hover:scale-x-100"
                   />
 
-                  {/* Top index & category bar */}
+                  {/* Top index & category eyebrow bar */}
                   <div className="flex items-center justify-between gap-4 border-b border-line px-6 py-3">
                     <span className="hud-label bg-(--app) px-2 py-1 font-bold text-black">
-                      {tpl.number}
+                      {cat.number}
                     </span>
                     <p className="hud-label truncate text-faint">
-                      {tpl.category}
+                      {cat.eyebrow}
                     </p>
                   </div>
 
-                  {/* Real rendered template page-1 preview */}
-                  <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-sunken">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={tpl.previewSrc}
-                      alt={tpl.previewAlt}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    />
+                  {/* Architectural layout blueprint schematic for this category */}
+                  <div className="bg-dots relative aspect-[16/10] overflow-hidden border-b border-line">
+                    <cat.Preview className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
                   </div>
 
                   {/* Card body with floating icon badge, split-color title, and spec chips */}
                   <div className="flex flex-1 flex-col px-6 pb-6 md:px-7 md:pb-7">
                     <span className="relative -mt-7 flex h-14 w-14 shrink-0 items-center justify-center border border-line bg-bg-raised text-(--app-ink) shadow-[0_6px_14px_rgba(0,0,0,0.22)] transition-transform duration-300 ease-out group-hover:-translate-y-1">
-                      <DynamicIcon icon={tpl.icon} className="h-6 w-6" />
+                      <DynamicIcon icon={cat.icon} className="h-6 w-6" />
                     </span>
 
                     <h3 className="mt-4 leading-none">
                       <span className="font-display text-2xl font-medium tracking-[-0.03em] text-ink-strong sm:text-3xl">
-                        {tpl.titlePrefix}
+                        {cat.titlePrefix}
                         <span className="text-(--app-ink)">
-                          {tpl.titleAccent}
+                          {cat.titleAccent}
                         </span>
                       </span>
                     </h3>
 
                     <p className="mt-3 text-sm leading-relaxed text-muted">
-                      {tpl.description}
+                      {cat.description}
                     </p>
 
                     <div className="mt-6 flex flex-wrap gap-1.5">
-                      {tpl.accentTags.map((tag) => (
+                      {cat.accentTags.map((tag) => (
                         <span
                           key={tag}
                           className="flex w-fit items-center rounded-none border border-line bg-bg-sunken px-1.5 py-px font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-(--app-ink)"
@@ -583,7 +558,7 @@ export function LandingPage() {
                           {tag}
                         </span>
                       ))}
-                      {tpl.metaTags.map((tag) => (
+                      {cat.metaTags.map((tag) => (
                         <span
                           key={tag}
                           className="flex w-fit items-center rounded-none border border-line bg-bg-sunken px-1.5 py-px font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-muted"
@@ -594,8 +569,8 @@ export function LandingPage() {
                     </div>
 
                     <span className="hud-label mt-auto flex items-center gap-1.5 pt-6 text-muted transition-colors group-hover:text-ink">
-                      Explore {tpl.titlePrefix}
-                      {tpl.titleAccent}
+                      Browse {cat.titlePrefix}
+                      {cat.titleAccent}
                       <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </span>
                   </div>
@@ -604,12 +579,12 @@ export function LandingPage() {
 
               const cardClass = twMerge(
                 "group relative flex h-full flex-col bg-bg",
-                tpl.appClass,
+                cat.appClass,
               );
 
               return target.external ? (
                 <a
-                  key={tpl.id}
+                  key={cat.id}
                   href={target.href}
                   data-reveal="true"
                   className={cardClass}
@@ -618,7 +593,7 @@ export function LandingPage() {
                 </a>
               ) : (
                 <Link
-                  key={tpl.id}
+                  key={cat.id}
                   href={target.href}
                   data-reveal="true"
                   className={cardClass}
@@ -627,6 +602,35 @@ export function LandingPage() {
                 </Link>
               );
             })}
+          </div>
+
+          {/* Remaining marketplace categories strip */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line bg-bg-raised px-6 py-4 md:px-8">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="hud-label mr-2 text-faint">More categories</span>
+              {MORE_CATEGORIES.map((item) => {
+                const target = resolveLink("marketplace", item.query);
+                const chipClass =
+                  "border border-line bg-bg px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-muted transition-colors hover:border-line-strong hover:bg-invert-bg hover:text-invert-fg";
+                return target.external ? (
+                  <a key={item.label} href={target.href} className={chipClass}>
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.label}
+                    href={target.href}
+                    className={chipClass}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+            <ActionLink site="marketplace" variant="ghost" size="sm">
+              All Categories
+              <ArrowRightIcon className="h-3.5 w-3.5" />
+            </ActionLink>
           </div>
         </ChoreoSection>
 
@@ -737,18 +741,13 @@ export function LandingPage() {
               Publish it <span className="text-accent-ink">with Litho</span>.
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              Templates, schemas, security baselines, and the compiler pipeline
-              all live in the open on GitHub.
+              Write in plain Markdown, compile with declarative LaTeX templates,
+              and recover your exact source from any Litho PDF.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-              <ActionLink
-                href={REGISTRY_SUBMIT_URL}
-                external
-                variant="primary"
-                size="lg"
-              >
-                <UploadIcon className="h-4 w-4" />
-                Submit a Template
+              <ActionLink site="editor" variant="primary" size="lg">
+                <PenToolIcon className="h-4 w-4" />
+                Open Web Editor
               </ActionLink>
               <ActionLink
                 href={CORE_REPO_URL}

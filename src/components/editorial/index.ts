@@ -1,5 +1,17 @@
 export { ActionLink, type ActionLinkProps, type ActionSize, type ActionVariant } from "./action-link";
+export {
+  AssignmentCategoryPreview,
+  BookCategoryPreview,
+  type CategoryPreviewProps,
+  NotesCategoryPreview,
+  ThesisCategoryPreview,
+} from "./category-previews";
 export { ChoreoSection, type ChoreoSectionProps } from "./choreo-section";
+export {
+  ComingSoonView,
+  type ComingSoonAction,
+  type ComingSoonViewProps,
+} from "./coming-soon";
 export {
   AccordionWaveIcon,
   ArchSweepIcon,
