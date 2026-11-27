@@ -26,7 +26,7 @@ const TIERS = [
 ];
 
 export default function DocsPage() {
-  const appSite = SITES.find((s) => s.key === "app")!;
+  const editorSite = SITES.find((s) => s.key === "editor")!;
   const marketplaceSite = SITES.find((s) => s.key === "marketplace")!;
 
   return (
@@ -97,10 +97,10 @@ export default function DocsPage() {
               Browse Templates →
             </SiteLink>
             <SiteLink
-              site={appSite}
+              site={editorSite}
               className="rounded-lg border border-border px-4 py-2 text-sm font-medium hover:bg-surface"
             >
-              Try in Web App
+              Try in Editor
             </SiteLink>
           </div>
         </article>

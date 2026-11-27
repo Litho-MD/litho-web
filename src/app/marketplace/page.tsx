@@ -35,7 +35,7 @@ const TEMPLATES = [
 ];
 
 export default function MarketplacePage() {
-  const appSite = SITES.find((s) => s.key === "app")!;
+  const editorSite = SITES.find((s) => s.key === "editor")!;
   const docsSite = SITES.find((s) => s.key === "docs")!;
 
   return (
@@ -85,10 +85,10 @@ export default function MarketplacePage() {
               </div>
               <div className="mt-6 flex items-center gap-3">
                 <SiteLink
-                  site={appSite}
+                  site={editorSite}
                   className="rounded-lg bg-foreground px-3.5 py-1.5 text-xs font-medium text-background transition-opacity hover:opacity-90"
                 >
-                  Use in App
+                  Open in Editor
                 </SiteLink>
                 <SiteLink
                   site={docsSite}

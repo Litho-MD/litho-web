@@ -19,7 +19,7 @@ $$
 
 export default function HomePage() {
   const docsSite = SITES.find((s) => s.key === "docs")!;
-  const appSite = SITES.find((s) => s.key === "app")!;
+  const editorSite = SITES.find((s) => s.key === "editor")!;
   const subSites = SITES.filter((s) => s.key !== "home");
 
   return (
@@ -40,10 +40,10 @@ export default function HomePage() {
           </p>
           <div className="flex flex-wrap gap-3">
             <SiteLink
-              site={appSite}
+              site={editorSite}
               className="rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
             >
-              Open Web App
+              Open Editor
             </SiteLink>
             <SiteLink
               site={docsSite}

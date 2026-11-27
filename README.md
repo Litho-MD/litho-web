@@ -6,7 +6,7 @@ Unified Next.js 16 web application for **Litho** serving four domains from one V
 | :--- | :--- | :--- |
 | `lithomd.tech` | `/` | Home & overview |
 | `docs.lithomd.tech` | `/docs` | Documentation |
-| `app.lithomd.tech` | `/app` | Web converter & XMP source extractor |
+| `editor.lithomd.tech` | `/editor` | Web editor & XMP source extractor |
 | `marketplace.lithomd.tech` | `/marketplace` | Template catalog |
 
 ## Development
@@ -16,7 +16,7 @@ pnpm install
 pnpm dev
 ```
 
-Visit `http://localhost:3000` (path links `/docs`, `/app`, `/marketplace` work automatically), or test subdomain routing locally via `http://docs.localhost:3000`, `http://app.localhost:3000`, and `http://marketplace.localhost:3000`.
+Visit `http://localhost:3000` (path links `/docs`, `/editor`, `/marketplace` work automatically), or test subdomain routing locally via `http://docs.localhost:3000`, `http://editor.localhost:3000`, and `http://marketplace.localhost:3000`.
 
 ## Vercel Deployment
 
@@ -24,6 +24,6 @@ Visit `http://localhost:3000` (path links `/docs`, `/app`, `/marketplace` work a
 2. Add all four domains in **Settings → Domains**:
    - `lithomd.tech` (and `www.lithomd.tech`, redirected 308 → apex)
    - `docs.lithomd.tech`
-   - `app.lithomd.tech`
+   - `editor.lithomd.tech`
    - `marketplace.lithomd.tech`
 3. Optional env var: `NEXT_PUBLIC_ROOT_DOMAIN=lithomd.tech` (default).

@@ -3,7 +3,7 @@ import { SiteLink, SiteShell } from "@/components/site-shell";
 import { SITES } from "@/lib/sites";
 
 export const metadata: Metadata = {
-  title: "Web App",
+  title: "Editor",
   description: "Compile 3-tier Litho Markdown to PDF or extract source from any Litho PDF.",
 };
 
@@ -19,20 +19,20 @@ title: "Sample Litho Document"
 
 Press [[Ctrl+Enter]] to compile.`;
 
-export default function AppPage() {
+export default function EditorPage() {
   const marketplaceSite = SITES.find((s) => s.key === "marketplace")!;
   const docsSite = SITES.find((s) => s.key === "docs")!;
 
   return (
-    <SiteShell active="app">
+    <SiteShell active="editor">
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs text-accent">
-              app.lithomd.tech · Sample Workspace
+              editor.lithomd.tech · Sample Workspace
             </p>
             <h1 className="mt-1 text-3xl font-bold tracking-tight">
-              Litho Web Converter
+              Litho Editor
             </h1>
           </div>
           <div className="flex flex-wrap items-center gap-2">

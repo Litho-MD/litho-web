@@ -1,4 +1,4 @@
-export type SiteKey = "home" | "docs" | "app" | "marketplace";
+export type SiteKey = "home" | "docs" | "editor" | "marketplace";
 
 export interface SiteMeta {
   key: SiteKey;
@@ -27,10 +27,10 @@ export const SITES: readonly SiteMeta[] = [
     tagline: "Dialect specification, CLI reference, and template authoring",
   },
   {
-    key: "app",
-    label: "App",
-    subdomain: "app",
-    path: "/app",
+    key: "editor",
+    label: "Editor",
+    subdomain: "editor",
+    path: "/editor",
     tagline: "Browser editor, live PDF compiler, and XMP source extractor",
   },
   {
@@ -54,7 +54,7 @@ export function siteDomain(site: SiteMeta): string {
 
 /**
  * Resolve a link target that uses real subdomains on `*.lithomd.tech` (or `*.localhost`)
- * and path-based routes (`/docs`, `/app`, `/marketplace`) on plain `localhost` or Vercel previews.
+ * and path-based routes (`/docs`, `/editor`, `/marketplace`) on plain `localhost` or Vercel previews.
  */
 export function resolveSiteHref(
   site: SiteMeta,
