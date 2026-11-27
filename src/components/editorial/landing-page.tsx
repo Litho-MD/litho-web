@@ -28,6 +28,7 @@ import {
   ChoreoSection,
   HeroCanvas,
   HeroWordmark,
+  ScrollChoreo,
   SiteFooter,
   SiteNav,
 } from "@/components/editorial";
@@ -764,6 +765,7 @@ export function LandingPage() {
       </main>
 
       <SiteFooter />
+      <ScrollChoreo />
     </>
   );
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SiteFooter, SiteNav } from "@/components/editorial";
+import { ScrollChoreo, SiteFooter, SiteNav } from "@/components/editorial";
 import { useCurrentHost } from "@/lib/use-site-nav";
 import { resolveSiteHref, type SiteKey, type SiteMeta } from "@/lib/sites";
 
@@ -53,6 +53,7 @@ export function SiteShell({
         {children}
       </main>
       <SiteFooter />
+      <ScrollChoreo />
     </div>
   );
 }

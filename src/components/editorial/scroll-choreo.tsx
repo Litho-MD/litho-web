@@ -8,6 +8,10 @@ import { useEffect } from "react";
  * - Draws hairline section rules left-to-right ([data-draw-rule])
  * - Pops corner registration ticks ([data-draw-tick])
  * - Fades & unblurs sticky eyebrows and staggered [data-reveal] groups
+ *
+ * Mount inside the hydrated page/shell component (not as a sibling of `{children}`
+ * in RootLayout) so it never mutates `[data-reveal]` attributes before selective
+ * hydration of the route segment completes.
  */
 export function ScrollChoreo() {
   const pathname = usePathname();
@@ -51,6 +55,7 @@ export function ScrollChoreo() {
     // Apply horizontal left-to-right stagger inside [data-reveal-group] containers
     const groups = document.querySelectorAll<HTMLElement>("[data-reveal-group]");
     const timers: number[] = [];
+    const delayedEls: HTMLElement[] = [];
 
     groups.forEach((group) => {
       const children = Array.from(
@@ -61,6 +66,7 @@ export function ScrollChoreo() {
       if (group.closest("#hero")) {
         children.forEach((el, idx) => {
           el.style.transitionDelay = `${idx * 75}ms`;
+          delayedEls.push(el);
           const timer = window.setTimeout(() => {
             el.setAttribute("data-revealed", "true");
           }, 40 + idx * 75);
@@ -77,6 +83,7 @@ export function ScrollChoreo() {
             ? Math.max(0, Math.min(1, (rect.left - groupRect.left) / groupRect.width))
             : (idx % 4) * 0.25;
         el.style.transitionDelay = `${Math.round(frac * 180)}ms`;
+        delayedEls.push(el);
         revealObserver.observe(el);
       });
     });
@@ -90,6 +97,9 @@ export function ScrollChoreo() {
       choreoObserver.disconnect();
       revealObserver.disconnect();
       timers.forEach((id) => window.clearTimeout(id));
+      delayedEls.forEach((el) => {
+        el.style.transitionDelay = "";
+      });
       root.removeAttribute("data-choreo-ready");
     };
   }, [pathname]);

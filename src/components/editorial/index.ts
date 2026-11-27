@@ -1,5 +1,24 @@
 export { ActionLink, type ActionLinkProps, type ActionSize, type ActionVariant } from "./action-link";
 export { ChoreoSection, type ChoreoSectionProps } from "./choreo-section";
+export {
+  AccordionWaveIcon,
+  ArchSweepIcon,
+  ChamferBeltIcon,
+  ColonnadeScrollIcon,
+  CrescentStreamIcon,
+  EqualizerBarsIcon,
+  type FeatureIconProps,
+  HourglassLensIcon,
+  LatexIrisIcon,
+  MarchingBarsIcon,
+  McpConveyorIcon,
+  PinwheelIcon,
+  ReusableAsteriskIcon,
+  SchemaArrowsIcon,
+  StarburstIcon,
+  ThreeTierFlowIcon,
+  XmpInfinityIcon,
+} from "./feature-icons";
 export { HeroCanvas } from "./hero-canvas";
 export { HeroWordmark } from "./hero-wordmark";
 export { LandingPage } from "./landing-page";

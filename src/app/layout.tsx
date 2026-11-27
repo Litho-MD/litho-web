@@ -7,7 +7,6 @@ import {
 } from "next/font/google";
 import {
   RulerScrollbar,
-  ScrollChoreo,
   SmoothScroll,
 } from "@/components/editorial";
 import { Toaster } from "@/components/ui";
@@ -71,7 +70,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll>
           {children}
           <RulerScrollbar />
-          <ScrollChoreo />
           <Toaster offsetTop={64} offsetRight={72} zIndex={9999} />
         </SmoothScroll>
       </body>
