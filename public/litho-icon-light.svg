@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Litho logo (light)">
+  <defs>
+    <linearGradient id="litho-light-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#ECE7DC"/>
+    </linearGradient>
+    <linearGradient id="litho-vermilion-l" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E65232"/>
+      <stop offset="100%" stop-color="#CC391B"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#litho-light-bg)"/>
+  <rect x="17.5" y="17.5" width="477" height="477" rx="106.5" fill="none" stroke="#14161A" stroke-opacity="0.12" stroke-width="3"/>
+  <rect x="138" y="116" width="86" height="80" rx="8" fill="url(#litho-vermilion-l)"/>
+  <rect x="138" y="214" width="86" height="80" rx="8" fill="#14161A"/>
+  <path d="M 146 312 H 342 L 384 354 V 388 A 8 8 0 0 1 376 396 H 146 A 8 8 0 0 1 138 388 V 320 A 8 8 0 0 1 146 312 Z" fill="#14161A"/>
+</svg>

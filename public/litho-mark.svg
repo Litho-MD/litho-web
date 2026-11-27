@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 312" width="280" height="312" role="img" aria-label="Litho mark">
+  <rect x="16" y="16" width="86" height="80" rx="8" fill="#E04F33"/>
+  <rect x="16" y="114" width="86" height="80" rx="8" fill="#14161A"/>
+  <path d="M 24 212 H 220 L 262 254 V 288 A 8 8 0 0 1 254 296 H 24 A 8 8 0 0 1 16 288 V 220 A 8 8 0 0 1 24 212 Z" fill="#14161A"/>
+</svg>

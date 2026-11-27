@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Litho logo">
+  <defs>
+    <linearGradient id="litho-dark-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E2128"/>
+      <stop offset="100%" stop-color="#111317"/>
+    </linearGradient>
+    <linearGradient id="litho-vermilion" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EE5B3B"/>
+      <stop offset="100%" stop-color="#D43F20"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#litho-dark-bg)"/>
+  <rect x="17.5" y="17.5" width="477" height="477" rx="106.5" fill="none" stroke="#F6F4EE" stroke-opacity="0.1" stroke-width="3"/>
+  <!-- Tier 1: registration ink block -->
+  <rect x="138" y="116" width="86" height="80" rx="8" fill="url(#litho-vermilion)"/>
+  <!-- Tier 2: technical extensions slab -->
+  <rect x="138" y="214" width="86" height="80" rx="8" fill="#F6F4EE"/>
+  <!-- Tier 3: template base slab with 45-degree chiseled page bevel -->
+  <path d="M 146 312 H 342 L 384 354 V 388 A 8 8 0 0 1 376 396 H 146 A 8 8 0 0 1 138 388 V 320 A 8 8 0 0 1 146 312 Z" fill="#F6F4EE"/>
+</svg>

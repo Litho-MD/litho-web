@@ -1,0 +1,29 @@
+# litho-web
+
+Unified Next.js 16 web application for **Litho** serving four domains from one Vercel project via hostname routing (`src/proxy.ts`):
+
+| Domain | Internal Route | Role |
+| :--- | :--- | :--- |
+| `lithomd.tech` | `/` | Home & overview |
+| `docs.lithomd.tech` | `/docs` | Documentation |
+| `app.lithomd.tech` | `/app` | Web converter & XMP source extractor |
+| `marketplace.lithomd.tech` | `/marketplace` | Template catalog |
+
+## Development
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Visit `http://localhost:3000` (path links `/docs`, `/app`, `/marketplace` work automatically), or test subdomain routing locally via `http://docs.localhost:3000`, `http://app.localhost:3000`, and `http://marketplace.localhost:3000`.
+
+## Vercel Deployment
+
+1. Import `Litho-MD/litho-web` as a single Vercel project (default Next.js + `pnpm` settings).
+2. Add all four domains in **Settings → Domains**:
+   - `lithomd.tech` (and `www.lithomd.tech`, redirected 308 → apex)
+   - `docs.lithomd.tech`
+   - `app.lithomd.tech`
+   - `marketplace.lithomd.tech`
+3. Optional env var: `NEXT_PUBLIC_ROOT_DOMAIN=lithomd.tech` (default).
