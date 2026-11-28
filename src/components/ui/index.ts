@@ -64,6 +64,12 @@ export {
   type MenuIconSelectorProps,
 } from "./menu-icon-selector";
 export { Kbd, KbdBindings } from "./kbd";
-export { LoadingSpinner, LoadingDots, LoadingBar, Shimmer } from "./loading";
+export {
+  LoadingSpinner,
+  LoadingDots,
+  LoadingBar,
+  Shimmer,
+  PageLoading,
+} from "./loading";
 export { Toaster, toast, dismissToast, type ToastItem, type ToastTone } from "./toaster";
 export { SectionFrame, EmptyState, ScrollArea } from "./panel";

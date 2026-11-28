@@ -71,3 +71,55 @@ export function Shimmer({ className }: { className?: string }) {
     />
   );
 }
+
+export function PageLoading({
+  label = "Loading…",
+  className,
+}: {
+  label?: string;
+  className?: string;
+}) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className={twMerge(
+        "relative mx-auto flex w-full max-w-[1280px] flex-1 flex-col items-center justify-center border-x border-line bg-bg px-6 py-24 md:px-10",
+        className,
+      )}
+    >
+      <span
+        aria-hidden="true"
+        className="tick tick-half z-20 -top-[6px] -left-[6px]"
+      />
+      <span
+        aria-hidden="true"
+        className="tick tick-half z-20 -top-[6px] -right-[6px]"
+      />
+
+      {/* Indeterminate hairline sweep along the top rule */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] overflow-hidden bg-line/40"
+      >
+        <div className="animate-loading-sweep h-full w-1/3 bg-accent" />
+      </div>
+
+      {/* Minimal 3-square Litho pulse + label */}
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className="flex items-center gap-1">
+          <span className="animate-loading-step h-1.5 w-1.5 bg-accent" />
+          <span
+            className="animate-loading-step h-1.5 w-1.5 bg-ink"
+            style={{ animationDelay: "160ms" }}
+          />
+          <span
+            className="animate-loading-step h-1.5 w-1.5 bg-ink"
+            style={{ animationDelay: "320ms" }}
+          />
+        </span>
+        <p className="hud-label text-muted">{label}</p>
+      </div>
+    </div>
+  );
+}

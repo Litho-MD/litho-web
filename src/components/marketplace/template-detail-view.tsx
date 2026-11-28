@@ -95,14 +95,6 @@ export function TemplateDetailView({
         <div className="relative mx-auto flex min-h-11 max-w-[1280px] flex-wrap items-center justify-between gap-4 border-x border-line px-6 py-2.5 md:px-10">
           <span
             aria-hidden="true"
-            className="tick tick-half z-20 -top-[6px] -left-[6px]"
-          />
-          <span
-            aria-hidden="true"
-            className="tick tick-half z-20 -top-[6px] -right-[6px]"
-          />
-          <span
-            aria-hidden="true"
             className="tick z-20 -bottom-[6px] -left-[6px]"
           />
           <span
@@ -132,10 +124,9 @@ export function TemplateDetailView({
         </div>
       </div>
 
-      {/* Main 2-column shell (Content | Compact Right Rail) */}
-      <div className="mx-auto max-w-[1280px] border-x border-line">
-        {/* Band 1: Overview Hero & Metadata share one grid row so action bar + bottom border align cleanly */}
-        <div className="relative grid border-b border-line lg:grid-cols-[minmax(0,1fr)_280px]">
+      {/* Band 1: Overview Hero & Metadata (full-bleed bottom rule connecting registration ticks across the page) */}
+      <div className="border-b border-line">
+        <div className="relative mx-auto grid max-w-[1280px] border-x border-line lg:grid-cols-[minmax(0,1fr)_280px]">
           <span
             aria-hidden="true"
             className="tick z-20 -bottom-[6px] -left-[6px]"
@@ -294,9 +285,10 @@ export function TemplateDetailView({
             </div>
           </aside>
         </div>
+      </div>
 
-        {/* Band 2: Main documentation sections + embedded footer | Sticky TOC & Related Rail */}
-        <div className="grid lg:grid-cols-[minmax(0,1fr)_280px]">
+      {/* Band 2: Main documentation sections + embedded footer | Sticky TOC & Related Rail */}
+      <div className="mx-auto grid max-w-[1280px] border-x border-line lg:grid-cols-[minmax(0,1fr)_280px]">
           <div className="flex min-w-0 flex-col">
 
           {/* Install */}
@@ -365,7 +357,9 @@ export function TemplateDetailView({
             className="scroll-mt-16 border-b border-line px-6 py-8 md:px-10"
           >
             <h2 className="font-display text-xl font-medium tracking-[-0.02em] text-ink-strong">
-              Schema & Shortcodes
+              {template.shortcodes.length > 0
+                ? "Schema & Shortcodes"
+                : "Schema & Packages"}
             </h2>
 
             {/* Frontmatter fields */}
@@ -412,7 +406,7 @@ export function TemplateDetailView({
                     </tbody>
                   </table>
                 </div>
-              ) : (
+              ) : template.fields.length > 0 ? (
                 <div className="flex flex-wrap gap-1.5 border border-line bg-bg-raised p-3.5">
                   {template.fields.map((field) => (
                     <code
@@ -423,6 +417,14 @@ export function TemplateDetailView({
                     </code>
                   ))}
                 </div>
+              ) : (
+                <p className="border border-line bg-bg-raised px-4 py-3 text-xs leading-relaxed text-muted">
+                  No custom frontmatter fields declared — only{" "}
+                  <code className="border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px] text-ink">
+                    template: {template.id}
+                  </code>{" "}
+                  is needed.
+                </p>
               )}
             </div>
 
@@ -482,17 +484,24 @@ export function TemplateDetailView({
               <p className="hud-label mb-2.5 text-faint">
                 Vetted Packages ({template.packages.length})
               </p>
-              <div className="flex flex-wrap gap-1.5 border border-line bg-bg-raised p-3.5">
-                {template.packages.map((pkg) => (
-                  <Link
-                    key={pkg}
-                    href={`/marketplace?q=${encodeURIComponent(`pkg:${pkg}`)}`}
-                    className="border border-line bg-bg px-2 py-0.5 font-mono text-[11px] text-muted hover:border-invert-bg hover:bg-invert-bg hover:text-invert-fg"
-                  >
-                    {pkg}
-                  </Link>
-                ))}
-              </div>
+              {template.packages.length > 0 ? (
+                <div className="flex flex-wrap gap-1.5 border border-line bg-bg-raised p-3.5">
+                  {template.packages.map((pkg) => (
+                    <Link
+                      key={pkg}
+                      href={`/marketplace?q=${encodeURIComponent(`pkg:${pkg}`)}`}
+                      className="border border-line bg-bg px-2 py-0.5 font-mono text-[11px] text-muted hover:border-invert-bg hover:bg-invert-bg hover:text-invert-fg"
+                    >
+                      {pkg}
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <p className="border border-line bg-bg-raised px-4 py-3 text-xs leading-relaxed text-muted">
+                  Uses standard LaTeX document class defaults with no additional
+                  CTAN packages.
+                </p>
+              )}
             </div>
           </section>
 
@@ -571,7 +580,13 @@ export function TemplateDetailView({
                   {[
                     { id: "overview", label: "Overview" },
                     { id: "install", label: "Install & Usage" },
-                    { id: "schema", label: "Schema & Shortcodes" },
+                    {
+                      id: "schema",
+                      label:
+                        template.shortcodes.length > 0
+                          ? "Schema & Shortcodes"
+                          : "Schema & Packages",
+                    },
                     { id: "verification", label: "Verification" },
                   ].map((item) => (
                     <a
@@ -610,7 +625,6 @@ export function TemplateDetailView({
             </div>
           </aside>
         </div>
-      </div>
 
       <TemplatePreviewLightbox
         template={lightboxOpen ? template : null}

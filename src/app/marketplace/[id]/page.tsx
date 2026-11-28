@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { SiteNav } from "@/components/editorial";
 import { TemplateDetailView } from "@/components/marketplace";
+import { PageLoading } from "@/components/ui";
 import { getTemplateById } from "@/lib/marketplace/registry";
 
 export const instant = false;
@@ -44,13 +45,7 @@ export default function TemplateDetailPage(props: {
   return (
     <div className="flex min-h-screen flex-col bg-bg text-ink">
       <SiteNav active="marketplace" />
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-[1280px] flex-1 border-x border-line px-6 py-16 md:px-10">
-            <p className="hud-label text-faint">Loading template…</p>
-          </div>
-        }
-      >
+      <Suspense fallback={<PageLoading label="Loading template…" />}>
         <TemplateDetailContent params={props.params} />
       </Suspense>
     </div>

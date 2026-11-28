@@ -679,6 +679,32 @@ html[data-ruler="on"]::-webkit-scrollbar {
   animation: toast-progress linear forwards;
 }
 
+@keyframes loading-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+@keyframes loading-pulse-step {
+  0%, 80%, 100% {
+    opacity: 0.22;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.animate-loading-sweep {
+  animation: loading-sweep 1.4s var(--ease-in-out) infinite;
+}
+
+.animate-loading-step {
+  animation: loading-pulse-step 1.2s ease-in-out infinite;
+}
+
 @keyframes generation-shimmer {
   0% {
     background-position: 200% 0;

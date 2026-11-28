@@ -33,33 +33,11 @@ export default async function Page(props: {
     : page.slugs.length === 0
       ? "Overview"
       : page.slugs.join(" / ");
-  const hasRightRail = !page.data.full;
 
   const headerBand = (
     <>
-      {/* Single 44px top bar combining section label + Markdown/AI actions, aligned with TOC */}
-      <div className="relative flex min-h-11 items-stretch justify-between gap-4 border-b border-line bg-bg/80 backdrop-blur-sm">
-        <span
-          aria-hidden="true"
-          className="docs-tick-left tick tick-half z-20 hidden -top-[5px] -left-[6px] md:block"
-        />
-        {hasRightRail && (
-          <span
-            aria-hidden="true"
-            className="tick tick-half z-20 hidden -top-[5px] -right-[6px] xl:block"
-          />
-        )}
-        <span
-          aria-hidden="true"
-          className="docs-tick-left tick z-20 hidden -bottom-[6px] -left-[6px] md:block"
-        />
-        {hasRightRail && (
-          <span
-            aria-hidden="true"
-            className="tick z-20 hidden -bottom-[6px] -right-[6px] xl:block"
-          />
-        )}
-
+      {/* Single 45px top bar combining section label + Markdown/AI actions, aligned across Sidebar & TOC */}
+      <div className="relative flex h-[45px] items-stretch justify-between gap-4 border-b border-line bg-bg/85 backdrop-blur-sm xl:sticky xl:top-(--fd-docs-row-1) xl:z-10">
         <div className="flex min-w-0 items-center px-6 md:px-10">
           <p className="hud-label truncate text-muted">
             <span className="text-faint">{isOpenApi ? "API" : "DOC"}</span>
@@ -85,17 +63,6 @@ export default async function Page(props: {
 
       {/* Compact title + description band */}
       <header className="relative border-b border-line bg-bg-raised px-6 py-7 md:px-10 md:py-8">
-        <span
-          aria-hidden="true"
-          className="docs-tick-left tick z-20 hidden -bottom-[6px] -left-[6px] md:block"
-        />
-        {hasRightRail && (
-          <span
-            aria-hidden="true"
-            className="tick z-20 hidden -bottom-[6px] -right-[6px] xl:block"
-          />
-        )}
-
         <DocsTitle className="font-display text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-ink-strong sm:text-4xl">
           {page.data.title}
         </DocsTitle>
@@ -111,6 +78,7 @@ export default async function Page(props: {
   if (page.type === "openapi") {
     return (
       <DocsPage
+        className="border-r border-line"
         toc={page.data.toc}
         full={page.data.full}
         breadcrumb={{ enabled: false }}

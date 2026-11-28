@@ -49,15 +49,29 @@ html[data-docs-theme="editorial"] [data-base-ui-portal] * {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14) !important;
 }
 
-/* Sidebar header block separated by a crisp 1px horizontal rule + intersection crosshair */
+/* Sidebar header: row 1 is a 45px bar aligned continuously across Sidebar, Main, and TOC */
 #nd-sidebar > div:first-child {
   position: relative;
   border-bottom: 1px solid var(--line);
-  padding: 0.875rem 1rem !important;
-  gap: 0.75rem !important;
+  padding: 0 !important;
+  gap: 0 !important;
 }
 
-#nd-sidebar:not([data-collapsed="true"]) > div:first-child::after {
+#nd-sidebar > div:first-child > div:first-child {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 45px;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+#nd-sidebar > div:first-child > div:first-child button {
+  margin-bottom: 0 !important;
+}
+
+/* 4-way crosshair where the 45px Sidebar header rule connects to Main / TOC popover */
+#nd-sidebar:not([data-collapsed="true"]) > div:first-child > div:first-child::after {
   content: "";
   position: absolute;
   right: -6px;
@@ -71,6 +85,10 @@ html[data-docs-theme="editorial"] [data-base-ui-portal] * {
       no-repeat,
     linear-gradient(var(--line-strong), var(--line-strong)) center / 11px 1px
       no-repeat;
+}
+
+#nd-sidebar > div:first-child [data-search-full] {
+  margin: 0.75rem 1rem !important;
 }
 
 /* Collapsed floating sidebar toggle bar */
@@ -144,29 +162,13 @@ html[data-docs-theme="editorial"] [data-base-ui-portal] * {
   color: var(--ink-strong) !important;
 }
 
-/* Sidebar footer separator + intersection crosshair — matches SiteFooter bottom bar (48px) */
+/* Sidebar footer separator — matches SiteFooter bottom bar (48px) */
 #nd-sidebar > div:last-child {
   position: relative;
   border-top: 1px solid var(--line);
   height: 3rem !important;
   padding: 0 1rem !important;
   justify-content: center;
-}
-
-#nd-sidebar:not([data-collapsed="true"]) > div:last-child::after {
-  content: "";
-  position: absolute;
-  right: -6px;
-  top: -6px;
-  width: 11px;
-  height: 11px;
-  z-index: 25;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 11px
-      no-repeat,
-    linear-gradient(var(--line-strong), var(--line-strong)) center / 11px 1px
-      no-repeat;
 }
 
 /* Mobile subnav bar under SiteNav */
@@ -385,49 +387,13 @@ html[data-docs-theme="editorial"] [data-base-ui-portal] * {
   box-shadow: none !important;
 }
 
-/* Full-span Prev / Next pagination band welded to the Sidebar & TOC rails */
+/* Full-span Prev / Next pagination band */
 #nd-page .docs-pagination {
   position: relative;
   gap: 1px !important;
   background: var(--line);
   border-top: 1px solid var(--line);
   margin-top: auto;
-}
-
-@media (min-width: 768px) {
-  #nd-page .docs-pagination::before {
-    content: "";
-    position: absolute;
-    left: -6px;
-    top: -6px;
-    width: 11px;
-    height: 11px;
-    z-index: 25;
-    pointer-events: none;
-    background:
-      linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 11px
-        no-repeat,
-      linear-gradient(var(--line-strong), var(--line-strong)) center / 11px 1px
-        no-repeat;
-  }
-}
-
-@media (min-width: 1280px) {
-  #nd-page:not([data-full="true"]) .docs-pagination::after {
-    content: "";
-    position: absolute;
-    right: -6px;
-    top: -6px;
-    width: 11px;
-    height: 11px;
-    z-index: 25;
-    pointer-events: none;
-    background:
-      linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 11px
-        no-repeat,
-      linear-gradient(var(--line-strong), var(--line-strong)) center / 11px 1px
-        no-repeat;
-  }
 }
 
 #nd-page .docs-pagination > a {
@@ -456,19 +422,16 @@ html[data-docs-theme="editorial"] [data-base-ui-portal] * {
   border-inline-start: 1px solid var(--line);
   padding: 0 !important;
   overflow: visible;
+  z-index: 20;
 }
 
-/* Hide left intersection crosshairs when the sidebar rail is collapsed */
-#nd-docs-layout[data-sidebar-collapsed="true"] #nd-page .docs-tick-left {
-  display: none !important;
-}
-
-/* Full-width TOC header bar aligned with the main eyebrow strip (44px) */
+/* Full-width TOC header bar aligned with the 45px Sidebar & Main eyebrow strip */
 #toc-title {
   position: relative;
   display: flex !important;
   align-items: center;
-  min-height: 44px;
+  height: 45px;
+  min-height: 45px;
   font-family: var(--font-mono);
   font-size: 0.6875rem !important;
   font-weight: 500;
@@ -480,16 +443,42 @@ html[data-docs-theme="editorial"] [data-base-ui-portal] * {
   margin: 0 !important;
 }
 
+/* 4-way crosshair where the 45px Main top bar connects to the TOC header bar */
+#toc-title::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  bottom: -6px;
+  width: 11px;
+  height: 11px;
+  z-index: 25;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 11px
+      no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) center / 11px 1px
+      no-repeat;
+}
+
 #nd-toc > div:last-child {
   padding: 1rem 1.25rem;
 }
 
+/* Match 45px bar height on tablet/mobile TOC popover so it connects cleanly to Sidebar row 1 */
+@media (max-width: 1279.98px) {
+  #nd-docs-layout {
+    --fd-toc-popover-height: 45px !important;
+  }
+}
+
 #nd-docs-layout [data-toc-popover] > header {
+  min-height: 45px;
   border-bottom: 1px solid var(--line) !important;
   background: color-mix(in oklab, var(--bg) 95%, transparent) !important;
 }
 
 #nd-docs-layout [data-toc-popover-trigger] {
+  height: 44px !important;
   font-family: var(--font-mono);
   font-size: 0.6875rem !important;
   letter-spacing: 0.12em;
@@ -509,7 +498,7 @@ html[data-docs-theme="editorial"] [data-base-ui-portal] * {
   text-transform: uppercase !important;
   padding: 0 0.9rem !important;
   min-height: 44px !important;
-  height: auto !important;
+  height: 44px !important;
   transition:
     background-color 120ms linear,
     color 120ms linear !important;

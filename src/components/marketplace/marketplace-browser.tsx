@@ -277,15 +277,6 @@ export function MarketplaceBrowser({
       {/* ======================== HERO ======================== */}
       <section className="relative">
         <div className="relative mx-auto max-w-[1280px] border-x border-line">
-          <span
-            aria-hidden="true"
-            className="tick tick-half z-20 -top-[6px] -left-[6px]"
-          />
-          <span
-            aria-hidden="true"
-            className="tick tick-half z-20 -top-[6px] -right-[6px]"
-          />
-
           <div className="grid lg:grid-cols-[minmax(0,1fr)_360px]">
             <div className="flex flex-col justify-center px-6 py-10 md:px-10 md:py-14">
               <p className="hud-label text-accent-ink">Template Marketplace</p>
