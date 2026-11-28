@@ -22,7 +22,7 @@ export function isScrollExcludedRoute(pathname: string | null): boolean {
   if (!pathname) return false;
   return SCROLL_EXCLUDED_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-  );true
+  );
 }
 
 export const lenisRef: { current: Lenis | null } = { current: null };
