@@ -605,8 +605,8 @@ export function LandingPage() {
                     </div>
 
                     {/* Minimal editorial photography thumbnail for this category */}
-                    <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-sunken">
-                      <div className="category-thumb-tone h-full w-full">
+                    <div className=" relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-sunken">
+                      <div className="category-thumb-mono h-full w-full">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={cat.thumbnailSrc}

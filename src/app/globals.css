@@ -417,13 +417,30 @@ html[data-ruler="on"]::-webkit-scrollbar {
 }
 
 /* Minimal editorial category thumbnail tonal adaptation (light & dark themes) */
+:root {
+  --category-thumb-filter: brightness(0.99) contrast(1.02);
+  --category-thumb-filter-hover: brightness(1.02) contrast(1.03);
+}
+
+:root[data-theme="dark"] {
+  --category-thumb-filter: brightness(0.62) contrast(1.16) saturate(1.15);
+  --category-thumb-filter-hover: brightness(0.76) contrast(1.12) saturate(1.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --category-thumb-filter: brightness(0.62) contrast(1.16) saturate(1.15);
+    --category-thumb-filter-hover: brightness(0.76) contrast(1.12) saturate(1.15);
+  }
+}
+
 .category-thumb-tone {
-  filter: brightness(0.99) contrast(1.02);
+  filter: var(--category-thumb-filter);
   transition: filter 400ms var(--ease-out);
 }
 
 .group:hover .category-thumb-tone {
-  filter: brightness(1.02) contrast(1.03);
+  filter: var(--category-thumb-filter-hover);
 }
 
 .category-thumb-img {
@@ -440,14 +457,6 @@ html[data-ruler="on"]::-webkit-scrollbar {
   transition: opacity 400ms var(--ease-out);
 }
 
-:root[data-theme="dark"] .category-thumb-tone {
-  filter: brightness(0.62) contrast(1.16) saturate(1.15);
-}
-
-:root[data-theme="dark"] .group:hover .category-thumb-tone {
-  filter: brightness(0.76) contrast(1.12) saturate(1.15);
-}
-
 :root[data-theme="dark"] .category-thumb-veil {
   background: linear-gradient(
     to top,
@@ -458,14 +467,6 @@ html[data-ruler="on"]::-webkit-scrollbar {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .category-thumb-tone {
-    filter: brightness(0.62) contrast(1.16) saturate(1.15);
-  }
-
-  :root:not([data-theme="light"]) .group:hover .category-thumb-tone {
-    filter: brightness(0.76) contrast(1.12) saturate(1.15);
-  }
-
   :root:not([data-theme="light"]) .category-thumb-veil {
     background: linear-gradient(
       to top,
@@ -473,6 +474,36 @@ html[data-ruler="on"]::-webkit-scrollbar {
       rgba(16, 16, 20, 0.24) 48%,
       rgba(16, 16, 20, 0.32) 100%
     );
+  }
+}
+
+/* Mono mode: pre-accent treatment (213fcaf^), rendered neutral.
+   The SVG tone filters stay in the markup; only their visual result is bypassed. */
+.category-thumb-mono {
+  --category-thumb-filter: grayscale(1) brightness(0.99) contrast(1.02);
+  --category-thumb-filter-hover: grayscale(1) brightness(1.02) contrast(1.03);
+}
+
+.category-thumb-mono .category-thumb-img {
+  filter: none !important;
+  transition:
+    transform 650ms var(--ease-out),
+    filter 400ms var(--ease-out);
+}
+
+:root[data-theme="dark"] .category-thumb-mono {
+  --category-thumb-filter: grayscale(1) brightness(0.56) contrast(1.18)
+    saturate(0.8);
+  --category-thumb-filter-hover: grayscale(1) brightness(0.72) contrast(1.12)
+    saturate(0.9);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .category-thumb-mono {
+    --category-thumb-filter: grayscale(1) brightness(0.56) contrast(1.18)
+      saturate(0.8);
+    --category-thumb-filter-hover: grayscale(1) brightness(0.72) contrast(1.12)
+      saturate(0.9);
   }
 }
 
