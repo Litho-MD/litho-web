@@ -1,0 +1,603 @@
+/* ===================== LITHO BLOCKY ARCHITECTURAL DOCS THEME ===================== */
+/* Matches the home page's archival paper-and-ink drafting system:
+   continuous 1px vertical rails & full-span horizontal rules welded by .tick crosshairs,
+   0px corners, Geist Mono HUD chrome, Archivo display headings, and ink-inversion hovers. */
+
+#nd-docs-layout,
+html[data-docs-theme="editorial"] {
+  --radius: 0px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+}
+
+/* Enforce razor-sharp 0px geometry inside the docs shell and portaled dialogs/popovers */
+#nd-docs-layout *,
+html[data-docs-theme="editorial"] [role="dialog"],
+html[data-docs-theme="editorial"] [role="dialog"] *,
+html[data-docs-theme="editorial"] [data-radix-popper-content-wrapper] *,
+html[data-docs-theme="editorial"] [data-slot="popover-content"],
+html[data-docs-theme="editorial"] [data-slot="popover-content"] *,
+html[data-docs-theme="editorial"] [data-base-ui-portal] * {
+  border-radius: 0px !important;
+}
+
+/* Full-bleed architectural 3-column drafting grid (Sidebar | Main | TOC) */
+#nd-docs-layout {
+  --fd-layout-width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* ===================== LEFT SIDEBAR RAIL ===================== */
+#nd-sidebar {
+  background: var(--bg) !important;
+  border-inline-end: 1px solid var(--line) !important;
+  box-shadow: none !important;
+  overflow: visible;
+}
+
+/* Collapsed floating hover sidebar */
+#nd-sidebar[data-collapsed="true"] {
+  border: 1px solid var(--line-strong) !important;
+  background: var(--bg-raised) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14) !important;
+}
+
+/* Sidebar header block separated by a crisp 1px horizontal rule + intersection crosshair */
+#nd-sidebar > div:first-child {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  padding: 0.875rem 1rem !important;
+  gap: 0.75rem !important;
+}
+
+#nd-sidebar:not([data-collapsed="true"]) > div:first-child::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 11px;
+  height: 11px;
+  z-index: 25;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 11px
+      no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) center / 11px 1px
+      no-repeat;
+}
+
+/* Collapsed floating sidebar toggle bar */
+#nd-docs-layout [data-sidebar-panel] {
+  background: var(--bg-raised) !important;
+  border: 1px solid var(--line-strong) !important;
+  box-shadow: none !important;
+}
+
+/* Sidebar search trigger button */
+#nd-docs-layout [data-search-full] {
+  border: 1px solid var(--line) !important;
+  background: var(--bg-raised) !important;
+  color: var(--muted) !important;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.6rem !important;
+  transition:
+    border-color 120ms linear,
+    color 120ms linear,
+    background-color 120ms linear;
+}
+
+#nd-docs-layout [data-search-full]:hover {
+  border-color: var(--line-strong) !important;
+  background: var(--bg-sunken) !important;
+  color: var(--ink-strong) !important;
+}
+
+#nd-docs-layout [data-search-full] kbd {
+  border: 1px solid var(--line) !important;
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.35rem !important;
+}
+
+/* Sidebar items & ink-inversion active state */
+#nd-sidebar button,
+#nd-sidebar a {
+  transition:
+    background-color 120ms linear,
+    color 120ms linear,
+    border-color 120ms linear;
+}
+
+#nd-sidebar a[data-active="true"] {
+  background: var(--invert-bg) !important;
+  color: var(--invert-fg) !important;
+  font-weight: 500;
+}
+
+#nd-sidebar a[data-active="true"]::before {
+  background: var(--accent) !important;
+  width: 2px !important;
+  inset-block: 0 !important;
+  inset-inline-start: 0 !important;
+}
+
+#nd-sidebar a[data-active="true"] svg {
+  color: var(--invert-fg) !important;
+}
+
+#nd-sidebar a:not([data-active="true"]):hover,
+#nd-sidebar button:hover {
+  background: var(--bg-sunken) !important;
+  color: var(--ink-strong) !important;
+}
+
+/* Sidebar footer separator + intersection crosshair */
+#nd-sidebar > div:last-child {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+
+#nd-sidebar:not([data-collapsed="true"]) > div:last-child::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  width: 11px;
+  height: 11px;
+  z-index: 25;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 11px
+      no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) center / 11px 1px
+      no-repeat;
+}
+
+/* Mobile subnav bar under SiteNav */
+#nd-subnav {
+  background: color-mix(in oklab, var(--bg) 96%, transparent) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+/* ===================== MAIN ARTICLE COLUMN (EDGE-TO-EDGE BANDS) ===================== */
+#nd-docs-layout [data-layout-main] {
+  background: var(--bg);
+  justify-items: stretch !important;
+}
+
+/* Article spans flush from the Sidebar vertical rail to the TOC vertical rail */
+#nd-page {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  min-height: 100%;
+}
+
+/* Prose typography aligned with home page */
+#nd-page .prose {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink-strong);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--accent-ink);
+  --tw-prose-bold: var(--ink-strong);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--line-strong);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--accent-ink);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--ink-strong);
+  --tw-prose-th-borders: var(--line-strong);
+  --tw-prose-td-borders: var(--line);
+}
+
+#nd-page .prose h2 {
+  font-family: var(--font-display);
+  font-weight: 620;
+  font-stretch: 118%;
+  letter-spacing: -0.025em;
+  color: var(--ink-strong);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.5rem;
+  margin-top: 2.5rem;
+}
+
+#nd-page .prose h3,
+#nd-page .prose h4 {
+  font-family: var(--font-display);
+  font-weight: 620;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+
+/* Keep heading anchor links and copy-link icon minimal (Fumadocs sets empty data-card="" on them) */
+#nd-page .prose :is(h1, h2, h3, h4, h5, h6) > a[data-card] {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+#nd-page .prose :is(h1, h2, h3, h4, h5, h6) > button {
+  background: transparent !important;
+  border: none !important;
+  color: var(--faint);
+  padding: 0.2rem !important;
+}
+
+#nd-page .prose :is(h1, h2, h3, h4, h5, h6) > button:hover {
+  background: transparent !important;
+  color: var(--accent-ink) !important;
+}
+
+#nd-page .prose a:not([data-card]):not([class*="button"]) {
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+#nd-page .prose a:not([data-card]):not([class*="button"]):hover {
+  color: var(--accent-ink);
+  text-decoration-color: var(--accent-ink);
+}
+
+#nd-page .prose :not(pre) > code {
+  font-family: var(--font-mono);
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  padding: 0.12em 0.36em;
+  font-size: 0.85em;
+}
+
+#nd-page .prose blockquote {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-inline-start: 2px solid var(--accent-ink);
+  padding: 0.75rem 1rem;
+  font-style: normal;
+}
+
+/* Tables with crisp architectural gridlines */
+#nd-page .prose table {
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  border-collapse: collapse;
+}
+
+#nd-page .prose thead th {
+  background: var(--bg-sunken);
+  border-bottom: 1px solid var(--line-strong);
+  border-inline-end: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.625rem 0.875rem;
+}
+
+#nd-page .prose tbody td {
+  border-top: 1px solid var(--line);
+  border-inline-end: 1px solid var(--line);
+  padding: 0.625rem 0.875rem;
+}
+
+#nd-page .prose thead th:last-child,
+#nd-page .prose tbody td:last-child {
+  border-inline-end: none;
+}
+
+/* ===================== CARDS, CALLOUTS, CODE BLOCKS, PAGINATION ===================== */
+/* Cards grid: architectural 1px bordered blocks with ink-inversion hover */
+#nd-page [data-card="true"] {
+  border-color: var(--line);
+  background: var(--bg-raised) !important;
+  box-shadow: none !important;
+  padding: 1.25rem !important;
+  transition:
+    background-color 120ms linear,
+    color 120ms linear,
+    border-color 120ms linear;
+}
+
+#nd-page a[data-card="true"]:hover {
+  --bg: var(--invert-bg);
+  --bg-raised: color-mix(in oklab, var(--invert-fg) 10%, var(--invert-bg));
+  --bg-sunken: color-mix(in oklab, var(--invert-fg) 14%, var(--invert-bg));
+  --ink: var(--invert-fg);
+  --ink-strong: var(--invert-fg);
+  --muted: color-mix(in oklab, var(--invert-fg) 75%, var(--invert-bg));
+  --faint: color-mix(in oklab, var(--invert-fg) 58%, var(--invert-bg));
+  --line: color-mix(in oklab, var(--invert-fg) 26%, transparent);
+  --line-strong: color-mix(in oklab, var(--invert-fg) 45%, transparent);
+  --tw-prose-body: var(--invert-fg);
+  --tw-prose-code: var(--invert-fg);
+  border-color: var(--invert-bg);
+  background: var(--invert-bg) !important;
+  color: var(--invert-fg) !important;
+}
+
+#nd-page a[data-card="true"]:hover h3,
+#nd-page a[data-card="true"]:hover p {
+  color: var(--invert-fg) !important;
+}
+
+#nd-page a[data-card="true"]:hover p {
+  opacity: 0.82;
+}
+
+#nd-page [data-card="true"] h3 {
+  font-family: var(--font-display);
+  font-weight: 620;
+  font-stretch: 112%;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+
+/* Code blocks & tabbed code groups */
+#nd-page figure.shiki {
+  border: 1px solid var(--line) !important;
+  background: var(--bg-raised) !important;
+  box-shadow: none !important;
+}
+
+#nd-page figure.shiki figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+#nd-page [role="tablist"] {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-sunken);
+}
+
+#nd-page [role="tab"] {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Callout blocks */
+#nd-page [style*="--callout-color"] {
+  border: 1px solid var(--line) !important;
+  background: var(--bg-raised) !important;
+  box-shadow: none !important;
+}
+
+/* Full-span Prev / Next pagination band welded to the Sidebar & TOC rails */
+#nd-page .docs-pagination {
+  position: relative;
+  gap: 1px !important;
+  background: var(--line);
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+}
+
+@media (min-width: 768px) {
+  #nd-page .docs-pagination::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: -6px;
+    width: 11px;
+    height: 11px;
+    z-index: 25;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 11px
+        no-repeat,
+      linear-gradient(var(--line-strong), var(--line-strong)) center / 11px 1px
+        no-repeat;
+  }
+}
+
+@media (min-width: 1280px) {
+  #nd-page:not([data-full="true"]) .docs-pagination::after {
+    content: "";
+    position: absolute;
+    right: -6px;
+    top: -6px;
+    width: 11px;
+    height: 11px;
+    z-index: 25;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 11px
+        no-repeat,
+      linear-gradient(var(--line-strong), var(--line-strong)) center / 11px 1px
+        no-repeat;
+  }
+}
+
+#nd-page .docs-pagination > a {
+  border: none !important;
+  background: var(--bg-raised) !important;
+  padding: 1.25rem 1.5rem !important;
+  transition:
+    background-color 120ms linear,
+    color 120ms linear;
+}
+
+#nd-page .docs-pagination > a:hover {
+  --ink: var(--invert-fg);
+  --ink-strong: var(--invert-fg);
+  --muted: color-mix(in oklab, var(--invert-fg) 75%, var(--invert-bg));
+  background: var(--invert-bg) !important;
+  color: var(--invert-fg) !important;
+}
+
+#nd-page .docs-pagination > a:hover p {
+  color: var(--invert-fg) !important;
+}
+
+/* ===================== RIGHT RAIL TABLE OF CONTENTS ===================== */
+#nd-toc {
+  border-inline-start: 1px solid var(--line);
+  padding: 0 !important;
+  overflow: visible;
+}
+
+/* Hide left intersection crosshairs when the sidebar rail is collapsed */
+#nd-docs-layout[data-sidebar-collapsed="true"] #nd-page .docs-tick-left {
+  display: none !important;
+}
+
+/* Full-width TOC header bar aligned with the main eyebrow strip (44px) */
+#toc-title {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem !important;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--faint) !important;
+  padding: 0 1.25rem !important;
+  border-bottom: 1px solid var(--line);
+  margin: 0 !important;
+}
+
+#nd-toc > div:last-child {
+  padding: 1rem 1.25rem;
+}
+
+#nd-docs-layout [data-toc-popover] > header {
+  border-bottom: 1px solid var(--line) !important;
+  background: color-mix(in oklab, var(--bg) 95%, transparent) !important;
+}
+
+#nd-docs-layout [data-toc-popover-trigger] {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ===================== SEGMENTED ACTION BAR (COPY MARKDOWN / OPEN IN CLAUDE) ===================== */
+.docs-action-btn {
+  border: none !important;
+  border-inline-end: 1px solid var(--line) !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.6875rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  padding: 0.65rem 1rem !important;
+  height: auto !important;
+  transition:
+    background-color 120ms linear,
+    color 120ms linear !important;
+}
+
+.docs-action-btn:hover,
+.docs-action-btn[data-state="open"] {
+  background: var(--invert-bg) !important;
+  color: var(--invert-fg) !important;
+}
+
+.docs-action-btn:hover svg,
+.docs-action-btn[data-state="open"] svg {
+  color: var(--invert-fg) !important;
+}
+
+/* ===================== PORTALED DIALOGS & POPOVERS (SEARCH, VIEW OPTIONS, OPENAPI) ===================== */
+html[data-docs-theme="editorial"] [role="dialog"] {
+  border: 1px solid var(--line-strong) !important;
+  background: var(--bg-raised) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Invert Litho's root tokens directly (since @theme inline compiles fd-* utilities to var(--ink), var(--muted), etc.) */
+html[data-docs-theme="editorial"] [role="option"][aria-selected="true"] {
+  --bg: var(--invert-bg);
+  --bg-raised: color-mix(in oklab, var(--invert-fg) 10%, var(--invert-bg));
+  --bg-sunken: color-mix(in oklab, var(--invert-fg) 14%, var(--invert-bg));
+  --ink: var(--invert-fg);
+  --ink-strong: var(--invert-fg);
+  --muted: color-mix(in oklab, var(--invert-fg) 72%, var(--invert-bg));
+  --faint: color-mix(in oklab, var(--invert-fg) 56%, var(--invert-bg));
+  --line: color-mix(in oklab, var(--invert-fg) 26%, transparent);
+  --line-strong: color-mix(in oklab, var(--invert-fg) 45%, transparent);
+  --accent-ink: #ff7a5c;
+  --color-fd-background: var(--invert-bg);
+  --color-fd-foreground: var(--invert-fg);
+  --color-fd-popover: var(--invert-bg);
+  --color-fd-popover-foreground: var(--invert-fg);
+  --color-fd-card: color-mix(in oklab, var(--invert-fg) 10%, var(--invert-bg));
+  --color-fd-card-foreground: var(--invert-fg);
+  --color-fd-secondary: color-mix(in oklab, var(--invert-fg) 14%, var(--invert-bg));
+  --color-fd-secondary-foreground: var(--invert-fg);
+  --color-fd-muted: color-mix(in oklab, var(--invert-fg) 14%, var(--invert-bg));
+  --color-fd-muted-foreground: color-mix(in oklab, var(--invert-fg) 72%, var(--invert-bg));
+  --color-fd-border: color-mix(in oklab, var(--invert-fg) 26%, transparent);
+  --tw-prose-body: var(--invert-fg);
+  --tw-prose-headings: var(--invert-fg);
+  --tw-prose-bold: var(--invert-fg);
+  --tw-prose-code: var(--invert-fg);
+  background: var(--invert-bg) !important;
+  color: var(--invert-fg) !important;
+}
+
+html.dark[data-docs-theme="editorial"] [role="option"][aria-selected="true"],
+html[data-theme="dark"][data-docs-theme="editorial"] [role="option"][aria-selected="true"] {
+  --accent-ink: #c43b20;
+}
+
+html[data-docs-theme="editorial"] [role="option"][aria-selected="true"] pre,
+html[data-docs-theme="editorial"] [role="option"][aria-selected="true"] code:not([data-highlight-ignore]) {
+  background: color-mix(in oklab, var(--invert-fg) 14%, var(--invert-bg)) !important;
+  border-color: color-mix(in oklab, var(--invert-fg) 26%, transparent) !important;
+  color: var(--invert-fg) !important;
+}
+
+html[data-docs-theme="editorial"] [data-radix-popper-content-wrapper] > * {
+  border: 1px solid var(--line-strong) !important;
+  background: var(--bg-raised) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2) !important;
+  padding: 0 !important;
+}
+
+html[data-docs-theme="editorial"] [data-radix-popper-content-wrapper] a {
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 0.85rem !important;
+  font-family: var(--font-mono);
+  font-size: 0.75rem !important;
+  letter-spacing: 0.04em;
+  transition:
+    background-color 120ms linear,
+    color 120ms linear;
+}
+
+html[data-docs-theme="editorial"] [data-radix-popper-content-wrapper] a:last-child {
+  border-bottom: none;
+}
+
+html[data-docs-theme="editorial"] [data-radix-popper-content-wrapper] a:hover {
+  background: var(--invert-bg) !important;
+  color: var(--invert-fg) !important;
+}
+
+html[data-docs-theme="editorial"] [data-radix-popper-content-wrapper] a:hover svg {
+  color: var(--invert-fg) !important;
+}

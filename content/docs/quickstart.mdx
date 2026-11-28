@@ -1,0 +1,52 @@
+---
+title: Quickstart
+description: Write a Litho Markdown document, validate frontmatter against a template schema, and compile to PDF.
+---
+
+## 1. Write a Litho Document
+
+Create a `.md` file with YAML frontmatter pointing to a vetted template from the registry:
+
+```markdown title="paper.md"
+---
+title: Declarative Typesetting with Litho
+author: Ada Lovelace
+template: io.github.litho-md.template-modern-notes
+---
+
+# Introduction
+
+Litho compiles **3-tier Markdown** directly into LaTeX without leaking fragile macros into your prose.
+
+$$
+E = mc^2
+$$
+```
+
+## 2. Compile via CLI or API
+
+```bash tab="CLI"
+litho build paper.md --output paper.pdf
+```
+
+```bash tab="cURL"
+curl -X POST https://api.lithomd.tech/v1/compile \
+  -H "Content-Type: application/json" \
+  -d '{
+    "markdown": "---\ntitle: Hello Litho\n---\n\n# Overview\n\nCompiled via API.",
+    "template": "io.github.litho-md.template-modern-notes",
+    "embedSource": true
+  }'
+```
+
+## 3. Recover Embedded Source
+
+Every PDF compiled with `embedSource: true` carries lossless ISO 16684-1 XMP metadata so you can always recover the original Markdown:
+
+```bash
+litho extract paper.pdf --output recovered.md
+```
+
+<Callout type="warn" title="Template Security Baseline">
+  All templates listed in the Litho registry are pinned to exact verified commit SHAs and statically scanned against a vetted CTAN package allowlist.
+</Callout>

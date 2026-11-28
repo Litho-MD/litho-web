@@ -1,0 +1,33 @@
+---
+title: Litho Documentation
+description: Write plain 3-tier Markdown. Publish LaTeX-grade PDFs with declarative templates and lossless ISO 16684-1 XMP source recovery.
+---
+
+Welcome to the **Litho** documentation. Use the sidebar or press `Cmd/Ctrl + K` to search guides, template specifications, and the interactive API reference.
+
+<Callout type="info" title="AI & Markdown Ready">
+  Every page supports **Copy Markdown**, **Open in Claude / ChatGPT / Cursor**, and machine-readable `/llms.txt` and `/llms-full.txt` endpoints.
+</Callout>
+
+## Explore
+
+<Cards>
+  <Card
+    title="Quickstart"
+    description="Author your first 3-tier Litho Markdown document and bind it to a declarative LaTeX template."
+    href="/docs/quickstart"
+  />
+  <Card
+    title="Interactive API Reference"
+    description="Inspect endpoints and test live HTTP requests directly from your browser."
+    href="/docs/api-reference/compileDocument"
+  />
+</Cards>
+
+## How Litho Works
+
+Litho separates **content** from **typesetting** in three clean stages:
+
+1. **Author** — Write plain 3-tier Markdown with typed YAML frontmatter.
+2. **Bind & Compile** — Validate frontmatter against a template's `schema.json`, inject into `{{body}}`, and compile inside a sandboxed Tectonic worker.
+3. **Preserve** — Embed the original Markdown source and exact template commit SHA inside the output PDF via ISO 16684-1 XMP metadata.

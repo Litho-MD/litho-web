@@ -1,0 +1,292 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Litho API",
+    "version": "0.1.0",
+    "description": "HTTP API for compiling 3-tier Litho Markdown into PDFs, extracting embedded ISO 16684-1 XMP source metadata, and querying vetted template packages."
+  },
+  "servers": [
+    {
+      "url": "https://api.lithomd.tech",
+      "description": "Production API"
+    },
+    {
+      "url": "http://localhost:8000",
+      "description": "Local development server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Compilation",
+      "description": "Compile Litho Markdown source into LaTeX or PDF artifacts."
+    },
+    {
+      "name": "Metadata",
+      "description": "Recover embedded source Markdown and template provenance from Litho PDFs."
+    },
+    {
+      "name": "Templates",
+      "description": "Inspect vetted declarative LaTeX templates from the registry."
+    }
+  ],
+  "paths": {
+    "/v1/compile": {
+      "post": {
+        "tags": ["Compilation"],
+        "operationId": "compileDocument",
+        "summary": "Compile Markdown to PDF",
+        "description": "Interprets 3-tier Litho Markdown, binds frontmatter against the selected template schema, and compiles a PDF in the sandboxed Tectonic worker.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["markdown"],
+                "properties": {
+                  "markdown": {
+                    "type": "string",
+                    "description": "Raw Litho Markdown source including YAML frontmatter.",
+                    "example": "---\ntitle: Quarterly Review\ntemplate: io.github.litho-md.template-modern-notes\n---\n\n# Overview\n\nCompiled with **Litho**."
+                  },
+                  "template": {
+                    "type": "string",
+                    "description": "Optional reverse-DNS template ID overriding frontmatter.",
+                    "example": "io.github.litho-md.template-modern-notes"
+                  },
+                  "embedSource": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Embed lossless ISO 16684-1 XMP source metadata in the output PDF."
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": ["pdf", "latex"],
+                    "default": "pdf",
+                    "description": "Output artifact format."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Compilation succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["jobId", "status", "artifactUrl"],
+                  "properties": {
+                    "jobId": {
+                      "type": "string",
+                      "example": "cmp_01JQ7Z4A8B2X9M1K"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": ["succeeded"]
+                    },
+                    "artifactUrl": {
+                      "type": "string",
+                      "format": "uri",
+                      "example": "https://api.lithomd.tech/v1/artifacts/cmp_01JQ7Z4A8B2X9M1K.pdf"
+                    },
+                    "diagnostics": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "severity": {
+                            "type": "string",
+                            "enum": ["info", "warning"]
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "line": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation or schema binding failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["error", "diagnostics"],
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "SCHEMA_VALIDATION_FAILED"
+                    },
+                    "diagnostics": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": { "type": "string", "example": "E201" },
+                          "message": { "type": "string", "example": "Missing required frontmatter field: author" },
+                          "line": { "type": "integer", "example": 2 }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/extract": {
+      "post": {
+        "tags": ["Metadata"],
+        "operationId": "extractPdfSource",
+        "summary": "Extract XMP source from PDF",
+        "description": "Reads embedded ISO 16684-1 XMP metadata from a Litho-compiled PDF and returns the original Markdown source and template commit SHA.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["file"],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Litho-generated PDF file containing embedded XMP metadata."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Embedded source extracted successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["markdown", "templateId", "schemaVersion"],
+                  "properties": {
+                    "markdown": {
+                      "type": "string",
+                      "example": "---\ntitle: Quarterly Review\n---\n\n# Overview"
+                    },
+                    "templateId": {
+                      "type": "string",
+                      "example": "io.github.litho-md.template-modern-notes"
+                    },
+                    "templateCommit": {
+                      "type": "string",
+                      "example": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b"
+                    },
+                    "schemaVersion": {
+                      "type": "string",
+                      "example": "1.0"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No Litho XMP packet found in the uploaded PDF.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "XMP_PACKET_NOT_FOUND"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/templates": {
+      "get": {
+        "tags": ["Templates"],
+        "operationId": "listTemplates",
+        "summary": "List registered templates",
+        "description": "Returns vetted declarative LaTeX templates indexed from the Litho template registry.",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Optional template category filter.",
+            "schema": {
+              "type": "string",
+              "enum": ["academic", "notes", "book", "organization"]
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Full-text filter matched against template name, ID, and tags.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of verified template metadata records.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["templates"],
+                  "properties": {
+                    "templates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["id", "name", "commit"],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "io.github.litho-md.template-ieee-paper"
+                          },
+                          "name": {
+                            "type": "string",
+                            "example": "IEEE Conference Paper"
+                          },
+                          "commit": {
+                            "type": "string",
+                            "example": "a1b2c3d4e5f6"
+                          },
+                          "category": {
+                            "type": "string",
+                            "example": "academic"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

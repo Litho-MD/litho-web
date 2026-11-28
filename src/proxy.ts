@@ -1,3 +1,4 @@
+import { isMarkdownPreferred } from "fumadocs-core/negotiation";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { ROOT_DOMAIN, SUBDOMAIN_TO_PATH } from "@/lib/sites";
@@ -18,19 +19,37 @@ function extractSubdomain(hostHeader: string | null): string | null {
   return null;
 }
 
+function toDocsMarkdownPath(docsPathname: string): string {
+  const stripped = docsPathname
+    .replace(/^\/docs(?=\/|$)/, "")
+    .replace(/\.(mdx|md)$/i, "")
+    .replace(/^\/+|\/+$/g, "");
+  return stripped ? `/llms.mdx/docs/${stripped}` : "/llms.mdx/docs/index";
+}
+
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const subdomain = extractSubdomain(request.headers.get("host"));
-
-  if (!subdomain) {
-    return NextResponse.next();
-  }
 
   if (subdomain === "www") {
     return NextResponse.redirect(
       new URL(`https://${ROOT_DOMAIN}${pathname}${search}`),
       308,
     );
+  }
+
+  // Serve raw Markdown for docs pages when `.md`/`.mdx` suffix or `Accept: text/markdown` is used.
+  const isDocsSubdomain = subdomain === "docs";
+  const isDocsPath = pathname === "/docs" || pathname.startsWith("/docs/");
+  const isMarkdownSuffix = /\.(mdx|md)$/i.test(pathname);
+  if ((isDocsSubdomain || isDocsPath) && (isMarkdownSuffix || isMarkdownPreferred(request))) {
+    const rewriteUrl = request.nextUrl.clone();
+    rewriteUrl.pathname = toDocsMarkdownPath(pathname);
+    return NextResponse.rewrite(rewriteUrl);
+  }
+
+  if (!subdomain) {
+    return NextResponse.next();
   }
 
   const basePath = SUBDOMAIN_TO_PATH[subdomain];
@@ -50,6 +69,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|webp|ico|txt|xml)$).*)",
+    "/((?!api|llms\\.mdx|_next/static|_next/image|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|webp|ico|txt|xml)$).*)",
   ],
 };

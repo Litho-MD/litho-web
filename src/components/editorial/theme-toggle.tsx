@@ -24,7 +24,15 @@ export function ThemeToggle({ className }: { className?: string }) {
     sync();
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "class"],
+    });
+    return () => {
+      mq.removeEventListener("change", sync);
+      observer.disconnect();
+    };
   }, []);
 
   const handleToggle = () => {
@@ -38,8 +46,12 @@ export function ThemeToggle({ className }: { className?: string }) {
     // Force layout flush before flipping custom properties so @property transitions animate smoothly.
     void root.offsetWidth;
     root.setAttribute("data-theme", next);
+    root.classList.toggle("dark", next === "dark");
     try {
       localStorage.setItem(STORAGE_KEY, next);
+      window.dispatchEvent(
+        new StorageEvent("storage", { key: STORAGE_KEY, newValue: next }),
+      );
     } catch {
       // Ignore storage errors.
     }
