@@ -103,9 +103,6 @@ export const DEFAULT_TAGS: readonly string[] = [
   "cv",
   "documentation",
   "education",
-  "fyp",
-  "ieee",
-  "kids",
   "lab-report",
   "notes",
   "paper",
@@ -114,7 +111,6 @@ export const DEFAULT_TAGS: readonly string[] = [
   "science",
   "slides",
   "thesis",
-  "tikz",
 ] as const;
 
 export function categoryToSlug(category: string): string {
