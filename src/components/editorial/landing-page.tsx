@@ -20,22 +20,16 @@ import {
   TerminalIcon,
   type LucideIcon,
 } from "lucide-react";
-import { type ComponentType } from "react";
 import Link from "next/link";
 import { twMerge } from "tailwind-merge";
 import {
   ActionLink,
-  AssignmentCategoryPreview,
-  BookCategoryPreview,
-  type CategoryPreviewProps,
   ChoreoSection,
   HeroCanvas,
   HeroWordmark,
-  NotesCategoryPreview,
   ScrollChoreo,
   SiteFooter,
   SiteNav,
-  ThesisCategoryPreview,
 } from "@/components/editorial";
 import { DynamicIcon } from "@/components/ui";
 import { useCurrentHost } from "@/lib/use-site-nav";
@@ -122,7 +116,8 @@ interface CategoryShowcase {
   titlePrefix: string;
   titleAccent: string;
   description: string;
-  Preview: ComponentType<CategoryPreviewProps>;
+  thumbnailSrc: string;
+  thumbnailAlt: string;
   icon: LucideIcon;
   accentTags: string[];
   metaTags: string[];
@@ -139,7 +134,9 @@ const FEATURED_CATEGORIES: CategoryShowcase[] = [
     titleAccent: "Thesis",
     description:
       "Book-class theses, final-year project reports, certification pages, TOC/LOF/LOT, citations, and structured appendices.",
-    Preview: ThesisCategoryPreview,
+    thumbnailSrc: "/images/categories/academic-thesis.webp",
+    thumbnailAlt:
+      "Open hardcover academic thesis volume resting on a minimal light studio surface",
     icon: GraduationCapIcon,
     accentTags: ["Book Class", "TOC / LOF"],
     metaTags: ["Citations", "Appendices", "Tectonic", "XMP"],
@@ -154,7 +151,9 @@ const FEATURED_CATEGORIES: CategoryShowcase[] = [
     titleAccent: "Lab",
     description:
       "Clean coursework covers, submission metadata tables, numbered question cards, callouts, and syntax-highlighted code.",
-    Preview: AssignmentCategoryPreview,
+    thumbnailSrc: "/images/categories/assignment-lab.webp",
+    thumbnailAlt:
+      "Minimal matte coursework folio beside a brushed metal technical pen on a clean desk",
     icon: ClipboardListIcon,
     accentTags: ["Cover Sheet", "Problem Sets"],
     metaTags: ["Code Blocks", "Tables", "Tectonic", "XMP"],
@@ -169,7 +168,9 @@ const FEATURED_CATEGORIES: CategoryShowcase[] = [
     titleAccent: "Study",
     description:
       "Lecture notes, cheat sheets, and study guides featuring alerts, keycaps, 3-state checklists, and definition lists.",
-    Preview: NotesCategoryPreview,
+    thumbnailSrc: "/images/categories/notes-study.webp",
+    thumbnailAlt:
+      "Open ruled study notebook with a black woven bookmark ribbon in soft directional studio light",
     icon: NotebookTextIcon,
     accentTags: ["Cheat Sheets", "Keycaps"],
     metaTags: ["Alerts", "Checklists", "Definitions", "XMP"],
@@ -184,7 +185,9 @@ const FEATURED_CATEGORIES: CategoryShowcase[] = [
     titleAccent: "Guide",
     description:
       "Multi-chapter handbooks, documentation books, and illustrated editions with vector TikZ artwork and callout panels.",
-    Preview: BookCategoryPreview,
+    thumbnailSrc: "/images/categories/book-guide.webp",
+    thumbnailAlt:
+      "Stack of minimalist white hardcover monographs with crisp typographic spines",
     icon: AtomIcon,
     accentTags: ["Multi-Chapter", "TikZ Art"],
     metaTags: ["Handbooks", "Callouts", "Vector", "XMP"],
@@ -526,14 +529,27 @@ export function LandingPage() {
                       </p>
                     </div>
 
-                    {/* Architectural layout blueprint schematic for this category */}
-                    <div className="bg-dots relative aspect-[16/10] overflow-hidden border-b border-line">
-                      <cat.Preview className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
+                    {/* Minimal editorial photography thumbnail for this category */}
+                    <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-sunken">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={cat.thumbnailSrc}
+                        alt={cat.thumbnailAlt}
+                        width={1280}
+                        height={800}
+                        loading="lazy"
+                        decoding="async"
+                        className="category-thumb-img h-full w-full object-cover object-center group-hover:scale-[1.035]"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="category-thumb-veil pointer-events-none absolute inset-0"
+                      />
                     </div>
 
                     {/* Card body with floating icon badge, split-color title, and spec chips */}
                     <div className="flex flex-1 flex-col px-6 pb-6 md:px-7 md:pb-7">
-                      <span className="relative -mt-7 flex h-14 w-14 shrink-0 items-center justify-center border border-line bg-bg-raised text-(--app-ink) shadow-[0_6px_14px_rgba(0,0,0,0.22)] transition-transform duration-300 ease-out group-hover:-translate-y-1">
+                      <span className="relative z-10 -mt-7 flex h-14 w-14 shrink-0 items-center justify-center border border-line bg-bg-raised text-(--app-ink) shadow-[0_6px_16px_rgba(0,0,0,0.16)] transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:border-(--app)">
                         <DynamicIcon icon={cat.icon} className="h-6 w-6" />
                       </span>
 

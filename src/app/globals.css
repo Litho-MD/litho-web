@@ -420,6 +420,64 @@ html[data-ruler="on"]::-webkit-scrollbar {
   }
 }
 
+/* Minimal editorial category thumbnail tonal adaptation (light & dark themes) */
+.category-thumb-img {
+  filter: brightness(0.99) contrast(1.02);
+  transition:
+    transform 650ms var(--ease-out),
+    filter 400ms var(--ease-out);
+}
+
+.group:hover .category-thumb-img {
+  filter: brightness(1.02) contrast(1.03);
+}
+
+.category-thumb-veil {
+  background: linear-gradient(
+    to top,
+    rgba(16, 16, 20, 0.08) 0%,
+    rgba(16, 16, 20, 0.02) 32%,
+    transparent 65%
+  );
+  transition: opacity 400ms var(--ease-out);
+}
+
+:root[data-theme="dark"] .category-thumb-img {
+  filter: brightness(0.56) contrast(1.18) saturate(0.8);
+}
+
+:root[data-theme="dark"] .group:hover .category-thumb-img {
+  filter: brightness(0.72) contrast(1.12) saturate(0.9);
+}
+
+:root[data-theme="dark"] .category-thumb-veil {
+  background: linear-gradient(
+    to top,
+    rgba(16, 16, 20, 0.72) 0%,
+    rgba(16, 16, 20, 0.24) 48%,
+    rgba(16, 16, 20, 0.32) 100%
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .category-thumb-img {
+    filter: brightness(0.56) contrast(1.18) saturate(0.8);
+  }
+
+  :root:not([data-theme="light"]) .group:hover .category-thumb-img {
+    filter: brightness(0.72) contrast(1.12) saturate(0.9);
+  }
+
+  :root:not([data-theme="light"]) .category-thumb-veil {
+    background: linear-gradient(
+      to top,
+      rgba(16, 16, 20, 0.72) 0%,
+      rgba(16, 16, 20, 0.24) 48%,
+      rgba(16, 16, 20, 0.32) 100%
+    );
+  }
+}
+
 /* ===================== PER-APP / TEMPLATE ACCENT PALETTES ===================== */
 .app-thesis { --app: #e04f33; --app-ink: #c43b20; }
 .app-assignment { --app: #2f7bf5; --app-ink: #1a5bc4; }
