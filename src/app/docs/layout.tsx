@@ -1,6 +1,7 @@
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import type { CSSProperties, ReactNode } from "react";
+import { DocsAIAssistant } from "@/components/docs/docs-ai-assistant";
 import { DocsThemeMarker } from "@/components/docs/docs-theme-marker";
 import { SiteNav } from "@/components/editorial";
 import { source } from "@/lib/source";
@@ -60,6 +61,7 @@ export default function DocsRootLayout({ children }: { children: ReactNode }) {
         >
           {children}
         </DocsLayout>
+        <DocsAIAssistant />
       </div>
     </RootProvider>
   );

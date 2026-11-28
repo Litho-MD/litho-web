@@ -417,15 +417,17 @@ html[data-ruler="on"]::-webkit-scrollbar {
 }
 
 /* Minimal editorial category thumbnail tonal adaptation (light & dark themes) */
-.category-thumb-img {
+.category-thumb-tone {
   filter: brightness(0.99) contrast(1.02);
-  transition:
-    transform 650ms var(--ease-out),
-    filter 400ms var(--ease-out);
+  transition: filter 400ms var(--ease-out);
 }
 
-.group:hover .category-thumb-img {
+.group:hover .category-thumb-tone {
   filter: brightness(1.02) contrast(1.03);
+}
+
+.category-thumb-img {
+  transition: transform 650ms var(--ease-out);
 }
 
 .category-thumb-veil {
@@ -438,12 +440,12 @@ html[data-ruler="on"]::-webkit-scrollbar {
   transition: opacity 400ms var(--ease-out);
 }
 
-:root[data-theme="dark"] .category-thumb-img {
-  filter: brightness(0.56) contrast(1.18) saturate(0.8);
+:root[data-theme="dark"] .category-thumb-tone {
+  filter: brightness(0.62) contrast(1.16) saturate(1.15);
 }
 
-:root[data-theme="dark"] .group:hover .category-thumb-img {
-  filter: brightness(0.72) contrast(1.12) saturate(0.9);
+:root[data-theme="dark"] .group:hover .category-thumb-tone {
+  filter: brightness(0.76) contrast(1.12) saturate(1.15);
 }
 
 :root[data-theme="dark"] .category-thumb-veil {
@@ -456,12 +458,12 @@ html[data-ruler="on"]::-webkit-scrollbar {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .category-thumb-img {
-    filter: brightness(0.56) contrast(1.18) saturate(0.8);
+  :root:not([data-theme="light"]) .category-thumb-tone {
+    filter: brightness(0.62) contrast(1.16) saturate(1.15);
   }
 
-  :root:not([data-theme="light"]) .group:hover .category-thumb-img {
-    filter: brightness(0.72) contrast(1.12) saturate(0.9);
+  :root:not([data-theme="light"]) .group:hover .category-thumb-tone {
+    filter: brightness(0.76) contrast(1.12) saturate(1.15);
   }
 
   :root:not([data-theme="light"]) .category-thumb-veil {

@@ -9,6 +9,7 @@ import {
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { OpenAPIPage } from "@/components/docs/api-page";
 import { SiteFooter } from "@/components/editorial";
 import { getMarkdownUrl, source } from "@/lib/source";
@@ -17,11 +18,74 @@ import { getMDXComponents } from "@/mdx-components";
 const DOCS_REPO_BLOB_BASE =
   "https://github.com/Litho-MD/litho-web/blob/main/content/docs";
 
-export default async function Page(props: {
+function DocsPageSkeleton() {
+  return (
+    <>
+      <main
+        data-layout-main=""
+        className="grid [grid-area:main] justify-items-center"
+      >
+        <article
+          id="nd-page"
+          data-layout-content=""
+          aria-busy="true"
+          aria-label="Loading documentation page"
+          className="flex min-w-0 w-full flex-col"
+        >
+          <div className="relative flex h-[45px] items-center justify-between gap-4 border-b border-line bg-bg/85 px-6 backdrop-blur-sm md:px-10 xl:sticky xl:top-(--fd-docs-row-1) xl:z-10">
+            <div className="flex items-center gap-2">
+              <span className="hud-label text-faint">DOC</span>
+              <span aria-hidden="true" className="text-faint">
+                /
+              </span>
+              <span className="animate-shimmer inline-block h-3 w-28 border border-line bg-bg-raised" />
+            </div>
+          </div>
+
+          <header className="relative border-b border-line bg-bg-raised px-6 py-7 md:px-10 md:py-8">
+            <div className="animate-shimmer h-9 w-64 max-w-full border border-line bg-bg" />
+            <div className="animate-shimmer mt-3 h-4 w-full max-w-xl border border-line bg-bg" />
+          </header>
+
+          <div className="max-w-3xl flex-1 space-y-4 px-6 py-7 md:px-10 md:py-8">
+            <div className="animate-shimmer h-4 w-full border border-line bg-bg-raised" />
+            <div className="animate-shimmer h-4 w-5/6 border border-line bg-bg-raised" />
+            <div className="animate-shimmer h-4 w-2/3 border border-line bg-bg-raised" />
+            <div className="animate-shimmer mt-6 h-28 w-full border border-line bg-bg-raised" />
+          </div>
+
+          <SiteFooter embedded className="mt-auto" />
+        </article>
+      </main>
+
+      <div
+        id="nd-toc"
+        aria-hidden="true"
+        className="sticky top-(--fd-docs-row-1) flex h-[calc(var(--fd-docs-height)-var(--fd-docs-row-1))] w-(--fd-toc-width) flex-col [grid-area:toc] max-xl:hidden xl:layout:[--fd-toc-width:268px]"
+      >
+        <h3
+          id="toc-title"
+          className="inline-flex items-center gap-1.5 text-sm text-fd-muted-foreground"
+        >
+          On this page
+        </h3>
+        <div className="space-y-3">
+          <div className="animate-shimmer h-3 w-28 border border-line bg-bg-raised" />
+          <div className="animate-shimmer h-3 w-36 border border-line bg-bg-raised" />
+          <div className="animate-shimmer h-3 w-24 border border-line bg-bg-raised" />
+        </div>
+      </div>
+    </>
+  );
+}
+
+async function DocsPageContent({
+  params,
+}: {
   params: Promise<{ slug?: string[] }>;
 }) {
-  const params = await props.params;
-  const page = source.getPage(params.slug);
+  const { slug } = await params;
+  const page = source.getPage(slug);
   if (!page) notFound();
 
   const isOpenApi = page.type === "openapi";
@@ -72,6 +136,20 @@ export default async function Page(props: {
           </DocsDescription>
         )}
       </header>
+
+      <div
+        role="note"
+        className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-line bg-bg-sunken/70 px-6 py-2.5 md:px-10"
+      >
+        <span className="hud-label inline-flex items-center gap-1.5 border border-accent-ink/40 bg-accent/10 px-2 py-0.5 font-semibold text-accent-ink">
+          <span aria-hidden="true" className="h-1.5 w-1.5 bg-accent" />
+          Coming Soon
+        </span>
+        <p className="text-xs leading-relaxed text-muted">
+          Full documentation is currently in progress. Content below is an early
+          preview and may change.
+        </p>
+      </div>
     </>
   );
 
@@ -116,6 +194,16 @@ export default async function Page(props: {
         />
       </DocsBody>
     </DocsPage>
+  );
+}
+
+export default function Page(props: {
+  params: Promise<{ slug?: string[] }>;
+}) {
+  return (
+    <Suspense fallback={<DocsPageSkeleton />}>
+      <DocsPageContent params={props.params} />
+    </Suspense>
   );
 }
 

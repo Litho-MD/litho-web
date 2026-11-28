@@ -112,6 +112,7 @@ interface CategoryShowcase {
   number: string;
   id: string;
   appClass: string;
+  accentHex: string;
   eyebrow: string;
   titlePrefix: string;
   titleAccent: string;
@@ -124,11 +125,47 @@ interface CategoryShowcase {
   query: string;
 }
 
+function buildBlackToAccentTables(hex: string) {
+  const clean = hex.replace("#", "");
+  const cr = parseInt(clean.slice(0, 2), 16) / 255;
+  const cg = parseInt(clean.slice(2, 4), 16) / 255;
+  const cb = parseInt(clean.slice(4, 6), 16) / 255;
+
+  const stops = 17;
+  const edge0 = 0.16;
+  const edge1 = 0.44;
+  const rVals: string[] = [];
+  const gVals: string[] = [];
+  const bVals: string[] = [];
+
+  for (let i = 0; i < stops; i++) {
+    const x = i / (stops - 1);
+    const u = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+    const t = 1 - u * u * (3 - 2 * u);
+    const shade = 0.8 + 0.28 * Math.min(x / 0.28, 1);
+
+    const r = Math.max(0, Math.min(1, x * (1 - t) + Math.min(1, cr * shade) * t));
+    const g = Math.max(0, Math.min(1, x * (1 - t) + Math.min(1, cg * shade) * t));
+    const b = Math.max(0, Math.min(1, x * (1 - t) + Math.min(1, cb * shade) * t));
+
+    rVals.push(r.toFixed(4));
+    gVals.push(g.toFixed(4));
+    bVals.push(b.toFixed(4));
+  }
+
+  return {
+    r: rVals.join(" "),
+    g: gVals.join(" "),
+    b: bVals.join(" "),
+  };
+}
+
 const FEATURED_CATEGORIES: CategoryShowcase[] = [
   {
     number: "01",
     id: "academic-thesis",
     appClass: "app-thesis",
+    accentHex: "#e04f33",
     eyebrow: "Dissertations & FYP",
     titlePrefix: "Academic & ",
     titleAccent: "Thesis",
@@ -146,6 +183,7 @@ const FEATURED_CATEGORIES: CategoryShowcase[] = [
     number: "02",
     id: "assignment-lab",
     appClass: "app-assignment",
+    accentHex: "#2f7bf5",
     eyebrow: "Coursework & Labs",
     titlePrefix: "Assignment & ",
     titleAccent: "Lab",
@@ -163,6 +201,7 @@ const FEATURED_CATEGORIES: CategoryShowcase[] = [
     number: "03",
     id: "notes-study",
     appClass: "app-notes",
+    accentHex: "#10b981",
     eyebrow: "Technical Guides",
     titlePrefix: "Notes & ",
     titleAccent: "Study",
@@ -180,6 +219,7 @@ const FEATURED_CATEGORIES: CategoryShowcase[] = [
     number: "04",
     id: "book-guide",
     appClass: "app-physics",
+    accentHex: "#f59e0b",
     eyebrow: "Long-Form & Illustrated",
     titlePrefix: "Book & ",
     titleAccent: "Guide",
@@ -194,6 +234,11 @@ const FEATURED_CATEGORIES: CategoryShowcase[] = [
     query: "?category=book-guide",
   },
 ];
+
+const CATEGORY_ACCENT_FILTERS = FEATURED_CATEGORIES.map((cat) => ({
+  id: `cat-black-accent-${cat.id}`,
+  tables: buildBlackToAccentTables(cat.accentHex),
+}));
 
 const MORE_CATEGORIES: ReadonlyArray<{ label: string; query: string }> = [
   { label: "Paper & Journal", query: "?category=paper-journal" },
@@ -504,6 +549,36 @@ export function LandingPage() {
           eyebrow="Template Categories"
           tagline="Browse declarative LaTeX layouts by category"
         >
+          {/* SVG color-transfer filters mapping black regions in category photography to each card's accent */}
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            width="0"
+            height="0"
+            className="pointer-events-none absolute h-0 w-0 overflow-hidden"
+          >
+            <defs>
+              {CATEGORY_ACCENT_FILTERS.map(({ id, tables }) => (
+                <filter
+                  key={id}
+                  id={id}
+                  x="0%"
+                  y="0%"
+                  width="100%"
+                  height="100%"
+                  colorInterpolationFilters="sRGB"
+                >
+                  <feColorMatrix type="saturate" values="0" />
+                  <feComponentTransfer>
+                    <feFuncR type="table" tableValues={tables.r} />
+                    <feFuncG type="table" tableValues={tables.g} />
+                    <feFuncB type="table" tableValues={tables.b} />
+                  </feComponentTransfer>
+                </filter>
+              ))}
+            </defs>
+          </svg>
+
           <div className="overflow-hidden bg-bg">
             <div
               data-reveal-group="true"
@@ -531,16 +606,21 @@ export function LandingPage() {
 
                     {/* Minimal editorial photography thumbnail for this category */}
                     <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-sunken">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={cat.thumbnailSrc}
-                        alt={cat.thumbnailAlt}
-                        width={1280}
-                        height={800}
-                        loading="lazy"
-                        decoding="async"
-                        className="category-thumb-img h-full w-full object-cover object-center group-hover:scale-[1.035]"
-                      />
+                      <div className="category-thumb-tone h-full w-full">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={cat.thumbnailSrc}
+                          alt={cat.thumbnailAlt}
+                          width={1280}
+                          height={800}
+                          loading="lazy"
+                          decoding="async"
+                          style={{
+                            filter: `url(#cat-black-accent-${cat.id})`,
+                          }}
+                          className="category-thumb-img h-full w-full object-cover object-center group-hover:scale-[1.035]"
+                        />
+                      </div>
                       <span
                         aria-hidden="true"
                         className="category-thumb-veil pointer-events-none absolute inset-0"
