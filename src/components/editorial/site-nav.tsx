@@ -2,11 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDownIcon, MenuIcon, XIcon } from "lucide-react";
+import {
+  ArrowUpRightIcon,
+  ChevronDownIcon,
+  MenuIcon,
+  XIcon,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useCurrentHost } from "@/lib/use-site-nav";
-import { GITHUB_ORG_URL } from "@/config/apps";
+import {
+  CORE_REPO_URL,
+  GITHUB_ORG_URL,
+  REGISTRY_SUBMIT_URL,
+} from "@/config/apps";
 import { resolveSiteHref, SITES, type SiteKey } from "@/lib/sites";
 import { LithoMark } from "./litho-mark";
 import { ThemeToggle } from "./theme-toggle";
@@ -43,14 +52,22 @@ const NAV_GROUPS: Record<string, NavGroup> = {
         suffix: "?mode=extract",
       },
       {
-        label: "Template Marketplace",
-        description: "Browse vetted declarative LaTeX templates",
-        site: "marketplace",
+        label: "API Playground",
+        description: "Inspect OpenAPI schemas and run live test requests",
+        site: "docs",
+        suffix: "/api-reference/compileDocument",
       },
       {
-        label: "Documentation",
-        description: "Dialect spec, schemas, and CLI reference",
-        site: "docs",
+        label: "Submit a Template",
+        description: "Publish a declarative LaTeX template to the registry",
+        href: REGISTRY_SUBMIT_URL,
+        external: true,
+      },
+      {
+        label: "CLI & MCP Server",
+        description: "Local Python compiler, sandbox worker, and AI tools",
+        href: CORE_REPO_URL,
+        external: true,
       },
     ],
   },
@@ -148,6 +165,7 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
 
   const renderDropdown = (group: NavGroup) => {
     const isOpen = openMenu === group.id;
+    const isGroupActive = group.id === "workspace" && isActive("editor");
     return (
       <li key={group.id} className="relative flex items-stretch">
         <button
@@ -157,10 +175,12 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
           className={twMerge(
             linkWrap,
             "cursor-pointer focus:outline-none",
-            isOpen ? "text-ink" : "text-muted hover:text-ink",
+            isOpen || isGroupActive ? "text-ink" : "text-muted hover:text-ink",
           )}
         >
-          <span className={twMerge(pillBase, isOpen && pillActive)}>
+          <span
+            className={twMerge(pillBase, (isOpen || isGroupActive) && pillActive)}
+          >
             {group.label}
             <ChevronDownIcon
               aria-hidden="true"
@@ -173,7 +193,7 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
         </button>
 
         {isOpen && (
-          <div className="absolute left-0 top-full z-50 w-72 border border-line bg-bg shadow-xl">
+          <div className="absolute left-0 top-full z-50 w-76 border border-line bg-bg shadow-xl">
             <ul className="divide-y divide-line">
               {group.children.map((item) => {
                 const target = item.site
@@ -184,8 +204,14 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
 
                 const content = (
                   <>
-                    <div className="hud-label text-ink group-hover/item:text-invert-fg">
-                      {item.label}
+                    <div className="hud-label flex items-center justify-between gap-2 text-ink group-hover/item:text-invert-fg">
+                      <span>{item.label}</span>
+                      {item.external && (
+                        <ArrowUpRightIcon
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5 shrink-0 text-faint group-hover/item:text-invert-fg/75"
+                        />
+                      )}
                     </div>
                     <div className="mt-1 text-xs leading-snug text-muted group-hover/item:text-invert-fg/75">
                       {item.description}
@@ -337,9 +363,23 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
           <ul className="divide-y divide-line">
             {[
               { label: "Home", ...homeLink },
-              { label: "Editor", ...editorLink },
-              { label: "Templates", ...marketplaceLink },
+              { label: "Markdown Editor", ...editorLink },
+              {
+                label: "PDF Source Extractor",
+                ...resolveLink("editor", "?mode=extract"),
+              },
+              {
+                label: "API Playground",
+                ...resolveLink("docs", "/api-reference/compileDocument"),
+              },
               { label: "Docs", ...docsLink },
+              { label: "Templates", ...marketplaceLink },
+              {
+                label: "Submit a Template",
+                href: REGISTRY_SUBMIT_URL,
+                external: true,
+                newTab: true,
+              },
               {
                 label: "GitHub",
                 href: GITHUB_ORG_URL,

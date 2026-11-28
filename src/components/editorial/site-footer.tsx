@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { twMerge } from "tailwind-merge";
 import { useCurrentHost } from "@/lib/use-site-nav";
 import {
   CONTACT_EMAIL,
@@ -127,7 +128,14 @@ const FOOTER_COLUMNS: ReadonlyArray<{
   },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({
+  embedded = false,
+  className,
+}: {
+  /** Render flush inside a content column (e.g. beside a persistent sidebar) with container-aware grid sizing. */
+  embedded?: boolean;
+  className?: string;
+} = {}) {
   const host = useCurrentHost();
 
   const resolveItem = (item: FooterLinkItem) => {
@@ -144,10 +152,28 @@ export function SiteFooter() {
   };
 
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto max-w-[1280px] border-x border-line">
-        <div className="grid gap-px bg-line md:grid-cols-4 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
-          <div className="bg-bg p-6 md:col-span-4 md:p-10 lg:col-span-1">
+    <footer className={twMerge("border-t border-line", embedded && "@container", className)}>
+      <div
+        className={twMerge(
+          embedded ? "w-full" : "mx-auto max-w-[1280px] border-x border-line",
+        )}
+      >
+        <div
+          className={twMerge(
+            "grid gap-px bg-line",
+            embedded
+              ? "@sm:grid-cols-2 @3xl:grid-cols-4"
+              : "md:grid-cols-4 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]",
+          )}
+        >
+          <div
+            className={twMerge(
+              "bg-bg p-6",
+              embedded
+                ? "@sm:col-span-2 @3xl:col-span-4 md:px-8 md:py-7"
+                : "md:col-span-4 md:p-10 lg:col-span-1",
+            )}
+          >
             <div className="flex items-center gap-2.5 text-ink-strong">
               <LithoMark className="h-7 w-auto" accentTop />
               <span className="font-display text-xl tracking-[-0.03em]">
@@ -169,7 +195,7 @@ export function SiteFooter() {
             <nav
               key={col.title}
               aria-label={col.title}
-              className="bg-bg p-6 md:p-8"
+              className={twMerge("bg-bg p-6", embedded ? "md:p-7" : "md:p-8")}
             >
               <p className="hud-label text-faint">{col.title}</p>
               <ul className="mt-4 flex flex-col gap-2.5">
@@ -202,7 +228,12 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-2 border-t border-line bg-bg px-6 py-4 sm:flex-row sm:items-center md:px-10">
+        <div
+          className={twMerge(
+            "flex min-h-12 flex-col items-start justify-center gap-1.5 border-t border-line bg-bg px-6 py-3 sm:h-12 sm:flex-row sm:items-center sm:justify-between sm:py-0",
+            embedded ? "md:px-8" : "md:px-10",
+          )}
+        >
           <p className="hud-label text-faint">
             © 2026 Litho-MD
           </p>

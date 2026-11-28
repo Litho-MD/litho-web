@@ -29,6 +29,7 @@ html[data-docs-theme="editorial"] [data-base-ui-portal] * {
 /* Full-bleed architectural 3-column drafting grid (Sidebar | Main | TOC) */
 #nd-docs-layout {
   --fd-layout-width: 100%;
+  min-height: calc(var(--fd-docs-height) - var(--fd-docs-row-1)) !important;
   background: var(--bg);
   color: var(--ink);
 }
@@ -143,10 +144,13 @@ html[data-docs-theme="editorial"] [data-base-ui-portal] * {
   color: var(--ink-strong) !important;
 }
 
-/* Sidebar footer separator + intersection crosshair */
+/* Sidebar footer separator + intersection crosshair — matches SiteFooter bottom bar (48px) */
 #nd-sidebar > div:last-child {
   position: relative;
   border-top: 1px solid var(--line);
+  height: 3rem !important;
+  padding: 0 1rem !important;
+  justify-content: center;
 }
 
 #nd-sidebar:not([data-collapsed="true"]) > div:last-child::after {
@@ -495,7 +499,7 @@ html[data-docs-theme="editorial"] [data-base-ui-portal] * {
 /* ===================== SEGMENTED ACTION BAR (COPY MARKDOWN / OPEN IN CLAUDE) ===================== */
 .docs-action-btn {
   border: none !important;
-  border-inline-end: 1px solid var(--line) !important;
+  border-inline-start: 1px solid var(--line) !important;
   background: transparent !important;
   color: var(--muted) !important;
   font-family: var(--font-mono) !important;
@@ -503,7 +507,8 @@ html[data-docs-theme="editorial"] [data-base-ui-portal] * {
   font-weight: 600 !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
-  padding: 0.65rem 1rem !important;
+  padding: 0 0.9rem !important;
+  min-height: 44px !important;
   height: auto !important;
   transition:
     background-color 120ms linear,

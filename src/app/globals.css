@@ -248,9 +248,11 @@ body {
   color: #ffffff;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: 2px;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
 }
 
 /* Hide native scrollbar when custom drafting ruler scrollbar is active */

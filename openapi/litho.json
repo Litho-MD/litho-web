@@ -47,12 +47,12 @@
                   "markdown": {
                     "type": "string",
                     "description": "Raw Litho Markdown source including YAML frontmatter.",
-                    "example": "---\ntitle: Quarterly Review\ntemplate: io.github.litho-md.template-modern-notes\n---\n\n# Overview\n\nCompiled with **Litho**."
+                    "example": "---\ntitle: Quarterly Review\ntemplate: io.github.example.my-template\n---\n\n# Overview\n\nCompiled with **Litho**."
                   },
                   "template": {
                     "type": "string",
                     "description": "Optional reverse-DNS template ID overriding frontmatter.",
-                    "example": "io.github.litho-md.template-modern-notes"
+                    "example": "io.github.example.my-template"
                   },
                   "embedSource": {
                     "type": "boolean",
@@ -185,7 +185,7 @@
                     },
                     "templateId": {
                       "type": "string",
-                      "example": "io.github.litho-md.template-modern-notes"
+                      "example": "io.github.example.my-template"
                     },
                     "templateCommit": {
                       "type": "string",
@@ -263,7 +263,7 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "example": "io.github.litho-md.template-ieee-paper"
+                            "example": "io.github.example.paper-template"
                           },
                           "name": {
                             "type": "string",

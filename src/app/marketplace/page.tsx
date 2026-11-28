@@ -1,20 +1,33 @@
 import type { Metadata } from "next";
-import { ComingSoonView, ReusableAsteriskIcon } from "@/components/editorial";
+import { Suspense } from "react";
+import { SiteFooter, SiteNav } from "@/components/editorial";
+import { MarketplaceBrowser } from "@/components/marketplace";
+import { getMarketplaceCatalog } from "@/lib/marketplace/registry";
 
 export const metadata: Metadata = {
-  title: "Marketplace · Coming Soon",
+  title: "Template Marketplace",
   description:
-    "The Litho Template Marketplace for vetted declarative LaTeX templates is coming soon.",
+    "Browse vetted declarative LaTeX templates for Litho. Inspect schemas, Tier-3 shortcodes, and exact-commit security scans.",
 };
 
-export default function MarketplacePage() {
+function MarketplaceFallback() {
   return (
-    <ComingSoonView
-      site="marketplace"
-      domain="marketplace.lithomd.tech"
-      title="Marketplace coming soon."
-      description="The web catalog for discovering and installing vetted declarative LaTeX templates directly in Litho is currently under construction."
-      icon={<ReusableAsteriskIcon className="h-16 w-16" />}
-    />
+    <div className="mx-auto max-w-[1280px] flex-1 border-x border-line px-6 py-16 md:px-10">
+      <p className="hud-label text-faint">Loading template registry…</p>
+    </div>
+  );
+}
+
+export default async function MarketplacePage() {
+  const catalog = await getMarketplaceCatalog();
+
+  return (
+    <div className="flex min-h-screen flex-col bg-bg text-ink">
+      <SiteNav active="marketplace" />
+      <Suspense fallback={<MarketplaceFallback />}>
+        <MarketplaceBrowser catalog={catalog} />
+      </Suspense>
+      <SiteFooter />
+    </div>
   );
 }

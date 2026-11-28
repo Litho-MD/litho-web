@@ -12,7 +12,7 @@ export function Kbd({
       {keys.map((token, i) => (
         <kbd
           key={`${token}-${i}`}
-          className="inline-flex min-w-[1.4em] items-center justify-center rounded-[3px] border border-ui-controls-border bg-base-fg/10 px-1.5 py-0.5 font-mono text-[11px] font-medium leading-none text-base-fg/90"
+          className="inline-flex min-w-[1.4em] items-center justify-center rounded-none border border-line bg-bg px-1.5 py-0.5 font-mono text-[10px] font-medium leading-none tracking-[0.04em] text-ink"
         >
           {token}
         </kbd>

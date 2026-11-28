@@ -4,20 +4,18 @@ import {
   DocsPage,
   DocsTitle,
   MarkdownCopyButton,
-  PageBreadcrumb,
   ViewOptionsPopover,
 } from "fumadocs-ui/layouts/docs/page";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { OpenAPIPage } from "@/components/docs/api-page";
+import { SiteFooter } from "@/components/editorial";
 import { getMarkdownUrl, source } from "@/lib/source";
 import { getMDXComponents } from "@/mdx-components";
 
 const DOCS_REPO_BLOB_BASE =
   "https://github.com/Litho-MD/litho-web/blob/main/content/docs";
-
-export const instant = false;
 
 export default async function Page(props: {
   params: Promise<{ slug?: string[] }>;
@@ -39,8 +37,8 @@ export default async function Page(props: {
 
   const headerBand = (
     <>
-      {/* Full-span eyebrow bar mirroring ChoreoSection, welded to Sidebar & TOC vertical rails */}
-      <div className="relative flex min-h-11 flex-wrap items-center justify-between gap-4 border-b border-line bg-bg/75 px-6 py-2.5 backdrop-blur-sm md:px-10">
+      {/* Single 44px top bar combining section label + Markdown/AI actions, aligned with TOC */}
+      <div className="relative flex min-h-11 items-stretch justify-between gap-4 border-b border-line bg-bg/80 backdrop-blur-sm">
         <span
           aria-hidden="true"
           className="docs-tick-left tick tick-half z-20 hidden -top-[5px] -left-[6px] md:block"
@@ -61,8 +59,9 @@ export default async function Page(props: {
             className="tick z-20 hidden -bottom-[6px] -right-[6px] xl:block"
           />
         )}
-        <div className="flex min-w-0 items-center gap-3">
-          <p className="hud-label text-muted">
+
+        <div className="flex min-w-0 items-center px-6 md:px-10">
+          <p className="hud-label truncate text-muted">
             <span className="text-faint">{isOpenApi ? "API" : "DOC"}</span>
             <span aria-hidden="true" className="mx-2 text-faint">
               /
@@ -70,11 +69,22 @@ export default async function Page(props: {
             <span className="text-accent-ink">{sectionLabel}</span>
           </p>
         </div>
-        <PageBreadcrumb className="hud-label text-faint" />
+
+        <div className="flex shrink-0 items-stretch">
+          <MarkdownCopyButton
+            markdownUrl={markdownUrl}
+            className="docs-action-btn"
+          />
+          <ViewOptionsPopover
+            markdownUrl={markdownUrl}
+            githubUrl={githubUrl}
+            className="docs-action-btn"
+          />
+        </div>
       </div>
 
-      {/* Full-span page header band with segmented bottom action bar */}
-      <header className="relative border-b border-line bg-bg-raised">
+      {/* Compact title + description band */}
+      <header className="relative border-b border-line bg-bg-raised px-6 py-7 md:px-10 md:py-8">
         <span
           aria-hidden="true"
           className="docs-tick-left tick z-20 hidden -bottom-[6px] -left-[6px] md:block"
@@ -86,38 +96,14 @@ export default async function Page(props: {
           />
         )}
 
-        <div className="px-6 py-8 md:px-10 md:py-10">
-          <DocsTitle className="font-display text-3xl font-medium leading-[1.04] tracking-[-0.03em] text-ink-strong sm:text-4xl">
-            {page.data.title}
-          </DocsTitle>
-          {page.data.description && (
-            <DocsDescription className="mt-3 mb-0 max-w-2xl text-base leading-relaxed text-muted">
-              {page.data.description}
-            </DocsDescription>
-          )}
-        </div>
-
-        <div className="relative flex flex-wrap items-stretch border-t border-line bg-bg">
-          <span
-            aria-hidden="true"
-            className="docs-tick-left tick z-20 hidden -top-[6px] -left-[6px] md:block"
-          />
-          {hasRightRail && (
-            <span
-              aria-hidden="true"
-              className="tick z-20 hidden -top-[6px] -right-[6px] xl:block"
-            />
-          )}
-          <MarkdownCopyButton
-            markdownUrl={markdownUrl}
-            className="docs-action-btn"
-          />
-          <ViewOptionsPopover
-            markdownUrl={markdownUrl}
-            githubUrl={githubUrl}
-            className="docs-action-btn"
-          />
-        </div>
+        <DocsTitle className="font-display text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-ink-strong sm:text-4xl">
+          {page.data.title}
+        </DocsTitle>
+        {page.data.description && (
+          <DocsDescription className="mt-2.5 mb-0 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+            {page.data.description}
+          </DocsDescription>
+        )}
       </header>
     </>
   );
@@ -128,10 +114,13 @@ export default async function Page(props: {
         toc={page.data.toc}
         full={page.data.full}
         breadcrumb={{ enabled: false }}
-        footer={{ className: "docs-pagination" }}
+        footer={{
+          className: "docs-pagination",
+          children: <SiteFooter embedded />,
+        }}
       >
         {headerBand}
-        <DocsBody className="px-6 py-8 md:px-10 md:py-10">
+        <DocsBody className="px-6 py-7 md:px-10 md:py-8">
           <OpenAPIPage {...page.data.getOpenAPIPageProps()} />
         </DocsBody>
       </DocsPage>
@@ -145,10 +134,13 @@ export default async function Page(props: {
       toc={page.data.toc}
       full={page.data.full}
       breadcrumb={{ enabled: false }}
-      footer={{ className: "docs-pagination" }}
+      footer={{
+        className: "docs-pagination",
+        children: <SiteFooter embedded />,
+      }}
     >
       {headerBand}
-      <DocsBody className="max-w-4xl px-6 py-8 md:px-10 md:py-10">
+      <DocsBody className="max-w-3xl px-6 py-7 md:px-10 md:py-8">
         <MDX
           components={getMDXComponents({
             a: createRelativeLink(source, page),

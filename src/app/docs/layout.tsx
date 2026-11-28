@@ -2,7 +2,7 @@ import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import type { CSSProperties, ReactNode } from "react";
 import { DocsThemeMarker } from "@/components/docs/docs-theme-marker";
-import { SiteFooter, SiteNav } from "@/components/editorial";
+import { SiteNav } from "@/components/editorial";
 import { source } from "@/lib/source";
 import "./docs-theme.css";
 
@@ -24,7 +24,7 @@ export default function DocsRootLayout({ children }: { children: ReactNode }) {
           themeSwitch={{ enabled: false }}
           containerProps={{
             style: {
-              "--fd-banner-height": "48px",
+              "--fd-banner-height": "49px",
             } as CSSProperties,
           }}
           nav={{
@@ -37,7 +37,7 @@ export default function DocsRootLayout({ children }: { children: ReactNode }) {
           }}
           sidebar={{
             footer: (
-              <div className="flex items-center justify-between pt-1">
+              <div className="flex w-full items-center justify-between">
                 <a
                   href="/llms.txt"
                   target="_blank"
@@ -60,7 +60,6 @@ export default function DocsRootLayout({ children }: { children: ReactNode }) {
         >
           {children}
         </DocsLayout>
-        <SiteFooter />
       </div>
     </RootProvider>
   );

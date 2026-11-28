@@ -8,14 +8,22 @@ export const WORDMARK_STRETCH = 125;
 
 /**
  * Routes where full-viewport app shells own their own internal scroll containers
- * (e.g. split-pane Editor, Fumadocs), so SmoothScroll and RulerScrollbar stay out of the way.
+ * or side rails (Editor, Fumadocs, Marketplace), so SmoothScroll and RulerScrollbar stay out of the way.
  */
-export const SCROLL_EXCLUDED_PREFIXES: readonly string[] = ["/editor", "/docs"];
+export const SCROLL_EXCLUDED_PREFIXES: readonly string[] = [
+  "/editor",
+  "/docs",
+  "/marketplace",
+];
 
 export function isScrollExcludedRoute(pathname: string | null): boolean {
   if (typeof window !== "undefined") {
     const host = window.location.hostname.toLowerCase();
-    if (host.startsWith("docs.") || host.startsWith("editor.")) {
+    if (
+      host.startsWith("docs.") ||
+      host.startsWith("editor.") ||
+      host.startsWith("marketplace.")
+    ) {
       return true;
     }
   }
