@@ -96,7 +96,7 @@
                       "type": "array",
                       "items": {
                         "type": "object",
-                        "properties": {
+                        "propertiGes": {
                           "severity": {
                             "type": "string",
                             "enum": ["info", "warning"]

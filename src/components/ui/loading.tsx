@@ -90,11 +90,11 @@ export function PageLoading({
     >
       <span
         aria-hidden="true"
-        className="tick tick-half z-20 -top-[6px] -left-[6px]"
+        className="tick z-20 -top-[6px] -left-[6px]"
       />
       <span
         aria-hidden="true"
-        className="tick tick-half z-20 -top-[6px] -right-[6px]"
+        className="tick z-20 -top-[6px] -right-[6px]"
       />
 
       {/* Indeterminate hairline sweep along the top rule */}

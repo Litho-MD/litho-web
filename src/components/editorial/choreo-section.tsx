@@ -20,7 +20,7 @@ export interface ChoreoSectionProps {
  * Architectural section frame matching getartcraft.com:
  * - Full-bleed top hairline rule (`data-draw-rule`)
  * - Centered `max-w-[1280px]` vertical hairline column container
- * - Top-left & top-right crosshair registration ticks (`.tick.tick-half`)
+ * - Top-left & top-right crosshair registration ticks (`.tick`)
  * - Optional sticky 48px-offset frosted eyebrow bar (`01 / Title`)
  */
 export function ChoreoSection({
@@ -54,12 +54,12 @@ export function ChoreoSection({
         <span
           aria-hidden="true"
           data-draw-tick="true"
-          className="tick tick-half z-[31] -top-[5px] -left-[6px]"
+          className="tick z-[31] -top-[5px] -left-[6px]"
         />
         <span
           aria-hidden="true"
           data-draw-tick="true"
-          className="tick tick-half z-[31] -top-[5px] -right-[5px]"
+          className="tick z-[31] -top-[5px] -right-[5px]"
         />
         {eyebrow && (
           <div

@@ -357,7 +357,7 @@ html[data-docs-theme="editorial"] [data-base-ui-portal] * {
 
 /* Code blocks & tabbed code groups */
 #nd-page figure.shiki {
-  border: 1px solid var(--line) !important;
+  /* border: 1px solid var(--line) !important; */
   background: var(--bg-raised) !important;
   box-shadow: none !important;
 }

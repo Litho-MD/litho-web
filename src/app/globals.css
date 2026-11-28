@@ -381,10 +381,6 @@ html[data-ruler="on"]::-webkit-scrollbar {
   left: 5px;
 }
 
-.tick-half::before {
-  top: 5px;
-}
-
 .tick::after {
   height: 1px;
   top: 5px;

@@ -57,20 +57,20 @@ export function TemplateDetailView({
   const editorHref = `${editorResolved.href}?template=${encodeURIComponent(template.id)}`;
 
   const installSnippets: Record<InstallTab, { label: string; content: string }> =
-    {
-      frontmatter: {
-        label: "Frontmatter",
-        content: getTemplateFrontmatter(template),
-      },
-      cli: {
-        label: "CLI",
-        content: `${getTemplateCliCommand(template)}\nlitho build document.md --output document.pdf`,
-      },
-      git: {
-        label: "Git",
-        content: getTemplateGitCommand(template),
-      },
-    };
+  {
+    frontmatter: {
+      label: "Frontmatter",
+      content: getTemplateFrontmatter(template),
+    },
+    cli: {
+      label: "CLI",
+      content: `${getTemplateCliCommand(template)}\nlitho build document.md --output document.pdf`,
+    },
+    git: {
+      label: "Git",
+      content: getTemplateGitCommand(template),
+    },
+  };
 
   const activeSnippet = installSnippets[installTab];
 
@@ -188,65 +188,67 @@ export function TemplateDetailView({
                   {template.description}
                 </p>
 
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {template.tags.map((tag) => (
-                    <Link
-                      key={tag}
-                      href={`/marketplace?q=${encodeURIComponent(`tag:${tag}`)}`}
-                      className="border border-line bg-bg px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted hover:border-invert-bg hover:bg-invert-bg hover:text-invert-fg"
+                {template.tags.length > 0 && (
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {template.tags.map((tag) => (
+                      <Link
+                        key={tag}
+                        href={`/marketplace?q=${encodeURIComponent(`tag:${tag}`)}`}
+                        className="border border-line bg-bg px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted hover:border-invert-bg hover:bg-invert-bg hover:text-invert-fg"
+                      >
+                        #{tag}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+
+                <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                  {editorResolved.external ? (
+                    <a
+                      href={editorHref}
+                      className="hud-label inline-flex h-10 items-center gap-2 whitespace-nowrap border border-invert-bg bg-invert-bg px-4 font-bold text-invert-fg transition-opacity hover:opacity-85"
                     >
-                      #{tag}
+                      <PenToolIcon className="h-3.5 w-3.5" />
+                      Open in Editor
+                    </a>
+                  ) : (
+                    <Link
+                      href={editorHref}
+                      className="hud-label inline-flex h-10 items-center gap-2 whitespace-nowrap border border-invert-bg bg-invert-bg px-4 font-bold text-invert-fg transition-opacity hover:opacity-85"
+                    >
+                      <PenToolIcon className="h-3.5 w-3.5" />
+                      Open in Editor
                     </Link>
-                  ))}
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => copyValue("id", template.id, "template ID")}
+                    className="hud-label inline-flex h-10 cursor-pointer items-center gap-2 whitespace-nowrap border border-line bg-bg px-3.5 text-ink transition-colors hover:border-invert-bg hover:bg-invert-bg hover:text-invert-fg"
+                  >
+                    {copiedKey === "id" ? (
+                      <CheckIcon className="h-3.5 w-3.5" />
+                    ) : (
+                      <CopyIcon className="h-3.5 w-3.5" />
+                    )}
+                    {copiedKey === "id" ? "Copied" : "Copy ID"}
+                  </button>
+
+                  <a
+                    href={template.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hud-label inline-flex h-10 items-center gap-1.5 whitespace-nowrap border border-line bg-bg px-3.5 text-muted transition-colors hover:border-invert-bg hover:bg-invert-bg hover:text-invert-fg"
+                  >
+                    GitHub
+                    <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                  </a>
                 </div>
               </div>
             </div>
-
-            <div className="mt-auto flex flex-wrap items-stretch border-t border-line bg-bg">
-              {editorResolved.external ? (
-                <a
-                  href={editorHref}
-                  className="hud-label inline-flex h-11 items-center gap-2 whitespace-nowrap border-r border-line bg-invert-bg px-5 font-bold text-invert-fg hover:opacity-85"
-                >
-                  <PenToolIcon className="h-3.5 w-3.5" />
-                  Open in Editor
-                </a>
-              ) : (
-                <Link
-                  href={editorHref}
-                  className="hud-label inline-flex h-11 items-center gap-2 whitespace-nowrap border-r border-line bg-invert-bg px-5 font-bold text-invert-fg hover:opacity-85"
-                >
-                  <PenToolIcon className="h-3.5 w-3.5" />
-                  Open in Editor
-                </Link>
-              )}
-
-              <button
-                type="button"
-                onClick={() => copyValue("id", template.id, "template ID")}
-                className="hud-label inline-flex h-11 cursor-pointer items-center gap-2 whitespace-nowrap border-r border-line px-4 text-ink hover:bg-invert-bg hover:text-invert-fg"
-              >
-                {copiedKey === "id" ? (
-                  <CheckIcon className="h-3.5 w-3.5" />
-                ) : (
-                  <CopyIcon className="h-3.5 w-3.5" />
-                )}
-                {copiedKey === "id" ? "Copied" : "Copy ID"}
-              </button>
-
-              <a
-                href={template.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hud-label inline-flex h-11 items-center gap-1.5 whitespace-nowrap border-r border-line px-4 text-muted hover:bg-invert-bg hover:text-invert-fg"
-              >
-                GitHub
-                <ArrowUpRightIcon className="h-3.5 w-3.5" />
-              </a>
-            </div>
           </section>
 
-          {/* Right Rail Top: Metadata aligned flush with Overview & its action bar */}
+          {/* Right Rail Top: Metadata aligned flush with Overview */}
           <aside className="relative flex flex-col border-t border-line bg-bg lg:border-t-0 lg:border-l">
             <span
               aria-hidden="true"
@@ -289,7 +291,7 @@ export function TemplateDetailView({
 
       {/* Band 2: Main documentation sections + embedded footer | Sticky TOC & Related Rail */}
       <div className="mx-auto grid max-w-[1280px] border-x border-line lg:grid-cols-[minmax(0,1fr)_280px]">
-          <div className="flex min-w-0 flex-col">
+        <div className="flex min-w-0 flex-col">
 
           {/* Install */}
           <section
@@ -406,7 +408,7 @@ export function TemplateDetailView({
                     </tbody>
                   </table>
                 </div>
-              ) : template.fields.length > 0 ? (
+              ) : template.fields.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 border border-line bg-bg-raised p-3.5">
                   {template.fields.map((field) => (
                     <code
@@ -417,14 +419,6 @@ export function TemplateDetailView({
                     </code>
                   ))}
                 </div>
-              ) : (
-                <p className="border border-line bg-bg-raised px-4 py-3 text-xs leading-relaxed text-muted">
-                  No custom frontmatter fields declared — only{" "}
-                  <code className="border border-line bg-bg px-1.5 py-0.5 font-mono text-[11px] text-ink">
-                    template: {template.id}
-                  </code>{" "}
-                  is needed.
-                </p>
               )}
             </div>
 
@@ -435,7 +429,7 @@ export function TemplateDetailView({
                   Shortcodes ({template.shortcodes.length})
                 </p>
                 {template.shortcodeSpecs &&
-                template.shortcodeSpecs.length > 0 ? (
+                  template.shortcodeSpecs.length > 0 ? (
                   <div className="overflow-hidden border border-line bg-bg">
                     <div className="-mr-px -mb-px grid sm:grid-cols-2">
                       {template.shortcodeSpecs.map((sc) => (
@@ -560,71 +554,71 @@ export function TemplateDetailView({
             </div>
           </section>
 
-            <SiteFooter embedded className="mt-auto" />
-          </div>
-
-          {/* Sticky Right Rail: TOC & Related Templates */}
-          <aside className="border-t border-line bg-bg lg:border-t-0 lg:border-l">
-            <div className="lg:sticky lg:top-12">
-              <div
-                className={twMerge(
-                  "p-5",
-                  related.length > 0 && "border-b border-line",
-                )}
-              >
-                <p className="hud-label text-faint">On this page</p>
-                <nav
-                  aria-label="On this page"
-                  className="mt-3 flex flex-col gap-2"
-                >
-                  {[
-                    { id: "overview", label: "Overview" },
-                    { id: "install", label: "Install & Usage" },
-                    {
-                      id: "schema",
-                      label:
-                        template.shortcodes.length > 0
-                          ? "Schema & Shortcodes"
-                          : "Schema & Packages",
-                    },
-                    { id: "verification", label: "Verification" },
-                  ].map((item) => (
-                    <a
-                      key={item.id}
-                      href={`#${item.id}`}
-                      className="font-mono text-xs text-muted hover:text-accent-ink"
-                    >
-                      {item.label}
-                    </a>
-                  ))}
-                </nav>
-              </div>
-
-              {related.length > 0 && (
-                <div className="p-5">
-                  <p className="hud-label text-faint">More templates</p>
-                  <ul className="mt-3 divide-y divide-line border border-line bg-bg-raised">
-                    {related.map((item) => (
-                      <li key={item.id}>
-                        <Link
-                          href={`/marketplace/${encodeURIComponent(item.id)}`}
-                          className="group block px-3 py-2.5 transition-colors hover:bg-invert-bg hover:text-invert-fg"
-                        >
-                          <p className="truncate font-display text-sm text-ink-strong group-hover:text-invert-fg">
-                            {item.name}
-                          </p>
-                          <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-faint group-hover:text-invert-fg/75">
-                            {item.category}
-                          </p>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-          </aside>
+          <SiteFooter embedded className="mt-auto" />
         </div>
+
+        {/* Sticky Right Rail: TOC & Related Templates */}
+        <aside className="border-t border-line bg-bg lg:border-t-0 lg:border-l">
+          <div className="lg:sticky lg:top-12">
+            <div
+              className={twMerge(
+                "p-5",
+                related.length > 0 && "border-b border-line",
+              )}
+            >
+              <p className="hud-label text-faint">On this page</p>
+              <nav
+                aria-label="On this page"
+                className="mt-3 flex flex-col gap-2"
+              >
+                {[
+                  { id: "overview", label: "Overview" },
+                  { id: "install", label: "Install & Usage" },
+                  {
+                    id: "schema",
+                    label:
+                      template.shortcodes.length > 0
+                        ? "Schema & Shortcodes"
+                        : "Schema & Packages",
+                  },
+                  { id: "verification", label: "Verification" },
+                ].map((item) => (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    className="font-mono text-xs text-muted hover:text-accent-ink"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+
+            {related.length > 0 && (
+              <div className="p-5">
+                <p className="hud-label text-faint">More templates</p>
+                <ul className="mt-3 divide-y divide-line border border-line bg-bg-raised">
+                  {related.map((item) => (
+                    <li key={item.id}>
+                      <Link
+                        href={`/marketplace/${encodeURIComponent(item.id)}`}
+                        className="group block px-3 py-2.5 transition-colors hover:bg-invert-bg hover:text-invert-fg"
+                      >
+                        <p className="truncate font-display text-sm text-ink-strong group-hover:text-invert-fg">
+                          {item.name}
+                        </p>
+                        <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-faint group-hover:text-invert-fg/75">
+                          {item.category}
+                        </p>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </aside>
+      </div>
 
       <TemplatePreviewLightbox
         template={lightboxOpen ? template : null}
