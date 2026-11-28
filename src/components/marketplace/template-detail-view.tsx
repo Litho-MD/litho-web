@@ -132,24 +132,25 @@ export function TemplateDetailView({
         </div>
       </div>
 
-      {/* Main 2-column grid (Content | Compact Sticky Rail) */}
-      <div className="mx-auto grid max-w-[1280px] border-x border-line lg:grid-cols-[minmax(0,1fr)_280px]">
-        <div className="flex min-w-0 flex-col">
-          {/* Portrait Preview + Overview Hero Side-by-Side */}
+      {/* Main 2-column shell (Content | Compact Right Rail) */}
+      <div className="mx-auto max-w-[1280px] border-x border-line">
+        {/* Band 1: Overview Hero & Metadata share one grid row so action bar + bottom border align cleanly */}
+        <div className="relative grid border-b border-line lg:grid-cols-[minmax(0,1fr)_280px]">
+          <span
+            aria-hidden="true"
+            className="tick z-20 -bottom-[6px] -left-[6px]"
+          />
+          <span
+            aria-hidden="true"
+            className="tick z-20 -bottom-[6px] -right-[6px]"
+          />
+
+          {/* Portrait Preview + Overview Hero */}
           <section
             id="overview"
-            className="relative scroll-mt-16 border-b border-line bg-bg-raised"
+            className="flex min-w-0 scroll-mt-16 flex-col bg-bg-raised"
           >
-            <span
-              aria-hidden="true"
-              className="tick z-20 -bottom-[6px] -left-[6px]"
-            />
-            <span
-              aria-hidden="true"
-              className="tick z-20 -bottom-[6px] -right-[6px]"
-            />
-
-            <div className="grid gap-8 px-6 py-8 md:grid-cols-[230px_minmax(0,1fr)] md:px-10 md:py-10">
+            <div className="grid flex-1 gap-8 px-6 py-8 md:grid-cols-[230px_minmax(0,1fr)] md:px-10 md:py-10">
               {template.previewUrl && (
                 <button
                   type="button"
@@ -210,11 +211,11 @@ export function TemplateDetailView({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-stretch border-t border-line bg-bg">
+            <div className="mt-auto flex flex-wrap items-stretch border-t border-line bg-bg">
               {editorResolved.external ? (
                 <a
                   href={editorHref}
-                  className="hud-label inline-flex items-center gap-2 border-r border-line bg-invert-bg px-5 py-3 font-bold text-invert-fg hover:opacity-85"
+                  className="hud-label inline-flex h-11 items-center gap-2 whitespace-nowrap border-r border-line bg-invert-bg px-5 font-bold text-invert-fg hover:opacity-85"
                 >
                   <PenToolIcon className="h-3.5 w-3.5" />
                   Open in Editor
@@ -222,7 +223,7 @@ export function TemplateDetailView({
               ) : (
                 <Link
                   href={editorHref}
-                  className="hud-label inline-flex items-center gap-2 border-r border-line bg-invert-bg px-5 py-3 font-bold text-invert-fg hover:opacity-85"
+                  className="hud-label inline-flex h-11 items-center gap-2 whitespace-nowrap border-r border-line bg-invert-bg px-5 font-bold text-invert-fg hover:opacity-85"
                 >
                   <PenToolIcon className="h-3.5 w-3.5" />
                   Open in Editor
@@ -232,7 +233,7 @@ export function TemplateDetailView({
               <button
                 type="button"
                 onClick={() => copyValue("id", template.id, "template ID")}
-                className="hud-label inline-flex cursor-pointer items-center gap-2 border-r border-line px-4 py-3 text-ink hover:bg-invert-bg hover:text-invert-fg"
+                className="hud-label inline-flex h-11 cursor-pointer items-center gap-2 whitespace-nowrap border-r border-line px-4 text-ink hover:bg-invert-bg hover:text-invert-fg"
               >
                 {copiedKey === "id" ? (
                   <CheckIcon className="h-3.5 w-3.5" />
@@ -246,13 +247,57 @@ export function TemplateDetailView({
                 href={template.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hud-label inline-flex items-center gap-1.5 border-r border-line px-4 py-3 text-muted hover:bg-invert-bg hover:text-invert-fg"
+                className="hud-label inline-flex h-11 items-center gap-1.5 whitespace-nowrap border-r border-line px-4 text-muted hover:bg-invert-bg hover:text-invert-fg"
               >
                 GitHub
                 <ArrowUpRightIcon className="h-3.5 w-3.5" />
               </a>
             </div>
           </section>
+
+          {/* Right Rail Top: Metadata aligned flush with Overview & its action bar */}
+          <aside className="relative flex flex-col border-t border-line bg-bg lg:border-t-0 lg:border-l">
+            <span
+              aria-hidden="true"
+              className="tick z-20 hidden -bottom-[6px] -left-[6px] lg:block"
+            />
+
+            <div className="flex-1 p-5">
+              <p className="hud-label text-faint">Metadata</p>
+              <dl className="mt-3 divide-y divide-line border-y border-line font-mono text-xs">
+                <div className="flex items-center justify-between py-2">
+                  <dt className="text-faint">Version</dt>
+                  <dd className="tabular-nums text-ink">v{template.version}</dd>
+                </div>
+                <div className="flex items-center justify-between py-2">
+                  <dt className="text-faint">License</dt>
+                  <dd className="text-ink">{template.license}</dd>
+                </div>
+                <div className="flex items-center justify-between py-2">
+                  <dt className="text-faint">Entrypoint</dt>
+                  <dd className="text-ink">{template.entrypoint}</dd>
+                </div>
+                <div className="flex items-center justify-between py-2">
+                  <dt className="text-faint">Stars</dt>
+                  <dd className="inline-flex items-center gap-1 tabular-nums text-ink">
+                    <StarIcon className="h-3 w-3 text-(--app-ink)" />
+                    {template.stars}
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between py-2">
+                  <dt className="text-faint">Updated</dt>
+                  <dd className="tabular-nums text-ink">
+                    {formatDate(template.updatedAt)}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+
+        {/* Band 2: Main documentation sections + embedded footer | Sticky TOC & Related Rail */}
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_280px]">
+          <div className="flex min-w-0 flex-col">
 
           {/* Install */}
           <section
@@ -506,85 +551,65 @@ export function TemplateDetailView({
             </div>
           </section>
 
-          <SiteFooter embedded className="mt-auto" />
-        </div>
-
-        {/* Sticky Right Rail */}
-        <aside className="border-t border-line bg-bg lg:border-t-0 lg:border-l">
-          <div className="lg:sticky lg:top-12">
-            <div className="border-b border-line p-5">
-              <p className="hud-label text-faint">On this page</p>
-              <nav aria-label="On this page" className="mt-3 flex flex-col gap-2">
-                {[
-                  { id: "overview", label: "Overview" },
-                  { id: "install", label: "Install & Usage" },
-                  { id: "schema", label: "Schema & Shortcodes" },
-                  { id: "verification", label: "Verification" },
-                ].map((item) => (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    className="font-mono text-xs text-muted hover:text-accent-ink"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-
-            <div className="border-b border-line p-5">
-              <p className="hud-label text-faint">Metadata</p>
-              <dl className="mt-3 divide-y divide-line border-y border-line font-mono text-xs">
-                <div className="flex items-center justify-between py-2">
-                  <dt className="text-faint">Version</dt>
-                  <dd className="text-ink">v{template.version}</dd>
-                </div>
-                <div className="flex items-center justify-between py-2">
-                  <dt className="text-faint">License</dt>
-                  <dd className="text-ink">{template.license}</dd>
-                </div>
-                <div className="flex items-center justify-between py-2">
-                  <dt className="text-faint">Entrypoint</dt>
-                  <dd className="text-ink">{template.entrypoint}</dd>
-                </div>
-                <div className="flex items-center justify-between py-2">
-                  <dt className="text-faint">Stars</dt>
-                  <dd className="inline-flex items-center gap-1 text-ink">
-                    <StarIcon className="h-3 w-3 text-(--app-ink)" />
-                    {template.stars}
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between py-2">
-                  <dt className="text-faint">Updated</dt>
-                  <dd className="text-ink">{formatDate(template.updatedAt)}</dd>
-                </div>
-              </dl>
-            </div>
-
-            {related.length > 0 && (
-              <div className="p-5">
-                <p className="hud-label text-faint">More templates</p>
-                <ul className="mt-3 divide-y divide-line border border-line bg-bg-raised">
-                  {related.map((item) => (
-                    <li key={item.id}>
-                      <Link
-                        href={`/marketplace/${encodeURIComponent(item.id)}`}
-                        className="group block px-3 py-2.5 transition-colors hover:bg-invert-bg hover:text-invert-fg"
-                      >
-                        <p className="truncate font-display text-sm text-ink-strong group-hover:text-invert-fg">
-                          {item.name}
-                        </p>
-                        <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-faint group-hover:text-invert-fg/75">
-                          {item.category}
-                        </p>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            <SiteFooter embedded className="mt-auto" />
           </div>
-        </aside>
+
+          {/* Sticky Right Rail: TOC & Related Templates */}
+          <aside className="border-t border-line bg-bg lg:border-t-0 lg:border-l">
+            <div className="lg:sticky lg:top-12">
+              <div
+                className={twMerge(
+                  "p-5",
+                  related.length > 0 && "border-b border-line",
+                )}
+              >
+                <p className="hud-label text-faint">On this page</p>
+                <nav
+                  aria-label="On this page"
+                  className="mt-3 flex flex-col gap-2"
+                >
+                  {[
+                    { id: "overview", label: "Overview" },
+                    { id: "install", label: "Install & Usage" },
+                    { id: "schema", label: "Schema & Shortcodes" },
+                    { id: "verification", label: "Verification" },
+                  ].map((item) => (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      className="font-mono text-xs text-muted hover:text-accent-ink"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+
+              {related.length > 0 && (
+                <div className="p-5">
+                  <p className="hud-label text-faint">More templates</p>
+                  <ul className="mt-3 divide-y divide-line border border-line bg-bg-raised">
+                    {related.map((item) => (
+                      <li key={item.id}>
+                        <Link
+                          href={`/marketplace/${encodeURIComponent(item.id)}`}
+                          className="group block px-3 py-2.5 transition-colors hover:bg-invert-bg hover:text-invert-fg"
+                        >
+                          <p className="truncate font-display text-sm text-ink-strong group-hover:text-invert-fg">
+                            {item.name}
+                          </p>
+                          <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-faint group-hover:text-invert-fg/75">
+                            {item.category}
+                          </p>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </aside>
+        </div>
       </div>
 
       <TemplatePreviewLightbox
