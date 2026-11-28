@@ -438,8 +438,8 @@ export function HeroCanvas() {
               ref={(el) => {
                 cardsRef.current[index] = el;
               }}
-              className={`absolute left-1/2 top-1/2 flex aspect-square flex-col justify-between overflow-hidden border border-line bg-bg-raised/95 p-3 shadow-[0_14px_38px_rgba(0,0,0,0.12)] ${
-                card.outer ? "opacity-65" : "opacity-85"
+              className={`absolute left-1/2 top-1/2 flex aspect-square flex-col justify-between overflow-hidden border border-line p-3 shadow-[0_14px_38px_rgba(0,0,0,0.12)] ${
+                card.outer ? "bg-bg-raised/80" : "bg-bg-raised/95"
               }`}
               style={{ width: card.width }}
             >
@@ -452,7 +452,7 @@ export function HeroCanvas() {
                   {card.label}
                 </p>
               </div>
-              <div className="mt-auto flex items-center justify-center pt-2 text-ink">
+              <div className="mt-auto flex items-center justify-center pt-2 text-ink opacity-50">
                 <Icon className={`block shrink-0 ${card.iconClass}`} />
               </div>
             </div>
