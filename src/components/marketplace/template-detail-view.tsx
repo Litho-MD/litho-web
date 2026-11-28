@@ -389,28 +389,33 @@ export function TemplateDetailView({
                 </p>
                 {template.shortcodeSpecs &&
                 template.shortcodeSpecs.length > 0 ? (
-                  <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
-                    {template.shortcodeSpecs.map((sc) => (
-                      <div key={sc.name} className="bg-bg-raised p-3.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <code className="font-mono text-xs font-semibold text-(--app-ink)">
-                            {sc.kind === "inline"
-                              ? `:${sc.name}[...]`
-                              : `:::${sc.name}`}
-                          </code>
-                          {sc.params && sc.params.length > 0 && (
-                            <span className="truncate font-mono text-[10px] text-faint">
-                              {sc.params.join(", ")}
-                            </span>
+                  <div className="overflow-hidden border border-line bg-bg">
+                    <div className="-mr-px -mb-px grid sm:grid-cols-2">
+                      {template.shortcodeSpecs.map((sc) => (
+                        <div
+                          key={sc.name}
+                          className="border-r border-b border-line bg-bg-raised p-3.5"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <code className="font-mono text-xs font-semibold text-(--app-ink)">
+                              {sc.kind === "inline"
+                                ? `:${sc.name}[...]`
+                                : `:::${sc.name}`}
+                            </code>
+                            {sc.params && sc.params.length > 0 && (
+                              <span className="truncate font-mono text-[10px] text-faint">
+                                {sc.params.join(", ")}
+                              </span>
+                            )}
+                          </div>
+                          {sc.description && (
+                            <p className="mt-1.5 text-xs text-muted">
+                              {sc.description}
+                            </p>
                           )}
                         </div>
-                        {sc.description && (
-                          <p className="mt-1.5 text-xs text-muted">
-                            {sc.description}
-                          </p>
-                        )}
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
                 ) : (
                   <div className="flex flex-wrap gap-1.5 border border-line bg-bg-raised p-3.5">

@@ -501,107 +501,107 @@ export function LandingPage() {
           eyebrow="Template Categories"
           tagline="Browse declarative LaTeX layouts by category"
         >
-          <div
-            data-reveal-group="true"
-            className="grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-4"
-          >
-            {FEATURED_CATEGORIES.map((cat) => {
-              const target = resolveLink("marketplace", cat.query);
+          <div className="overflow-hidden bg-bg">
+            <div
+              data-reveal-group="true"
+              className="-mr-px -mb-px grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4"
+            >
+              {FEATURED_CATEGORIES.map((cat) => {
+                const target = resolveLink("marketplace", cat.query);
 
-              const cardContent = (
-                <>
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-0 z-10 h-0.5 origin-left scale-x-0 bg-(--app) transition-transform duration-300 group-hover:scale-x-100"
-                  />
+                const cardContent = (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 top-0 z-10 h-0.5 origin-left scale-x-0 bg-(--app) transition-transform duration-300 group-hover:scale-x-100"
+                    />
 
-                  {/* Top index & category eyebrow bar */}
-                  <div className="flex items-center justify-between gap-4 border-b border-line px-6 py-3">
-                    <span className="hud-label bg-(--app) px-2 py-1 font-bold text-black">
-                      {cat.number}
-                    </span>
-                    <p className="hud-label truncate text-faint">
-                      {cat.eyebrow}
-                    </p>
-                  </div>
-
-                  {/* Architectural layout blueprint schematic for this category */}
-                  <div className="bg-dots relative aspect-[16/10] overflow-hidden border-b border-line">
-                    <cat.Preview className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
-                  </div>
-
-                  {/* Card body with floating icon badge, split-color title, and spec chips */}
-                  <div className="flex flex-1 flex-col px-6 pb-6 md:px-7 md:pb-7">
-                    <span className="relative -mt-7 flex h-14 w-14 shrink-0 items-center justify-center border border-line bg-bg-raised text-(--app-ink) shadow-[0_6px_14px_rgba(0,0,0,0.22)] transition-transform duration-300 ease-out group-hover:-translate-y-1">
-                      <DynamicIcon icon={cat.icon} className="h-6 w-6" />
-                    </span>
-
-                    <h3 className="mt-4 leading-none">
-                      <span className="font-display text-2xl font-medium tracking-[-0.03em] text-ink-strong sm:text-3xl">
-                        {cat.titlePrefix}
-                        <span className="text-(--app-ink)">
-                          {cat.titleAccent}
-                        </span>
+                    {/* Top index & category eyebrow bar */}
+                    <div className="flex items-center justify-between gap-4 border-b border-line px-6 py-3">
+                      <span className="hud-label bg-(--app) px-2 py-1 font-bold text-black">
+                        {cat.number}
                       </span>
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-relaxed text-muted">
-                      {cat.description}
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap gap-1.5">
-                      {cat.accentTags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="flex w-fit items-center rounded-none border border-line bg-bg-sunken px-1.5 py-px font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-(--app-ink)"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                      {cat.metaTags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="flex w-fit items-center rounded-none border border-line bg-bg-sunken px-1.5 py-px font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-muted"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                      <p className="hud-label truncate text-faint">
+                        {cat.eyebrow}
+                      </p>
                     </div>
 
-                    <span className="hud-label mt-auto flex items-center gap-1.5 pt-6 text-muted transition-colors group-hover:text-ink">
-                      Browse {cat.titlePrefix}
-                      {cat.titleAccent}
-                      <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                    </span>
+                    {/* Architectural layout blueprint schematic for this category */}
+                    <div className="bg-dots relative aspect-[16/10] overflow-hidden border-b border-line">
+                      <cat.Preview className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
+                    </div>
+
+                    {/* Card body with floating icon badge, split-color title, and spec chips */}
+                    <div className="flex flex-1 flex-col px-6 pb-6 md:px-7 md:pb-7">
+                      <span className="relative -mt-7 flex h-14 w-14 shrink-0 items-center justify-center border border-line bg-bg-raised text-(--app-ink) shadow-[0_6px_14px_rgba(0,0,0,0.22)] transition-transform duration-300 ease-out group-hover:-translate-y-1">
+                        <DynamicIcon icon={cat.icon} className="h-6 w-6" />
+                      </span>
+
+                      <h3 className="mt-4 leading-none">
+                        <span className="font-display text-2xl font-medium tracking-[-0.03em] text-ink-strong sm:text-3xl">
+                          {cat.titlePrefix}
+                          <span className="text-(--app-ink)">
+                            {cat.titleAccent}
+                          </span>
+                        </span>
+                      </h3>
+
+                      <p className="mt-3 text-sm leading-relaxed text-muted">
+                        {cat.description}
+                      </p>
+
+                      <div className="mt-6 flex flex-wrap gap-1.5">
+                        {cat.accentTags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="flex w-fit items-center rounded-none border border-line bg-bg-sunken px-1.5 py-px font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-(--app-ink)"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                        {cat.metaTags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="flex w-fit items-center rounded-none border border-line bg-bg-sunken px-1.5 py-px font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-muted"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      <span className="hud-label mt-auto flex items-center gap-1.5 pt-6 text-muted transition-colors group-hover:text-ink">
+                        Browse {cat.titlePrefix}
+                        {cat.titleAccent}
+                        <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
+                  </>
+                );
+
+                const cardClass = twMerge(
+                  "group relative flex h-full flex-col bg-bg",
+                  cat.appClass,
+                );
+
+                return (
+                  <div
+                    key={cat.id}
+                    data-reveal="true"
+                    className="h-full border-r border-b border-line bg-bg"
+                  >
+                    {target.external ? (
+                      <a href={target.href} className={cardClass}>
+                        {cardContent}
+                      </a>
+                    ) : (
+                      <Link href={target.href} className={cardClass}>
+                        {cardContent}
+                      </Link>
+                    )}
                   </div>
-                </>
-              );
-
-              const cardClass = twMerge(
-                "group relative flex h-full flex-col bg-bg",
-                cat.appClass,
-              );
-
-              return target.external ? (
-                <a
-                  key={cat.id}
-                  href={target.href}
-                  data-reveal="true"
-                  className={cardClass}
-                >
-                  {cardContent}
-                </a>
-              ) : (
-                <Link
-                  key={cat.id}
-                  href={target.href}
-                  data-reveal="true"
-                  className={cardClass}
-                >
-                  {cardContent}
-                </Link>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
 
           {/* Remaining marketplace categories strip */}
@@ -659,31 +659,33 @@ export function LandingPage() {
             </p>
           </div>
 
-          <ol
-            data-reveal-group="true"
-            className="grid gap-px border-t border-line bg-line md:grid-cols-3"
-          >
-            {PRINCIPLES.map((item) => (
-              <li
-                key={item.number}
-                data-reveal="true"
-                className="bg-bg p-6 md:p-8"
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="flex h-10 w-10 items-center justify-center border border-line text-accent-ink">
-                    <DynamicIcon icon={item.icon} className="h-4 w-4" />
-                  </span>
-                  <p className="hud-label text-faint">{item.number}</p>
-                </div>
-                <h3 className="mt-6 font-display text-2xl font-medium tracking-[-0.02em] text-ink-strong">
-                  {item.title}
-                </h3>
-                <p className="mt-2 leading-relaxed text-muted">
-                  {item.description}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <div className="overflow-hidden border-t border-line bg-bg">
+            <ol
+              data-reveal-group="true"
+              className="-mr-px -mb-px grid md:grid-cols-3"
+            >
+              {PRINCIPLES.map((item) => (
+                <li
+                  key={item.number}
+                  data-reveal="true"
+                  className="border-r border-b border-line bg-bg p-6 md:p-8"
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="flex h-10 w-10 items-center justify-center border border-line text-accent-ink">
+                      <DynamicIcon icon={item.icon} className="h-4 w-4" />
+                    </span>
+                    <p className="hud-label text-faint">{item.number}</p>
+                  </div>
+                  <h3 className="mt-6 font-display text-2xl font-medium tracking-[-0.02em] text-ink-strong">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-muted">
+                    {item.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </ChoreoSection>
 
         {/* ======================== 04 / BROWSER EDITOR SPOTLIGHT ======================== */}
