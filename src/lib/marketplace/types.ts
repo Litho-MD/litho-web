@@ -23,7 +23,8 @@ export interface RegistryTemplate {
   commit: string;
   entrypoint: "template/main.tex" | "main.tex";
   schemaPath: string | null;
-  previewUrl: string | null;
+  /** Ordered preview frames, starting with page 1. */
+  previewImages: string[];
   license: string;
   stars: number;
   archived: boolean;
@@ -69,6 +70,13 @@ export interface MarketplaceTemplate extends RegistryTemplate {
   fieldSpecs?: TemplateFieldSpec[];
   shortcodeSpecs?: TemplateShortcodeSpec[];
   sampleMarkdown?: string;
+}
+
+/**
+ * Ordered preview frames from the registry, starting with page 1.
+ */
+export function getPreviewFrames(template: MarketplaceTemplate): string[] {
+  return template.previewImages;
 }
 
 export interface MarketplaceCatalog {

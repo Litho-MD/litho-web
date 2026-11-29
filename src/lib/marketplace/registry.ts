@@ -21,9 +21,18 @@ function isRegistryDocument(value: unknown): value is RegistryDocument {
   );
 }
 
+function sanitizePreviewImages(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  const urls = value.filter(
+    (url): url is string => typeof url === "string" && url.startsWith("https://"),
+  );
+  return Array.from(new Set(urls));
+}
+
 function hydrateTemplate(raw: RegistryTemplate): MarketplaceTemplate {
   return {
     ...raw,
+    previewImages: sanitizePreviewImages(raw.previewImages),
     source: raw.owner.toLowerCase() === "litho-md" ? "official" : "community",
     appClass: categoryAppClass(raw.category),
   };

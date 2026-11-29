@@ -729,7 +729,7 @@ export function MarketplaceBrowser({
                 >
                   <div className="grid gap-6 p-6 md:grid-cols-[210px_minmax(0,1fr)] md:p-8">
                     {/* Portrait A4 Preview */}
-                    {activeSplitTemplate.previewUrl && (
+                    {activeSplitTemplate.previewImages[0] && (
                       <button
                         type="button"
                         onClick={() =>
@@ -740,7 +740,7 @@ export function MarketplaceBrowser({
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={activeSplitTemplate.previewUrl}
+                          src={activeSplitTemplate.previewImages[0]}
                           alt={`${activeSplitTemplate.name} portrait preview`}
                           className="h-full w-full object-cover object-top"
                         />

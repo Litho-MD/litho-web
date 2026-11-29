@@ -507,6 +507,50 @@ html[data-ruler="on"]::-webkit-scrollbar {
   }
 }
 
+/* ===================== CSS-ONLY TEMPLATE CARD HOVER GALLERY ===================== */
+.template-preview-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition:
+    opacity 180ms ease-out,
+    transform 500ms ease-out;
+}
+
+.template-preview-frame-active {
+  opacity: 1;
+}
+
+.group:hover .template-preview-frame {
+  transform: scale(1.02);
+}
+
+.template-preview-zone {
+  position: absolute;
+  inset-block: 0;
+  z-index: 1;
+  border-bottom: 2px solid transparent;
+  transition: border-bottom-color 150ms ease-out;
+}
+
+.template-preview-zone:hover {
+  border-bottom-color: var(--app, var(--accent));
+}
+
+:where(.template-preview-gallery:has(.template-preview-zone:hover))
+  .template-preview-frame-active,
+.template-preview-zone:hover ~ .template-preview-frame {
+  opacity: 0;
+}
+
+.template-preview-zone:hover + .template-preview-frame {
+  opacity: 1;
+}
+
 /* ===================== PER-APP / TEMPLATE ACCENT PALETTES ===================== */
 .app-thesis { --app: #e04f33; --app-ink: #c43b20; }
 .app-assignment { --app: #2f7bf5; --app-ink: #1a5bc4; }

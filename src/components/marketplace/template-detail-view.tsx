@@ -20,6 +20,7 @@ import { SiteFooter } from "@/components/editorial";
 import { toast } from "@/components/ui";
 import { REGISTRY_REPO_URL } from "@/config/apps";
 import {
+  getPreviewFrames,
   getTemplateCliCommand,
   getTemplateFrontmatter,
   getTemplateGitCommand,
@@ -51,6 +52,13 @@ export function TemplateDetailView({
   const [installTab, setInstallTab] = useState<InstallTab>("frontmatter");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
+  const previewFrames = getPreviewFrames(template);
+
+  const openLightbox = (index: number) => {
+    setLightboxIndex(index);
+    setLightboxOpen(true);
+  };
 
   const editorMeta = SITES.find((s) => s.key === "editor")!;
   const editorResolved = resolveSiteHref(editorMeta, host);
@@ -92,14 +100,14 @@ export function TemplateDetailView({
     <div className={twMerge("flex-1 bg-bg text-ink", template.appClass)}>
       {/* Top breadcrumb bar */}
       <div className="border-b border-line bg-bg/85 backdrop-blur-sm">
-        <div className="relative mx-auto flex min-h-11 max-w-[1280px] flex-wrap items-center justify-between gap-4 border-x border-line px-6 py-2.5 md:px-10">
+        <div className="relative mx-auto flex min-h-11 max-w-7xl flex-wrap items-center justify-between gap-4 border-x border-line px-6 py-2.5 md:px-10">
           <span
             aria-hidden="true"
-            className="tick z-20 -bottom-[6px] -left-[6px]"
+            className="tick z-20 -bottom-1.5 -left-1.5"
           />
           <span
             aria-hidden="true"
-            className="tick z-20 -bottom-[6px] -right-[6px]"
+            className="tick z-20 -bottom-1.5 -right-1.5"
           />
 
           <div className="flex min-w-0 items-center gap-3">
@@ -126,14 +134,14 @@ export function TemplateDetailView({
 
       {/* Band 1: Overview Hero & Metadata (full-bleed bottom rule connecting registration ticks across the page) */}
       <div className="border-b border-line">
-        <div className="relative mx-auto grid max-w-[1280px] border-x border-line lg:grid-cols-[minmax(0,1fr)_280px]">
+        <div className="relative mx-auto grid max-w-7xl border-x border-line lg:grid-cols-[minmax(0,1fr)_280px]">
           <span
             aria-hidden="true"
-            className="tick z-20 -bottom-[6px] -left-[6px]"
+            className="tick z-20 -bottom-1.5 -left-1.5"
           />
           <span
             aria-hidden="true"
-            className="tick z-20 -bottom-[6px] -right-[6px]"
+            className="tick z-20 -bottom-1.5 -right-1.5"
           />
 
           {/* Portrait Preview + Overview Hero */}
@@ -142,24 +150,52 @@ export function TemplateDetailView({
             className="flex min-w-0 scroll-mt-16 flex-col bg-bg-raised"
           >
             <div className="grid flex-1 gap-8 px-6 py-8 md:grid-cols-[230px_minmax(0,1fr)] md:px-10 md:py-10">
-              {template.previewUrl && (
-                <button
-                  type="button"
-                  onClick={() => setLightboxOpen(true)}
-                  aria-label={`Open full preview for ${template.name}`}
-                  className="group relative mx-auto aspect-[210/297] w-full max-w-[230px] cursor-pointer overflow-hidden border border-line-strong bg-white shadow-[0_12px_28px_rgba(0,0,0,0.12)]"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={template.previewUrl}
-                    alt={`${template.name} page 1 preview`}
-                    className="h-full w-full object-cover object-top"
-                  />
-                  <span className="hud-label absolute right-2 bottom-2 inline-flex items-center gap-1 border border-line-strong bg-bg/95 px-2 py-0.5 text-[10px] text-ink">
-                    <ExpandIcon className="h-3 w-3" />
-                    Zoom
-                  </span>
-                </button>
+              {previewFrames.length > 0 && (
+                <div className="mx-auto w-full max-w-57.5">
+                  <button
+                    type="button"
+                    onClick={() => openLightbox(0)}
+                    aria-label={`Open full preview for ${template.name}`}
+                    className="group relative mx-auto block aspect-210/297 w-full cursor-pointer overflow-hidden border border-line-strong bg-white shadow-[0_12px_28px_rgba(0,0,0,0.12)]"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={previewFrames[0]}
+                      alt={`${template.name} page 1 preview`}
+                      className="h-full w-full object-cover object-top"
+                    />
+                    <span className="hud-label absolute right-2 bottom-2 inline-flex items-center gap-1 border border-line-strong bg-bg/95 px-2 py-0.5 text-[10px] text-ink">
+                      <ExpandIcon className="h-3 w-3" />
+                      Zoom
+                    </span>
+                  </button>
+
+                  {previewFrames.length > 1 && (
+                    <div className="mt-2 flex items-center justify-between gap-2">
+                      <span className="hud-label text-[10px] text-faint">
+                        {previewFrames.length} previews
+                      </span>
+                      <div className="flex gap-1">
+                        {previewFrames.map((src, frameIndex) => (
+                          <button
+                            key={`${src}-${frameIndex}`}
+                            type="button"
+                            onClick={() => openLightbox(frameIndex)}
+                            aria-label={`Open preview page ${frameIndex + 1} of ${previewFrames.length} for ${template.name}`}
+                            className="h-10 w-7 cursor-pointer overflow-hidden border border-line-strong opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={src}
+                              alt=""
+                              className="h-full w-full object-cover object-top"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
               )}
 
               <div className="flex min-w-0 flex-col justify-center">
@@ -252,7 +288,7 @@ export function TemplateDetailView({
           <aside className="relative flex flex-col border-t border-line bg-bg lg:border-t-0 lg:border-l">
             <span
               aria-hidden="true"
-              className="tick z-20 hidden -bottom-[6px] -left-[6px] lg:block"
+              className="tick z-20 hidden -bottom-1.5 -left-1.5 lg:block"
             />
 
             <div className="flex-1 p-5">
@@ -290,7 +326,7 @@ export function TemplateDetailView({
       </div>
 
       {/* Band 2: Main documentation sections + embedded footer | Sticky TOC & Related Rail */}
-      <div className="mx-auto grid max-w-[1280px] border-x border-line lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="mx-auto grid max-w-7xl border-x border-line lg:grid-cols-[minmax(0,1fr)_280px]">
         <div className="flex min-w-0 flex-col">
 
           {/* Install */}
@@ -623,6 +659,7 @@ export function TemplateDetailView({
       <TemplatePreviewLightbox
         template={lightboxOpen ? template : null}
         onClose={() => setLightboxOpen(false)}
+        initialIndex={lightboxIndex}
       />
     </div>
   );
