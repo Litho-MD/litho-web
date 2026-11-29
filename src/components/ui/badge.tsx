@@ -32,7 +32,7 @@ export const Badge = ({ label, tone, className, icon }: BadgeProps) => {
   return (
     <span
       className={twMerge(
-        "inline-flex shrink-0 items-center gap-1 rounded-none border border-ui-controls-border bg-ui-badge px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase leading-none tracking-[0.1em]",
+        "inline-flex shrink-0 items-center gap-1 rounded-none border border-ui-controls-border bg-ui-badge px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase leading-none tracking-widest",
         tone && getBadgeStyles(tone),
         className,
       )}

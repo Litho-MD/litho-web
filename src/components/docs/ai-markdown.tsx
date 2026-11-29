@@ -60,7 +60,7 @@ function CodeBlock({ children }: { children: ReactNode }) {
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex cursor-pointer items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted transition-colors hover:text-ink-strong"
+          className="inline-flex cursor-pointer items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-muted transition-colors hover:text-ink-strong"
         >
           {copied ? (
             <CheckIcon className="h-3 w-3 text-accent-ink" />
@@ -177,7 +177,7 @@ const MARKDOWN_COMPONENTS: Components = {
     <thead className="border-b border-line-strong bg-bg-sunken">{children}</thead>
   ),
   th: ({ children }) => (
-    <th className="border-r border-line px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-muted last:border-r-0">
+    <th className="border-r border-line px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-muted last:border-r-0">
       {children}
     </th>
   ),
@@ -190,7 +190,7 @@ const MARKDOWN_COMPONENTS: Components = {
 
 export function AIMarkdown({ content }: { content: string }) {
   return (
-    <div className="min-w-0 break-words">
+    <div className="min-w-0 wrap-break-word">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={MARKDOWN_COMPONENTS}

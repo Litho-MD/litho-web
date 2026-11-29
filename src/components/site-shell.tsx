@@ -48,7 +48,7 @@ export function SiteShell({
       <SiteNav active={active} />
       <main
         id="main"
-        className="mx-auto w-full max-w-[1280px] flex-1 border-x border-line px-6 py-12 md:px-10"
+        className="mx-auto w-full max-w-7xl flex-1 border-x border-line px-6 py-12 md:px-10"
       >
         {children}
       </main>

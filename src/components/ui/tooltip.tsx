@@ -126,7 +126,7 @@ export function Tooltip({
           onMouseEnter={interactive ? handleOpen : undefined}
           onMouseLeave={interactive ? handleClose : undefined}
           className={twMerge(
-            "absolute z-[90]",
+            "absolute z-90",
             !interactive && "pointer-events-none",
             POSITION_CLASSES[position][align],
           )}

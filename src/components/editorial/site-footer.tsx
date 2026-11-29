@@ -155,7 +155,7 @@ export function SiteFooter({
     <footer className={twMerge("border-t border-line", embedded && "@container", className)}>
       <div
         className={twMerge(
-          embedded ? "w-full" : "mx-auto max-w-[1280px] border-x border-line",
+          embedded ? "w-full" : "mx-auto max-w-7xl border-x border-line",
         )}
       >
         <div

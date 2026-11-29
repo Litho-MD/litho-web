@@ -328,7 +328,7 @@ export function MarketplaceHeroArt({ className }: { className?: string }) {
       onClick={() => setPresetIndex((prev) => (prev + 1) % PRESETS.length)}
       aria-label={`Cycle generative artwork. Current: ${current.name}`}
       className={twMerge(
-        "group relative flex min-h-[260px] w-full cursor-pointer overflow-hidden bg-bg-raised focus-visible:outline-2 focus-visible:outline-offset-[-2px]",
+        "group relative flex min-h-65 w-full cursor-pointer overflow-hidden bg-bg-raised focus-visible:outline-2 focus-visible:-outline-offset-2",
         className,
       )}
     >

@@ -32,8 +32,8 @@ export const ToggleButton = ({
       aria-label={ariaLabel}
       aria-pressed={isActive}
       className={twMerge(
-        "flex h-[34px] items-center justify-center rounded-[3px] border border-ui-controls-border bg-ui-controls py-0 font-sans text-sm font-medium normal-case tracking-normal text-base-fg transition-colors",
-        hasLabel ? "px-3" : "w-[34px] p-0",
+        "flex h-8.5 items-center justify-center rounded-[3px] border border-ui-controls-border bg-ui-controls py-0 font-sans text-sm font-medium normal-case tracking-normal text-base-fg transition-colors",
+        hasLabel ? "px-3" : "w-8.5 p-0",
         isActive
           ? "border-base-fg/40 bg-base-fg/10 hover:border-base-fg/40 hover:bg-base-fg/15"
           : NEUTRAL_BUTTON_HOVER_CLASSES,

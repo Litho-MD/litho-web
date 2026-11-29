@@ -47,19 +47,19 @@ export function ChoreoSection({
       />
       <div
         className={twMerge(
-          "relative mx-auto max-w-[1280px] border-x border-line",
+          "relative mx-auto max-w-7xl border-x border-line",
           innerClassName,
         )}
       >
         <span
           aria-hidden="true"
           data-draw-tick="true"
-          className="tick z-[31] -top-[5px] -left-[6px]"
+          className="tick z-31 -top-1.25 -left-1.5"
         />
         <span
           aria-hidden="true"
           data-draw-tick="true"
-          className="tick z-[31] -top-[5px] -right-[5px]"
+          className="tick z-31 -top-1.25 -right-1.25"
         />
         {eyebrow && (
           <div

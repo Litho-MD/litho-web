@@ -684,7 +684,7 @@ function RulerHeadings({
       {/* Feathered corner contrast pools behind top heading pile and bottom queue */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[39]"
+        className="pointer-events-none fixed inset-0 z-39"
       >
         <div
           ref={topPoolRef}

@@ -85,7 +85,7 @@ export function PopoverMenu({
         aria-label={ariaLabel}
         onClick={() => setOpen((prev) => !prev)}
         className={twMerge(
-          "inline-flex h-[34px] cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-ui-controls-border bg-ui-controls px-3 text-sm font-medium text-base-fg transition-colors hover:border-base-fg/30 hover:bg-base-fg/10",
+          "inline-flex h-8.5 cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-ui-controls-border bg-ui-controls px-3 text-sm font-medium text-base-fg transition-colors hover:border-base-fg/30 hover:bg-base-fg/10",
           open && "border-base-fg/35 bg-base-fg/10",
           buttonClassName,
         )}
@@ -98,7 +98,7 @@ export function PopoverMenu({
         <div
           role="menu"
           className={twMerge(
-            "absolute z-[90] rounded-[3px] border border-ui-panel-border bg-ui-panel text-base-fg shadow-2xl",
+            "absolute z-90 rounded-[3px] border border-ui-panel-border bg-ui-panel text-base-fg shadow-2xl",
             verticalClass,
             alignClass,
             panelClassName,

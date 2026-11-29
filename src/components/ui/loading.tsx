@@ -84,23 +84,23 @@ export function PageLoading({
       role="status"
       aria-live="polite"
       className={twMerge(
-        "relative mx-auto flex w-full max-w-[1280px] flex-1 flex-col items-center justify-center border-x border-line bg-bg px-6 py-24 md:px-10",
+        "relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center border-x border-line bg-bg px-6 py-24 md:px-10",
         className,
       )}
     >
       <span
         aria-hidden="true"
-        className="tick z-20 -top-[6px] -left-[6px]"
+        className="tick z-20 -top-1.5 -left-1.5"
       />
       <span
         aria-hidden="true"
-        className="tick z-20 -top-[6px] -right-[6px]"
+        className="tick z-20 -top-1.5 -right-1.5"
       />
 
       {/* Indeterminate hairline sweep along the top rule */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] overflow-hidden bg-line/40"
+        className="pointer-events-none absolute inset-x-0 top-0 h-0.5 overflow-hidden bg-line/40"
       >
         <div className="animate-loading-sweep h-full w-1/3 bg-accent" />
       </div>

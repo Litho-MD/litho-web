@@ -35,19 +35,19 @@ export function ComingSoonView({
         <div className="relative flex w-full max-w-xl flex-col items-center border border-line bg-bg-raised px-8 py-14 md:px-12 md:py-16">
           <span
             aria-hidden="true"
-            className="tick -left-[6px] -top-[6px]"
+            className="tick -left-1.5 -top-1.5"
           />
           <span
             aria-hidden="true"
-            className="tick -right-[6px] -top-[6px]"
+            className="tick -right-1.5 -top-1.5"
           />
           <span
             aria-hidden="true"
-            className="tick -bottom-[6px] -left-[6px]"
+            className="tick -bottom-1.5 -left-1.5"
           />
           <span
             aria-hidden="true"
-            className="tick -bottom-[6px] -right-[6px]"
+            className="tick -bottom-1.5 -right-1.5"
           />
 
           <div className="mb-8 flex h-20 w-36 items-center justify-center text-ink">

@@ -128,7 +128,7 @@ export function HeroWordmark() {
     >
       <div
         aria-hidden="true"
-        className="absolute -inset-x-[6%] -inset-y-[34%]"
+        className="absolute inset-x-[-6%] inset-y-[-34%]"
         style={{
           backdropFilter: "blur(12px)",
           WebkitBackdropFilter: "blur(12px)",

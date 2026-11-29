@@ -276,7 +276,7 @@ export function MarketplaceBrowser({
     <div className="flex-1 bg-bg text-ink">
       {/* ======================== HERO ======================== */}
       <section className="relative">
-        <div className="relative mx-auto max-w-[1280px] border-x border-line">
+        <div className="relative mx-auto max-w-7xl border-x border-line">
           <div className="grid lg:grid-cols-[minmax(0,1fr)_360px]">
             <div className="flex flex-col justify-center px-6 py-10 md:px-10 md:py-14">
               <p className="hud-label text-accent-ink">Template Marketplace</p>
@@ -329,14 +329,14 @@ export function MarketplaceBrowser({
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-line"
         />
-        <div className="relative mx-auto max-w-[1280px] border-x border-line">
+        <div className="relative mx-auto max-w-7xl border-x border-line">
           <span
             aria-hidden="true"
-            className="tick z-20 -top-[5px] -left-[6px]"
+            className="tick z-20 -top-1.25 -left-1.5"
           />
           <span
             aria-hidden="true"
-            className="tick z-20 -top-[5px] -right-[6px]"
+            className="tick z-20 -top-1.25 -right-1.5"
           />
 
           {/* Row 1: Unified Search + Source + Sort + View Mode toolbar */}
@@ -438,7 +438,7 @@ export function MarketplaceBrowser({
                   id="marketplace-sort"
                   value={sort}
                   onChange={(e) => setSort(e.target.value as SortKey)}
-                  className="h-11 cursor-pointer appearance-none bg-transparent pl-3.5 pr-8 font-mono text-[11px] uppercase tracking-[0.1em] text-ink focus:outline-none focus-visible:outline-none"
+                  className="h-11 cursor-pointer appearance-none bg-transparent pl-3.5 pr-8 font-mono text-[11px] uppercase tracking-widest text-ink focus:outline-none focus-visible:outline-none"
                 >
                   {SORT_OPTIONS.map((opt) => (
                     <option
@@ -736,7 +736,7 @@ export function MarketplaceBrowser({
                           setLightboxTemplate(activeSplitTemplate)
                         }
                         aria-label={`Zoom preview for ${activeSplitTemplate.name}`}
-                        className="group relative aspect-[210/297] w-full max-w-[210px] cursor-pointer overflow-hidden border border-line-strong bg-white shadow-[0_10px_24px_rgba(0,0,0,0.1)]"
+                        className="group relative aspect-210/297 w-full max-w-52.5 cursor-pointer overflow-hidden border border-line-strong bg-white shadow-[0_10px_24px_rgba(0,0,0,0.1)]"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -762,7 +762,7 @@ export function MarketplaceBrowser({
                         </span>
                       </div>
 
-                      <h3 className="mt-2 font-display text-2xl font-medium tracking-[-0.025em] text-ink-strong">
+                      <h3 className="mt-2 font-display text-2xl font-medium tracking-tight text-ink-strong">
                         {activeSplitTemplate.name}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -874,22 +874,22 @@ export function MarketplaceBrowser({
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-line"
         />
-        <div className="relative mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 border-x border-line bg-bg-raised px-6 py-6 md:px-10">
+        <div className="relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 border-x border-line bg-bg-raised px-6 py-6 md:px-10">
           <span
             aria-hidden="true"
-            className="tick z-20 -top-[5px] -left-[6px]"
+            className="tick z-20 -top-1.25 -left-1.5"
           />
           <span
             aria-hidden="true"
-            className="tick z-20 -top-[5px] -right-[6px]"
+            className="tick z-20 -top-1.25 -right-1.5"
           />
           <span
             aria-hidden="true"
-            className="tick z-20 -bottom-[6px] -left-[6px]"
+            className="tick z-20 -bottom-1.5 -left-1.5"
           />
           <span
             aria-hidden="true"
-            className="tick z-20 -bottom-[6px] -right-[6px]"
+            className="tick z-20 -bottom-1.5 -right-1.5"
           />
 
           <div>

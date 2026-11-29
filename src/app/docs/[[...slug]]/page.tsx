@@ -32,7 +32,7 @@ function DocsPageSkeleton() {
           aria-label="Loading documentation page"
           className="flex min-w-0 w-full flex-col"
         >
-          <div className="relative flex h-[45px] items-center justify-between gap-4 border-b border-line bg-bg/85 px-6 backdrop-blur-sm md:px-10 xl:sticky xl:top-(--fd-docs-row-1) xl:z-10">
+          <div className="relative flex h-11.25 items-center justify-between gap-4 border-b border-line bg-bg/85 px-6 backdrop-blur-sm md:px-10 xl:sticky xl:top-(--fd-docs-row-1) xl:z-10">
             <div className="flex items-center gap-2">
               <span className="hud-label text-faint">DOC</span>
               <span aria-hidden="true" className="text-faint">
@@ -101,7 +101,7 @@ async function DocsPageContent({
   const headerBand = (
     <>
       {/* Single 45px top bar combining section label + Markdown/AI actions, aligned across Sidebar & TOC */}
-      <div className="relative flex h-[45px] items-stretch justify-between gap-4 border-b border-line bg-bg/85 backdrop-blur-sm xl:sticky xl:top-(--fd-docs-row-1) xl:z-10">
+      <div className="relative flex h-11.25 items-stretch justify-between gap-4 border-b border-line bg-bg/85 backdrop-blur-sm xl:sticky xl:top-(--fd-docs-row-1) xl:z-10">
         <div className="flex min-w-0 items-center px-6 md:px-10">
           <p className="hud-label truncate text-muted">
             <span className="text-faint">{isOpenApi ? "API" : "DOC"}</span>

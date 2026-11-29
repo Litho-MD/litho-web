@@ -218,7 +218,7 @@ export function MarketplaceSearchDialog({
       />
 
       {/* Sharp blocky dialog matching Docs SearchDialogContent */}
-      <div className="fixed left-1/2 top-4 z-50 w-[calc(100%-1rem)] max-w-screen-sm -translate-x-1/2 overflow-hidden border border-line-strong bg-bg-raised text-ink shadow-[0_24px_64px_rgba(0,0,0,0.28)] md:top-[calc(50%-250px)]">
+      <div className="fixed left-1/2 top-4 z-50 w-[calc(100%-1rem)] max-w-(--breakpoint-sm) -translate-x-1/2 overflow-hidden border border-line-strong bg-bg-raised text-ink shadow-[0_24px_64px_rgba(0,0,0,0.28)] md:top-[calc(50%-250px)]">
         {/* Header */}
         <div className="flex flex-row items-center gap-3 border-b border-line px-4 py-3">
           <SearchIcon
@@ -254,7 +254,7 @@ export function MarketplaceSearchDialog({
           id="marketplace-search-list"
           role="listbox"
           aria-label="Search results"
-          className="flex max-h-[460px] w-full flex-col overflow-y-auto p-1"
+          className="flex max-h-115 w-full flex-col overflow-y-auto p-1"
         >
           {options.length === 0 ? (
             <div
@@ -283,7 +283,7 @@ export function MarketplaceSearchDialog({
                 >
                   <div
                     className={twMerge(
-                      "inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.1em]",
+                      "inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest",
                       selected ? "text-invert-fg/70" : "text-faint",
                     )}
                   >

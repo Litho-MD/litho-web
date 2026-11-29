@@ -168,7 +168,7 @@ export function Toaster({
   return (
     <div
       aria-label="Notifications"
-      className="pointer-events-none fixed right-4 flex w-[calc(100vw-2rem)] max-w-[380px] flex-col gap-2 md:right-[var(--toast-right)]"
+      className="pointer-events-none fixed right-4 flex w-[calc(100vw-2rem)] max-w-95 flex-col gap-2 md:right-(--toast-right)"
       style={regionStyle}
     >
       {list.map((item) => {
@@ -189,7 +189,7 @@ export function Toaster({
             {/* Top 2px tone bar with subtle countdown sweep */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-line/40"
+              className="pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-line/40"
             />
             <span
               aria-hidden="true"
@@ -199,7 +199,7 @@ export function Toaster({
                   : undefined
               }
               className={twMerge(
-                "pointer-events-none absolute inset-x-0 top-0 h-[2px]",
+                "pointer-events-none absolute inset-x-0 top-0 h-0.5",
                 accentBar,
                 item.durationMs > 0 &&
                   "animate-toast-progress group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]",
@@ -217,7 +217,7 @@ export function Toaster({
               >
                 <Icon className="h-3 w-3" />
               </span>
-              <p className="min-w-0 flex-1 break-words text-[13px] leading-snug text-ink-strong">
+              <p className="min-w-0 flex-1 wrap-break-word text-[13px] leading-snug text-ink-strong">
                 {item.message}
               </p>
             </div>
@@ -227,7 +227,7 @@ export function Toaster({
               type="button"
               aria-label="Dismiss notification"
               onClick={() => dismissToast(item.id)}
-              className="flex w-9 shrink-0 cursor-pointer items-center justify-center border-l border-line bg-bg text-muted transition-colors hover:bg-invert-bg hover:text-invert-fg focus-visible:outline-offset-[-2px]"
+              className="flex w-9 shrink-0 cursor-pointer items-center justify-center border-l border-line bg-bg text-muted transition-colors hover:bg-invert-bg hover:text-invert-fg focus-visible:-outline-offset-2"
             >
               <XIcon className="h-3.5 w-3.5" aria-hidden="true" />
             </button>

@@ -332,7 +332,7 @@ export function LandingPage() {
           <div className="relative flex min-h-[calc(100svh-3rem)] flex-col">
             <HeroCanvas />
 
-            <div className="pointer-events-none relative z-40 mx-auto flex w-full max-w-[1280px] flex-1 flex-col items-center justify-center px-6 py-28 md:px-10 md:py-10">
+            <div className="pointer-events-none relative z-40 mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-6 py-28 md:px-10 md:py-10">
               <div
                 data-reveal-group="true"
                 className="relative flex w-full max-w-2xl flex-col items-center text-center"
@@ -498,7 +498,7 @@ export function LandingPage() {
             <nav
               aria-label="Litho Ecosystem"
               data-reveal="true"
-              className="mt-12 grid w-full max-w-md grid-cols-4 gap-x-4 gap-y-6 xl:mt-0 xl:w-[420px] xl:shrink-0"
+              className="mt-12 grid w-full max-w-md grid-cols-4 gap-x-4 gap-y-6 xl:mt-0 xl:w-105 xl:shrink-0"
             >
               {ECOSYSTEM_DOCK.map((item) => {
                 const target = item.site
@@ -610,7 +610,7 @@ export function LandingPage() {
                     </div>
 
                     {/* Minimal editorial photography thumbnail for this category */}
-                    <div className=" relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-sunken">
+                    <div className=" relative aspect-16/10 overflow-hidden border-b border-line bg-bg-sunken">
                       <div className="category-thumb-mono h-full w-full">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -655,7 +655,7 @@ export function LandingPage() {
                         {cat.accentTags.map((tag) => (
                           <span
                             key={tag}
-                            className="flex w-fit items-center rounded-none border border-line bg-bg-sunken px-1.5 py-px font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-(--app-ink)"
+                            className="flex w-fit items-center rounded-none border border-line bg-bg-sunken px-1.5 py-px font-mono text-[10px] font-medium uppercase tracking-widest text-(--app-ink)"
                           >
                             {tag}
                           </span>
@@ -663,7 +663,7 @@ export function LandingPage() {
                         {cat.metaTags.map((tag) => (
                           <span
                             key={tag}
-                            className="flex w-fit items-center rounded-none border border-line bg-bg-sunken px-1.5 py-px font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-muted"
+                            className="flex w-fit items-center rounded-none border border-line bg-bg-sunken px-1.5 py-px font-mono text-[10px] font-medium uppercase tracking-widest text-muted"
                           >
                             {tag}
                           </span>
@@ -712,7 +712,7 @@ export function LandingPage() {
               {MORE_CATEGORIES.map((item) => {
                 const target = resolveLink("marketplace", item.query);
                 const chipClass =
-                  "border border-line bg-bg px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-muted transition-colors hover:border-line-strong hover:bg-invert-bg hover:text-invert-fg";
+                  "border border-line bg-bg px-2.5 py-1 font-mono text-[11px] uppercase tracking-widest text-muted transition-colors hover:border-line-strong hover:bg-invert-bg hover:text-invert-fg";
                 return target.external ? (
                   <a key={item.label} href={target.href} className={chipClass}>
                     {item.label}

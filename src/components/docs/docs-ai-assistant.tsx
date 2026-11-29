@@ -226,7 +226,7 @@ export function DocsAIAssistant() {
         <div
           aria-hidden="true"
           onClick={() => setOpen(false)}
-          className="fixed inset-x-0 top-[49px] bottom-0 z-40 bg-black/35 backdrop-blur-[1px] lg:hidden"
+          className="fixed inset-x-0 top-12.25 bottom-0 z-40 bg-black/35 backdrop-blur-[1px] lg:hidden"
         />
       )}
 
@@ -238,12 +238,12 @@ export function DocsAIAssistant() {
         aria-hidden={!open}
         inert={!open}
         className={twMerge(
-          "fixed top-[49px] right-0 bottom-0 z-50 flex w-full flex-col border-l border-line-strong bg-bg-raised text-ink shadow-[-16px_0_48px_rgba(0,0,0,0.2)] transition-transform duration-200 ease-out sm:w-[440px]",
+          "fixed top-12.25 right-0 bottom-0 z-50 flex w-full flex-col border-l border-line-strong bg-bg-raised text-ink shadow-[-16px_0_48px_rgba(0,0,0,0.2)] transition-transform duration-200 ease-out sm:w-110",
           open ? "translate-x-0" : "pointer-events-none translate-x-full",
         )}
       >
         {/* 45px header bar aligned with Sidebar / Main / TOC header bars */}
-        <div className="flex h-[45px] shrink-0 items-stretch justify-between border-b border-line bg-bg">
+        <div className="flex h-11.25 shrink-0 items-stretch justify-between border-b border-line bg-bg">
           <div className="flex min-w-0 items-center gap-2.5 px-4">
             <SparklesIcon
               aria-hidden="true"
@@ -272,7 +272,7 @@ export function DocsAIAssistant() {
               onClick={() => setOpen(false)}
               title="Close Ask AI (Esc)"
               aria-label="Close Ask AI"
-              className="inline-flex w-[45px] cursor-pointer items-center justify-center border-l border-line text-muted transition-colors hover:bg-invert-bg hover:text-invert-fg"
+              className="inline-flex w-11.25 cursor-pointer items-center justify-center border-l border-line text-muted transition-colors hover:bg-invert-bg hover:text-invert-fg"
             >
               <XIcon className="h-4 w-4" />
             </button>
@@ -441,7 +441,7 @@ export function DocsAIAssistant() {
                       <button
                         type="button"
                         onClick={handleRetry}
-                        className="mt-2 inline-flex cursor-pointer items-center gap-1 border border-line bg-bg-raised px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink transition-colors hover:border-invert-bg hover:bg-invert-bg hover:text-invert-fg"
+                        className="mt-2 inline-flex cursor-pointer items-center gap-1 border border-line bg-bg-raised px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-ink transition-colors hover:border-invert-bg hover:bg-invert-bg hover:text-invert-fg"
                       >
                         <RotateCcwIcon className="h-3 w-3" />
                         Try again
@@ -471,7 +471,7 @@ export function DocsAIAssistant() {
               onChange={(event) => setInput(event.target.value)}
               onKeyDown={handleTextareaKeyDown}
               placeholder="Ask docs…"
-              className="max-h-32 min-h-[38px] flex-1 resize-none bg-transparent px-3 py-2 text-xs leading-snug text-ink placeholder:text-faint focus:outline-none"
+              className="max-h-32 min-h-9.5 flex-1 resize-none bg-transparent px-3 py-2 text-xs leading-snug text-ink placeholder:text-faint focus:outline-none"
             />
             {isBusy ? (
               <button
@@ -479,7 +479,7 @@ export function DocsAIAssistant() {
                 onClick={stop}
                 title="Stop generating"
                 aria-label="Stop generating"
-                className="flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center border-l border-line bg-invert-bg text-invert-fg transition-opacity hover:opacity-85"
+                className="flex h-9.5 w-9.5 shrink-0 cursor-pointer items-center justify-center border-l border-line bg-invert-bg text-invert-fg transition-opacity hover:opacity-85"
               >
                 <SquareIcon className="h-3.5 w-3.5 fill-current" />
               </button>
@@ -489,7 +489,7 @@ export function DocsAIAssistant() {
                 disabled={!input.trim()}
                 title="Send message (Enter)"
                 aria-label="Send message"
-                className="flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center border-l border-line bg-invert-bg text-invert-fg transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:bg-bg-sunken disabled:text-faint disabled:opacity-100"
+                className="flex h-9.5 w-9.5 shrink-0 cursor-pointer items-center justify-center border-l border-line bg-invert-bg text-invert-fg transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:bg-bg-sunken disabled:text-faint disabled:opacity-100"
               >
                 <ArrowUpIcon className="h-4 w-4" />
               </button>

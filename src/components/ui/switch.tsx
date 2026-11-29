@@ -66,10 +66,10 @@ export function Switch({
       >
         <span
           className={twMerge(
-            "inline-block h-3.5 w-3.5 rounded-[2px] transition-transform duration-150",
+            "inline-block h-3.5 w-3.5 rounded-xs transition-transform duration-150",
             checked
-              ? "translate-x-[17px] bg-white"
-              : "translate-x-[2px] bg-base-fg/70",
+              ? "translate-x-4.25 bg-white"
+              : "translate-x-0.5 bg-base-fg/70",
           )}
         />
       </button>
