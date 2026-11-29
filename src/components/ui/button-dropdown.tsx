@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import { CheckIcon, ChevronDownIcon, type LucideIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, type SharpIcon } from "@/components/icons/streamline-sharp";
 import { twMerge } from "tailwind-merge";
 import { Button, type ButtonProps } from "./button";
 import { DynamicIcon } from "./dynamic-icon";
@@ -12,7 +12,7 @@ type DialogActionProps = { label?: string } & ButtonProps;
 export interface ButtonDropdownOption {
   label: string;
   className?: string;
-  icon?: LucideIcon;
+  icon?: SharpIcon;
   selected?: boolean;
   description?: string;
   onClick?: () => void;
@@ -31,7 +31,7 @@ export interface ButtonDropdownOption {
 
 export interface ButtonDropdownProps {
   label: string;
-  icon?: LucideIcon;
+  icon?: SharpIcon;
   align?: "left" | "right";
   showSelected?: boolean;
   options: ButtonDropdownOption[];

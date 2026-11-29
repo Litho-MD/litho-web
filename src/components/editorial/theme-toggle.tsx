@@ -1,6 +1,6 @@
 "use client";
 
-import { MoonIcon, SunIcon } from "lucide-react";
+import { MoonIcon, SunIcon } from "@/components/icons/streamline-sharp";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 

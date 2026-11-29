@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckIcon, CopyIcon } from "lucide-react";
+import { CheckIcon, CopyIcon } from "@/components/icons/streamline-sharp";
 import Link from "next/link";
 import { type ReactNode, isValidElement, useState } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";

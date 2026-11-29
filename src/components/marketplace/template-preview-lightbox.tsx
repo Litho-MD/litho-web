@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeftIcon, ChevronRightIcon, XIcon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon, XIcon } from "@/components/icons/streamline-sharp";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import {

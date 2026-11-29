@@ -12,11 +12,11 @@ import {
   ShieldCheckIcon,
   StarIcon,
   TerminalIcon,
-} from "lucide-react";
+} from "@/components/icons/streamline-sharp";
 import Link from "next/link";
 import { useState, type MouseEvent } from "react";
 import { twMerge } from "tailwind-merge";
-import { SiteFooter } from "@/components/editorial";
+import { ShareStrip, SiteFooter } from "@/components/editorial";
 import { toast } from "@/components/ui";
 import { REGISTRY_REPO_URL } from "@/config/apps";
 import {
@@ -263,6 +263,11 @@ export function TemplateDetailView({
                     <ArrowUpRightIcon className="h-3.5 w-3.5" />
                   </a>
                 </div>
+
+                <ShareStrip
+                  className="mt-5"
+                  title={`${template.name} — Litho template`}
+                />
               </div>
             </div>
           </section>

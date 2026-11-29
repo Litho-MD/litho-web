@@ -30,6 +30,7 @@ export { LandingPage } from "./landing-page";
 export { LithoMark } from "./litho-mark";
 export { RulerScrollbar } from "./ruler-scrollbar";
 export { ScrollChoreo } from "./scroll-choreo";
+export { ShareStrip } from "./share-strip";
 export { SiteFooter } from "./site-footer";
 export { SiteNav } from "./site-nav";
 export { SmoothScroll } from "./smooth-scroll";

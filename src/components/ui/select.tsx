@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDownIcon } from "lucide-react";
+import { ChevronDownIcon } from "@/components/icons/streamline-sharp";
 import type { SelectHTMLAttributes } from "react";
 import { twMerge } from "tailwind-merge";
 

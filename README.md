@@ -27,3 +27,8 @@ Visit `http://localhost:3000` (path links `/docs`, `/editor`, `/marketplace` wor
    - `editor.lithomd.tech`
    - `marketplace.lithomd.tech`
 3. Optional env var: `NEXT_PUBLIC_ROOT_DOMAIN=lithomd.tech` (default).
+
+## Credits
+
+Icons by Streamline, CC BY 4.0 ([Streamline Sharp via shadcn.io](https://www.shadcn.io/icons/streamline-sharp)).
+Icon components live in `src/components/icons/streamline-sharp/` and need no runtime icon package.

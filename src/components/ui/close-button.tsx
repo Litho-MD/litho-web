@@ -1,6 +1,6 @@
 "use client";
 
-import { XIcon } from "lucide-react";
+import { XIcon } from "@/components/icons/streamline-sharp";
 import { twMerge } from "tailwind-merge";
 
 export interface CloseButtonProps {
@@ -28,7 +28,7 @@ export const CloseButton = ({
       aria-label={ariaLabel}
       onClick={onClick}
       className={twMerge(
-        "flex cursor-pointer items-center justify-center rounded-[3px] bg-ui-badge text-base-fg/60 transition-colors hover:bg-ui-ink hover:text-ui-panel",
+        "flex cursor-pointer items-center justify-center rounded-none bg-ui-badge text-base-fg/60 transition-colors hover:bg-ui-ink hover:text-ui-panel",
         sizeClasses[size],
         className,
       )}

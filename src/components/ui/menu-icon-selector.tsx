@@ -36,7 +36,7 @@ export function MenuIconSelector({
       role="tablist"
       aria-label="Workspace switcher"
       className={twMerge(
-        "inline-flex items-center gap-0.5 rounded-[3px] border border-ui-panel-border bg-ui-sunken p-0.5",
+        "inline-flex items-center gap-0.5 rounded-none border border-ui-panel-border bg-ui-sunken p-0.5",
         className,
       )}
     >
@@ -81,7 +81,7 @@ export function MenuIconSelector({
               disabled={isDisabled}
               onClick={() => !isDisabled && onMenuChange(item.id)}
               className={twMerge(
-                "flex h-8 w-8 cursor-pointer items-center justify-center rounded-[3px] text-sm transition-colors duration-150",
+                "flex h-8 w-8 cursor-pointer items-center justify-center rounded-none text-sm transition-colors duration-150",
                 isActive
                   ? "bg-ui-ink text-ui-panel"
                   : "text-base-fg/65 hover:bg-base-fg/10 hover:text-base-fg",

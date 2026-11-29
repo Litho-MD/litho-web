@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import type { LucideIcon } from "lucide-react";
+import type { SharpIcon } from "@/components/icons/streamline-sharp";
 import { twMerge } from "tailwind-merge";
 import { DynamicIcon } from "./dynamic-icon";
 import { Tooltip } from "./tooltip";
 
 export interface ButtonIconSelectOption {
   value: string;
-  icon: LucideIcon;
+  icon: SharpIcon;
   text?: string;
   tooltip?: string;
 }
@@ -44,7 +44,7 @@ export function ButtonIconSelect({
             type="button"
             key={value}
             className={twMerge(
-              "flex h-9 cursor-pointer items-center justify-center rounded-[3px] border text-sm outline-none transition-all duration-150",
+              "flex h-9 cursor-pointer items-center justify-center rounded-none border text-sm outline-none transition-all duration-150",
               text ? "h-auto w-auto gap-2 px-3 py-1.5" : "w-9",
               activeValue === value
                 ? "border-primary bg-primary/20 text-base-fg"

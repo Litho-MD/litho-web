@@ -1,4 +1,4 @@
-import { LoaderCircleIcon } from "lucide-react";
+import { LoaderCircleIcon } from "@/components/icons/streamline-sharp";
 import { twMerge } from "tailwind-merge";
 
 export function LoadingSpinner({

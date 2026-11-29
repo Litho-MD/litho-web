@@ -7,7 +7,7 @@ import {
   ChevronDownIcon,
   MenuIcon,
   XIcon,
-} from "lucide-react";
+} from "@/components/icons/streamline-sharp";
 import { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useCurrentHost } from "@/lib/use-site-nav";

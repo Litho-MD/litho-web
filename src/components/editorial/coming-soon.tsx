@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ArrowLeftIcon, ArrowUpRightIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowUpRightIcon } from "@/components/icons/streamline-sharp";
 import { ActionLink } from "@/components/editorial/action-link";
 import { SiteShell } from "@/components/site-shell";
 import type { SiteKey } from "@/lib/sites";

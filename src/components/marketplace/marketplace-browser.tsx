@@ -15,7 +15,7 @@ import {
   ShieldCheckIcon,
   StarIcon,
   XIcon,
-} from "lucide-react";
+} from "@/components/icons/streamline-sharp";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";

@@ -1,13 +1,13 @@
 "use client";
 
-import type { LucideIcon } from "lucide-react";
+import type { SharpIcon } from "@/components/icons/streamline-sharp";
 import { twMerge } from "tailwind-merge";
 import { DynamicIcon } from "./dynamic-icon";
 
 export interface TabOption<T extends string = string> {
   id: T;
   label: string;
-  icon?: LucideIcon;
+  icon?: SharpIcon;
   disabled?: boolean;
 }
 

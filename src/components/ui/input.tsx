@@ -6,7 +6,7 @@ import {
   type LabelHTMLAttributes,
   type TextareaHTMLAttributes,
 } from "react";
-import type { LucideIcon } from "lucide-react";
+import type { SharpIcon } from "@/components/icons/streamline-sharp";
 import { twMerge } from "tailwind-merge";
 import { DynamicIcon } from "./dynamic-icon";
 
@@ -29,7 +29,7 @@ export function Label({ hud = false, className, ...props }: LabelProps) {
 }
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
-  icon?: LucideIcon;
+  icon?: SharpIcon;
   wrapperClassName?: string;
 }
 

@@ -7,7 +7,7 @@ import {
   ShieldCheckIcon,
   StarIcon,
   TerminalIcon,
-} from "lucide-react";
+} from "@/components/icons/streamline-sharp";
 import Link from "next/link";
 import { useState } from "react";
 import { twMerge } from "tailwind-merge";

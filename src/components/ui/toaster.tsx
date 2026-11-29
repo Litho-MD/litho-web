@@ -1,7 +1,7 @@
 "use client";
 
 import { type CSSProperties, useSyncExternalStore } from "react";
-import { CheckIcon, CircleAlertIcon, InfoIcon, XIcon } from "lucide-react";
+import { CheckIcon, CircleAlertIcon, InfoIcon, XIcon } from "@/components/icons/streamline-sharp";
 import { twMerge } from "tailwind-merge";
 
 export type ToastTone = "info" | "success" | "error";

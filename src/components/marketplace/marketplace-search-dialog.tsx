@@ -6,7 +6,7 @@ import {
   FileTextIcon,
   FolderIcon,
   SearchIcon,
-} from "lucide-react";
+} from "@/components/icons/streamline-sharp";
 import { useRouter } from "next/navigation";
 import {
   useEffect,

@@ -1,14 +1,14 @@
 "use client";
 
-import type { LucideIcon } from "lucide-react";
+import type { SharpIcon } from "@/components/icons/streamline-sharp";
 import { twMerge } from "tailwind-merge";
 import { Button, NEUTRAL_BUTTON_HOVER_CLASSES } from "./button";
 import { DynamicIcon } from "./dynamic-icon";
 
 export interface ToggleButtonProps {
   isActive: boolean;
-  icon?: LucideIcon;
-  activeIcon?: LucideIcon;
+  icon?: SharpIcon;
+  activeIcon?: SharpIcon;
   label?: string;
   onClick: () => void;
   className?: string;

@@ -12,7 +12,7 @@ import {
   SquareIcon,
   Trash2Icon,
   XIcon,
-} from "lucide-react";
+} from "@/components/icons/streamline-sharp";
 import { usePathname } from "next/navigation";
 import {
   type FormEvent,

@@ -1,7 +1,7 @@
 "use client";
 
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from "react";
-import { LoaderCircleIcon, type LucideIcon } from "lucide-react";
+import { LoaderCircleIcon, type SharpIcon } from "@/components/icons/streamline-sharp";
 import { twMerge } from "tailwind-merge";
 import { DynamicIcon } from "./dynamic-icon";
 
@@ -21,7 +21,7 @@ export type ButtonVariant =
   | "ghost";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  icon?: LucideIcon;
+  icon?: SharpIcon;
   iconClassName?: string;
   iconFlip?: boolean;
   htmlFor?: string;

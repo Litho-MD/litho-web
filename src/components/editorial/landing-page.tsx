@@ -18,8 +18,8 @@ import {
   PenToolIcon,
   ShieldCheckIcon,
   TerminalIcon,
-  type LucideIcon,
-} from "lucide-react";
+  type SharpIcon,
+} from "@/components/icons/streamline-sharp";
 import Link from "next/link";
 import { twMerge } from "tailwind-merge";
 import {
@@ -28,6 +28,7 @@ import {
   HeroCanvas,
   HeroWordmark,
   ScrollChoreo,
+  ShareStrip,
   SiteFooter,
   SiteNav,
 } from "@/components/editorial";
@@ -40,7 +41,7 @@ interface DockApp {
   id: string;
   label: string;
   appClass: string;
-  icon: LucideIcon;
+  icon: SharpIcon;
   site?: SiteKey;
   suffix?: string;
   href?: string;
@@ -119,7 +120,7 @@ interface CategoryShowcase {
   description: string;
   thumbnailSrc: string;
   thumbnailAlt: string;
-  icon: LucideIcon;
+  icon: SharpIcon;
   accentTags: string[];
   metaTags: string[];
   query: string;
@@ -251,7 +252,7 @@ interface PrincipleItem {
   number: string;
   title: string;
   description: string;
-  icon: LucideIcon;
+  icon: SharpIcon;
 }
 
 const PRINCIPLES: PrincipleItem[] = [
@@ -487,6 +488,10 @@ export function LandingPage() {
                 authors write clean Markdown while template maintainers define
                 typed frontmatter schemas and declarative LaTeX layouts.
               </p>
+
+              <div data-reveal="true">
+                <ShareStrip title="One dialect. Every surface." />
+              </div>
             </div>
 
             {/* Right ecosystem app dock */}

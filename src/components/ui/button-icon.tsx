@@ -1,11 +1,11 @@
 "use client";
 
-import type { LucideIcon } from "lucide-react";
+import type { SharpIcon } from "@/components/icons/streamline-sharp";
 import { twMerge } from "tailwind-merge";
 import { DynamicIcon, type DynamicIconProps } from "./dynamic-icon";
 
 export interface ButtonIconProps extends Omit<DynamicIconProps, "onClick"> {
-  icon: LucideIcon;
+  icon: SharpIcon;
   onClick?: () => void;
   className?: string;
   bgFill?: boolean;
@@ -26,7 +26,7 @@ export const ButtonIcon = ({
   ...rest
 }: ButtonIconProps) => {
   const className = twMerge(
-    "box-content flex h-8 w-8 cursor-pointer items-center justify-center rounded-[3px] transition-colors duration-150",
+    "box-content flex h-8 w-8 cursor-pointer items-center justify-center rounded-none transition-colors duration-150",
     bgFill
       ? "bg-ui-controls hover:bg-ui-controls/75"
       : "bg-transparent hover:bg-base-fg/10",
