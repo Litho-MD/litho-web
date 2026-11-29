@@ -1,8 +1,13 @@
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+} from "@/components/icons/streamline-sharp";
 import { Fragment } from "react";
 
 export interface TemplatePreviewGalleryProps {
   frames: string[];
   name: string;
+  showHint?: boolean;
 }
 
 /**
@@ -12,6 +17,7 @@ export interface TemplatePreviewGalleryProps {
 export function TemplatePreviewGallery({
   frames,
   name,
+  showHint = false,
 }: TemplatePreviewGalleryProps) {
   if (frames.length === 0) return null;
 
@@ -54,6 +60,18 @@ export function TemplatePreviewGallery({
           />
         </Fragment>
       ))}
+      {showHint && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
+        >
+          <span className="hud-label template-preview-hint-flash inline-flex items-center gap-1.5 bg-bg/95 px-2.5 py-1 text-[10px] text-ink">
+            <ChevronLeftIcon className="h-3 w-3" />
+            Hover left / right
+            <ChevronRightIcon className="h-3 w-3" />
+          </span>
+        </span>
+      )}
     </div>
   );
 }

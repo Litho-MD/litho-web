@@ -40,7 +40,6 @@ function hydrateTemplate(raw: RegistryTemplate): MarketplaceTemplate {
 
 export async function getMarketplaceCatalog(): Promise<MarketplaceCatalog> {
   "use cache";
-  cacheLife("minutes");
 
   let remote: RegistryDocument | null = null;
   const controller = new AbortController();
@@ -63,6 +62,13 @@ export async function getMarketplaceCatalog(): Promise<MarketplaceCatalog> {
     // Return empty catalog gracefully if registry is unreachable.
   } finally {
     clearTimeout(timeout);
+  }
+
+  // Don't pin an empty fallback catalog for minutes after a transient fetch failure.
+  if (remote) {
+    cacheLife("minutes");
+  } else {
+    cacheLife("seconds");
   }
 
   const templates = (remote?.templates ?? [])

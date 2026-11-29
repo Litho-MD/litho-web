@@ -538,6 +538,34 @@ html[data-ruler="on"]::-webkit-scrollbar {
   opacity: 1;
 }
 
+@keyframes template-preview-hint-flash {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  15%,
+  78% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-3px) scale(1);
+  }
+}
+
+.template-preview-hint-flash {
+  opacity: 0;
+  animation: template-preview-hint-flash 2.4s ease-out 0.2s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-preview-hint-flash {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 /* ===================== PER-APP / TEMPLATE ACCENT PALETTES ===================== */
 .app-thesis { --app: #e04f33; --app-ink: #c43b20; }
 .app-assignment { --app: #2f7bf5; --app-ink: #1a5bc4; }

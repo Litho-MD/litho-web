@@ -609,12 +609,13 @@ export function MarketplaceBrowser({
           ) : viewMode === "cards" ? (
             <>
               <div className="grid grid-cols-1 gap-5 bg-bg p-5 sm:grid-cols-2 md:gap-6 md:p-6 lg:grid-cols-3 xl:grid-cols-4">
-                {visibleTemplates.map((template) => (
+                {visibleTemplates.map((template, index) => (
                   <TemplateCard
                     key={template.id}
                     template={template}
                     onTagClick={handleTagClick}
                     onPreview={setLightboxTemplate}
+                    showPreviewHint={index === 0 && safePage === 1}
                   />
                 ))}
               </div>

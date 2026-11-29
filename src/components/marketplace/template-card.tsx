@@ -23,6 +23,7 @@ export interface TemplateCardProps {
   template: MarketplaceTemplate;
   onTagClick?: (tag: string) => void;
   onPreview?: (template: MarketplaceTemplate) => void;
+  showPreviewHint?: boolean;
 }
 
 function initials(name: string): string {
@@ -38,6 +39,7 @@ export function TemplateCard({
   template,
   onTagClick,
   onPreview,
+  showPreviewHint = false,
 }: TemplateCardProps) {
   const [copied, setCopied] = useState(false);
   const detailHref = `/marketplace/${encodeURIComponent(template.id)}`;
@@ -78,7 +80,11 @@ export function TemplateCard({
           className="block h-full w-full focus-visible:-outline-offset-2"
         >
           {frames.length > 0 ? (
-            <TemplatePreviewGallery frames={frames} name={template.name} />
+            <TemplatePreviewGallery
+              frames={frames}
+              name={template.name}
+              showHint={showPreviewHint}
+            />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-bg-sunken">
               <span className="font-display text-4xl tracking-[-0.04em] text-(--app-ink)">
