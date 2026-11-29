@@ -89,58 +89,49 @@ function TemplatePreviewLightboxInner({
         />
 
         {frames.length > 1 && (
-          <>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => go(-1)}
-                aria-label="Previous preview page"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center border border-line-strong bg-bg text-ink transition-colors hover:border-invert-bg hover:bg-invert-bg hover:text-invert-fg"
-              >
-                <ChevronLeftIcon className="h-4 w-4" />
-              </button>
-              <span className="hud-label border border-line-strong bg-bg px-2 py-0.5 text-[10px] tabular-nums text-ink">
-                {index + 1} / {frames.length}
-              </span>
-              <button
-                type="button"
-                onClick={() => go(1)}
-                aria-label="Next preview page"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center border border-line-strong bg-bg text-ink transition-colors hover:border-invert-bg hover:bg-invert-bg hover:text-invert-fg"
-              >
-                <ChevronRightIcon className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div
-              role="group"
-              aria-label="Preview pages"
-              className="flex max-w-full gap-2 overflow-x-auto"
+          <div
+            role="group"
+            aria-label="Preview pages"
+            className="flex items-center border border-line-strong bg-bg"
+          >
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous preview page"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-invert-bg hover:text-invert-fg"
             >
-              {frames.map((src, frameIndex) => (
+              <ChevronLeftIcon className="h-4 w-4" />
+            </button>
+
+            <div className="flex items-center border-x border-line-strong">
+              {frames.map((_, pageIndex) => (
                 <button
-                  key={`${src}-${frameIndex}`}
+                  key={pageIndex}
                   type="button"
-                  onClick={() => setIndex(frameIndex)}
-                  aria-label={`View preview page ${frameIndex + 1} of ${frames.length}`}
-                  aria-current={frameIndex === index ? "true" : undefined}
+                  onClick={() => setIndex(pageIndex)}
+                  aria-label={`View preview page ${pageIndex + 1} of ${frames.length}`}
+                  aria-current={pageIndex === index ? "page" : undefined}
                   className={twMerge(
-                    "h-12 w-9 shrink-0 cursor-pointer overflow-hidden border transition-opacity",
-                    frameIndex === index
-                      ? "border-accent-ink opacity-100"
-                      : "border-line-strong opacity-60 hover:opacity-100",
+                    "hud-label h-8 min-w-8 cursor-pointer px-2 text-[10px] tabular-nums transition-colors",
+                    pageIndex === index
+                      ? "bg-invert-bg text-invert-fg"
+                      : "text-muted hover:bg-bg-raised hover:text-ink",
                   )}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={src}
-                    alt=""
-                    className="h-full w-full object-cover object-top"
-                  />
+                  {pageIndex + 1}
                 </button>
               ))}
             </div>
-          </>
+
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next preview page"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-invert-bg hover:text-invert-fg"
+            >
+              <ChevronRightIcon className="h-4 w-4" />
+            </button>
+          </div>
         )}
       </div>
     </div>

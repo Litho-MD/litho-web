@@ -14,7 +14,7 @@ import {
   TerminalIcon,
 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { twMerge } from "tailwind-merge";
 import { SiteFooter } from "@/components/editorial";
 import { toast } from "@/components/ui";
@@ -29,9 +29,10 @@ import {
 } from "@/lib/marketplace/types";
 import { resolveSiteHref, SITES } from "@/lib/sites";
 import { useCurrentHost } from "@/lib/use-site-nav";
+import { TemplatePreviewGallery } from "./template-preview-gallery";
 import { TemplatePreviewLightbox } from "./template-preview-lightbox";
 
-type InstallTab = "frontmatter" | "cli" | "git";
+type InstallTab = "cli" | "git" | "frontmatter";
 
 const UPDATE_ISSUE_URL = `${REGISTRY_REPO_URL}/issues/new?template=update-template.yml`;
 
@@ -49,7 +50,7 @@ export function TemplateDetailView({
   related: MarketplaceTemplate[];
 }) {
   const host = useCurrentHost();
-  const [installTab, setInstallTab] = useState<InstallTab>("frontmatter");
+  const [installTab, setInstallTab] = useState<InstallTab>("cli");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -60,16 +61,22 @@ export function TemplateDetailView({
     setLightboxOpen(true);
   };
 
+  const openHoveredFrame = (event: MouseEvent<HTMLButtonElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const ratio = (event.clientX - rect.left) / rect.width;
+    const index = Math.min(
+      previewFrames.length - 1,
+      Math.max(0, Math.floor(ratio * previewFrames.length)),
+    );
+    openLightbox(index);
+  };
+
   const editorMeta = SITES.find((s) => s.key === "editor")!;
   const editorResolved = resolveSiteHref(editorMeta, host);
   const editorHref = `${editorResolved.href}?template=${encodeURIComponent(template.id)}`;
 
   const installSnippets: Record<InstallTab, { label: string; content: string }> =
   {
-    frontmatter: {
-      label: "Frontmatter",
-      content: getTemplateFrontmatter(template),
-    },
     cli: {
       label: "CLI",
       content: `${getTemplateCliCommand(template)}\nlitho build document.md --output document.pdf`,
@@ -77,6 +84,10 @@ export function TemplateDetailView({
     git: {
       label: "Git",
       content: getTemplateGitCommand(template),
+    },
+    frontmatter: {
+      label: "Frontmatter",
+      content: getTemplateFrontmatter(template),
     },
   };
 
@@ -154,47 +165,19 @@ export function TemplateDetailView({
                 <div className="mx-auto w-full max-w-57.5">
                   <button
                     type="button"
-                    onClick={() => openLightbox(0)}
+                    onClick={openHoveredFrame}
                     aria-label={`Open full preview for ${template.name}`}
                     className="group relative mx-auto block aspect-210/297 w-full cursor-pointer overflow-hidden border border-line-strong bg-white shadow-[0_12px_28px_rgba(0,0,0,0.12)]"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={previewFrames[0]}
-                      alt={`${template.name} page 1 preview`}
-                      className="h-full w-full object-cover object-top"
+                    <TemplatePreviewGallery
+                      frames={previewFrames}
+                      name={template.name}
                     />
-                    <span className="hud-label absolute right-2 bottom-2 inline-flex items-center gap-1 border border-line-strong bg-bg/95 px-2 py-0.5 text-[10px] text-ink">
+                    <span className="hud-label pointer-events-none absolute right-2 bottom-2 z-10 inline-flex items-center gap-1 border border-line-strong bg-bg/95 px-2 py-0.5 text-[10px] text-ink">
                       <ExpandIcon className="h-3 w-3" />
                       Zoom
                     </span>
                   </button>
-
-                  {previewFrames.length > 1 && (
-                    <div className="mt-2 flex items-center justify-between gap-2">
-                      <span className="hud-label text-[10px] text-faint">
-                        {previewFrames.length} previews
-                      </span>
-                      <div className="flex gap-1">
-                        {previewFrames.map((src, frameIndex) => (
-                          <button
-                            key={`${src}-${frameIndex}`}
-                            type="button"
-                            onClick={() => openLightbox(frameIndex)}
-                            aria-label={`Open preview page ${frameIndex + 1} of ${previewFrames.length} for ${template.name}`}
-                            className="h-10 w-7 cursor-pointer overflow-hidden border border-line-strong opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100"
-                          >
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={src}
-                              alt=""
-                              className="h-full w-full object-cover object-top"
-                            />
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
                 </div>
               )}
 

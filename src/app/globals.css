@@ -443,10 +443,6 @@ html[data-ruler="on"]::-webkit-scrollbar {
   filter: var(--category-thumb-filter-hover);
 }
 
-.category-thumb-img {
-  transition: transform 650ms var(--ease-out);
-}
-
 .category-thumb-veil {
   background: linear-gradient(
     to top,
@@ -486,9 +482,6 @@ html[data-ruler="on"]::-webkit-scrollbar {
 
 .category-thumb-mono .category-thumb-img {
   filter: none !important;
-  transition:
-    transform 650ms var(--ease-out),
-    filter 400ms var(--ease-out);
 }
 
 :root[data-theme="dark"] .category-thumb-mono {
@@ -516,17 +509,11 @@ html[data-ruler="on"]::-webkit-scrollbar {
   object-fit: cover;
   object-position: top;
   opacity: 0;
-  transition:
-    opacity 180ms ease-out,
-    transform 500ms ease-out;
+  transition: opacity 180ms ease-out;
 }
 
 .template-preview-frame-active {
   opacity: 1;
-}
-
-.group:hover .template-preview-frame {
-  transform: scale(1.02);
 }
 
 .template-preview-zone {

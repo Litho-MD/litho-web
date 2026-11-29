@@ -618,7 +618,7 @@ export function LandingPage() {
                           style={{
                             filter: `url(#cat-black-accent-${cat.id})`,
                           }}
-                          className="category-thumb-img h-full w-full object-cover object-center group-hover:scale-[1.035]"
+                          className="category-thumb-img h-full w-full object-cover object-center"
                         />
                       </div>
                       <span
