@@ -183,6 +183,18 @@ html[data-docs-theme="editorial"] [data-base-ui-portal] * {
   justify-items: stretch !important;
 }
 
+/* When the desktop sidebar collapses, its rail disappears — keep vertical rules on both content edges. */
+@media (min-width: 768px) {
+  #nd-docs-layout[data-sidebar-collapsed="true"] [data-layout-main] {
+    border-inline: 1px solid var(--line);
+  }
+
+  /* The TOC already owns the right rule when expanded; avoid a doubled line when collapsed. */
+  #nd-docs-layout[data-sidebar-collapsed="true"] #nd-toc {
+    border-inline-start-color: transparent;
+  }
+}
+
 /* Article spans flush from the Sidebar vertical rail to the TOC vertical rail */
 #nd-page {
   max-width: none !important;

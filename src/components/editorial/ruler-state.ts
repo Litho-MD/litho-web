@@ -12,6 +12,7 @@ export const WORDMARK_STRETCH = 125;
  */
 export const SCROLL_EXCLUDED_PREFIXES: readonly string[] = [
   "/editor",
+  "/download",
   "/docs",
   "/marketplace",
 ];
@@ -22,6 +23,7 @@ export function isScrollExcludedRoute(pathname: string | null): boolean {
     if (
       host.startsWith("docs.") ||
       host.startsWith("editor.") ||
+      host.startsWith("download.") ||
       host.startsWith("marketplace.")
     ) {
       return true;

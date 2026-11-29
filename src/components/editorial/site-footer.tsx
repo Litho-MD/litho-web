@@ -32,6 +32,7 @@ const FOOTER_COLUMNS: ReadonlyArray<{
       { label: "Home", site: "home" },
       { label: "Markdown Editor", site: "editor" },
       { label: "PDF Source Extractor", site: "editor", suffix: "?mode=extract" },
+      { label: "Download", site: "download" },
       { label: "Template Marketplace", site: "marketplace" },
       { label: "Documentation", site: "docs" },
     ],

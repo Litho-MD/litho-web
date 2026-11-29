@@ -128,6 +128,7 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
   const homeLink = resolveLink("home");
   const editorLink = resolveLink("editor");
   const docsLink = resolveLink("docs");
+  const downloadLink = resolveLink("download");
   const marketplaceLink = resolveLink("marketplace");
 
   const linkWrap =
@@ -266,6 +267,9 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
               className="flex items-center gap-2 border-r border-line px-4 text-ink-strong transition-opacity hover:opacity-70 sm:px-5"
             >
               <LithoMark className="h-5 w-auto" accentTop />
+              <span className="hud-label border border-line bg-bg-raised px-1.5 py-px text-[9px] leading-none text-muted">
+                alpha
+              </span>
             </a>
           ) : (
             <Link
@@ -274,6 +278,9 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
               className="flex items-center gap-2 border-r border-line px-4 text-ink-strong transition-opacity hover:opacity-70 sm:px-5"
             >
               <LithoMark className="h-5 w-auto" accentTop />
+              <span className="hud-label border border-line bg-bg-raised px-1.5 py-px text-[9px] leading-none text-muted">
+                alpha
+              </span>
             </Link>
           )}
 
@@ -285,6 +292,7 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
               {renderSiteNavLink("home", "Home")}
               {renderDropdown(NAV_GROUPS.workspace)}
               {renderSiteNavLink("docs", "Docs")}
+              {renderSiteNavLink("download", "Download")}
               {renderSiteNavLink(
                 "marketplace",
                 "Templates",
@@ -373,6 +381,7 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
                 ...resolveLink("docs", "/api-reference/compileDocument"),
               },
               { label: "Docs", ...docsLink },
+              { label: "Download", ...downloadLink },
               { label: "Templates", ...marketplaceLink },
               {
                 label: "Submit a Template",

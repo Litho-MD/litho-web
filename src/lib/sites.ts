@@ -1,4 +1,4 @@
-export type SiteKey = "home" | "docs" | "editor" | "marketplace";
+export type SiteKey = "home" | "docs" | "editor" | "download" | "marketplace";
 
 export interface SiteMeta {
   key: SiteKey;
@@ -32,6 +32,13 @@ export const SITES: readonly SiteMeta[] = [
     subdomain: "editor",
     path: "/editor",
     tagline: "Browser editor, live PDF compiler, and XMP source extractor",
+  },
+  {
+    key: "download",
+    label: "Download",
+    subdomain: "download",
+    path: "/download",
+    tagline: "Native desktop builds for the Litho compiler and XMP tools",
   },
   {
     key: "marketplace",

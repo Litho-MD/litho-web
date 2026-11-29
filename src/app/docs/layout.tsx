@@ -20,6 +20,18 @@ export default function DocsRootLayout({ children }: { children: ReactNode }) {
       <DocsThemeMarker />
       <div className="flex min-h-screen flex-col bg-bg text-ink">
         <SiteNav active="docs" />
+        <div
+          role="note"
+          className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-line bg-bg-sunken/70 px-6 py-2.5 md:px-10"
+        >
+          <span className="hud-label inline-flex items-center gap-1.5 border border-accent-ink/40 bg-accent/10 px-2 py-0.5 font-semibold text-accent-ink">
+            Coming Soon
+          </span>
+          <p className="text-xs leading-relaxed text-muted">
+            Full documentation is currently in progress. Content below is an early
+            preview and may change.
+          </p>
+        </div>
         <DocsLayout
           tree={source.getPageTree()}
           themeSwitch={{ enabled: false }}
