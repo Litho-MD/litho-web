@@ -263,11 +263,6 @@ export function TemplateDetailView({
                     <ArrowUpRightIcon className="h-3.5 w-3.5" />
                   </a>
                 </div>
-
-                <ShareStrip
-                  className="mt-5"
-                  title={`${template.name} — Litho template`}
-                />
               </div>
             </div>
           </section>
@@ -308,6 +303,12 @@ export function TemplateDetailView({
                   </dd>
                 </div>
               </dl>
+
+              <ShareStrip
+                compact
+                className="mt-4"
+                title={`${template.name} — Litho template`}
+              />
             </div>
           </aside>
         </div>

@@ -7,8 +7,11 @@ import { CopyIcon } from "@/components/icons/streamline-sharp";
 const emptySubscribe = () => () => {};
 const getShareUrl = () => window.location.href;
 
-const cellClass =
-  "inline-flex h-9 w-full items-center justify-center gap-2 bg-bg px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em] whitespace-nowrap text-muted transition-colors duration-150 hover:bg-invert-bg hover:text-invert-fg sm:w-fit";
+const cellClass = (compact: boolean) =>
+  twMerge(
+    "inline-flex h-9 w-full items-center justify-center gap-2 bg-bg px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em] whitespace-nowrap text-muted transition-colors duration-150 hover:bg-invert-bg hover:text-invert-fg sm:w-fit",
+    compact && "h-8 gap-1 px-2 py-1.5 text-[10px] tracking-[0.08em] sm:w-auto",
+  );
 
 function socialHrefs(url: string, title: string) {
   const text = `${title} — Litho`;
@@ -23,9 +26,11 @@ function socialHrefs(url: string, title: string) {
 export function ShareStrip({
   className,
   title,
+  compact = false,
 }: {
   className?: string;
   title: string;
+  compact?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
   const url = useSyncExternalStore(emptySubscribe, getShareUrl, () => "");
@@ -45,18 +50,25 @@ export function ShareStrip({
   return (
     <div
       className={twMerge(
-        "mt-6 grid grid-cols-2 gap-px border border-line bg-line sm:flex sm:w-fit",
+        compact
+          ? "grid grid-cols-3 gap-px border border-line bg-line"
+          : "mt-6 grid grid-cols-2 gap-px border border-line bg-line sm:flex sm:w-fit",
         className,
       )}
     >
-      <span className="hud-label flex h-9 items-center justify-center bg-bg px-3 text-faint">
+      <span
+        className={twMerge(
+          "hud-label flex h-9 items-center justify-center bg-bg px-3 text-faint",
+          compact && "h-8 px-2 text-[10px]",
+        )}
+      >
         Share
       </span>
 
       <button
         type="button"
         onClick={copyLink}
-        className={cellClass}
+        className={cellClass(compact)}
         data-track="share"
         data-track-method="copy_link"
       >
@@ -68,7 +80,7 @@ export function ShareStrip({
         href={hrefs.x}
         target="_blank"
         rel="noopener noreferrer"
-        className={cellClass}
+        className={cellClass(compact)}
         data-track="share"
         data-track-method="x"
       >
@@ -78,7 +90,7 @@ export function ShareStrip({
         href={hrefs.reddit}
         target="_blank"
         rel="noopener noreferrer"
-        className={cellClass}
+        className={cellClass(compact)}
         data-track="share"
         data-track-method="reddit"
       >
@@ -88,7 +100,7 @@ export function ShareStrip({
         href={hrefs.bluesky}
         target="_blank"
         rel="noopener noreferrer"
-        className={cellClass}
+        className={cellClass(compact)}
         data-track="share"
         data-track-method="bluesky"
       >
@@ -98,7 +110,7 @@ export function ShareStrip({
         href={hrefs.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        className={cellClass}
+        className={cellClass(compact)}
         data-track="share"
         data-track-method="linkedin"
       >
