@@ -16,7 +16,7 @@ import { getMarkdownUrl, source } from "@/lib/source";
 import { getMDXComponents } from "@/mdx-components";
 
 const DOCS_REPO_BLOB_BASE =
-  "https://github.com/Litho-MD/litho-web/blob/main/content/docs";
+  "https://github.com/litho-md/litho-web/blob/main/content/docs";
 
 function DocsPageSkeleton() {
   return (

@@ -408,7 +408,7 @@ export function LandingPage() {
                   className="pointer-events-auto relative mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
                 >
                   <a
-                    href="https://github.com/Litho-MD"
+                    href="https://github.com/litho-md"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hud-label flex items-center gap-1.5 text-faint hover:text-ink"

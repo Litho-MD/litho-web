@@ -1,17 +1,13 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/banner.svg?title=litho-web&amp;tagline=Docs%20%C2%B7%20Editor%20%C2%B7%20Downloads%20%C2%B7%20Marketplace&amp;kicker=WEB&amp;theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://lithomd.tech/api/svg/banner.svg?title=litho-web&amp;tagline=Docs%20%C2%B7%20Editor%20%C2%B7%20Downloads%20%C2%B7%20Marketplace&amp;kicker=WEB">
-    <img src="https://lithomd.tech/api/svg/banner.svg?title=litho-web&amp;tagline=Docs%20%C2%B7%20Editor%20%C2%B7%20Downloads%20%C2%B7%20Marketplace&amp;kicker=WEB" alt="litho-web — Docs, Editor, Downloads, and Marketplace">
-  </picture>
+  <img src="https://lithomd.tech/api/svg/banner.svg?title=litho-web&amp;tagline=Docs%20%C2%B7%20Editor%20%C2%B7%20Downloads%20%C2%B7%20Marketplace&amp;kicker=WEB&amp;theme=dark" alt="litho-web — Docs, Editor, Downloads, and Marketplace">
 </p>
 
 <p align="center">
-  <a href="https://lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Website&amp;num=01&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Website&amp;num=01" alt="Litho Website"></picture></a>
-  <a href="https://docs.lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Docs&amp;num=02&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Docs&amp;num=02" alt="Litho Docs"></picture></a>
-  <a href="https://editor.lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Editor&amp;num=03&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Editor&amp;num=03" alt="Litho Editor"></picture></a>
-  <a href="https://download.lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Download&amp;num=04&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Download&amp;num=04" alt="Litho Download"></picture></a>
-  <a href="https://marketplace.lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Marketplace&amp;num=05&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Marketplace&amp;num=05" alt="Litho Marketplace"></picture></a>
+  <a href="https://lithomd.tech"><img src="https://lithomd.tech/api/svg/button.svg?label=Website&amp;num=01&amp;theme=dark" alt="Litho Website"></a>
+  <a href="https://docs.lithomd.tech"><img src="https://lithomd.tech/api/svg/button.svg?label=Docs&amp;num=02&amp;theme=dark" alt="Litho Docs"></a>
+  <a href="https://editor.lithomd.tech"><img src="https://lithomd.tech/api/svg/button.svg?label=Editor&amp;num=03&amp;theme=dark" alt="Litho Editor"></a>
+  <a href="https://download.lithomd.tech"><img src="https://lithomd.tech/api/svg/button.svg?label=Download&amp;num=04&amp;theme=dark" alt="Litho Download"></a>
+  <a href="https://marketplace.lithomd.tech"><img src="https://lithomd.tech/api/svg/button.svg?label=Marketplace&amp;num=05&amp;theme=dark" alt="Litho Marketplace"></a>
 </p>
 
 Unified Next.js 16 web application for **Litho** serving five domains from one Vercel project via hostname routing (`src/proxy.ts`):
@@ -26,7 +22,7 @@ Unified Next.js 16 web application for **Litho** serving five domains from one V
 
 ## Screenshot
 
-![Screenshot 1](https://github.com/Litho-MD/litho-web/blob/main/screenshorts/screenshot_1.png?raw=true)
+![Screenshot 1](https://github.com/litho-md/litho-web/blob/main/screenshorts/screenshot_1.png?raw=true)
 
 ## Development
 
@@ -39,7 +35,7 @@ Visit `http://localhost:3000` (path links `/docs`, `/editor`, `/download`, `/mar
 
 ## Vercel Deployment
 
-1. Import `Litho-MD/litho-web` as a single Vercel project (default Next.js + `pnpm` settings).
+1. Import `litho-md/litho-web` as a single Vercel project (default Next.js + `pnpm` settings).
 2. Add all five domains in **Settings → Domains**:
    - `lithomd.tech` (and `www.lithomd.tech`, redirected 308 → apex)
    - `docs.lithomd.tech`
