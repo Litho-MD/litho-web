@@ -21,7 +21,7 @@ Unified Next.js 16 web application for **Litho** serving five domains from one V
 | `lithomd.tech`             | `/`            | Home & overview                   |
 | `docs.lithomd.tech`        | `/docs`        | Documentation                     |
 | `editor.lithomd.tech`      | `/editor`      | Web editor & XMP source extractor |
-| `download.lithomd.tech`    | `/download`    | Desktop download (coming soon)    |
+| `download.lithomd.tech`    | `/download`    | Desktop download                  |
 | `marketplace.lithomd.tech` | `/marketplace` | Template catalog                  |
 
 ## Screenshot
