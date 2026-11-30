@@ -1,8 +1,10 @@
+"use client";
+
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
 } from "@/components/icons/streamline-sharp";
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 
 export interface TemplatePreviewGalleryProps {
   frames: string[];
@@ -10,17 +12,15 @@ export interface TemplatePreviewGalleryProps {
   showHint?: boolean;
 }
 
-/**
- * CSS-only horizontal hover gallery: hovering a slice reveals the image
- * immediately after it (see `.template-preview-*` rules in globals.css).
- */
+/** Desktop: CSS hover slices. Touch: native range input for tap-and-drag. */
 export function TemplatePreviewGallery({
   frames,
   name,
   showHint = false,
 }: TemplatePreviewGalleryProps) {
-  if (frames.length === 0) return null;
+  const [activeIndex, setActiveIndex] = useState(0);
 
+  if (frames.length === 0) return null;
   if (frames.length === 1) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
@@ -39,11 +39,8 @@ export function TemplatePreviewGallery({
         <Fragment key={`${src}-${index}`}>
           <span
             aria-hidden="true"
-            className="template-preview-zone"
-            style={{
-              left: `${(index * 100) / frames.length}%`,
-              width: `${100 / frames.length}%`,
-            }}
+            className={`template-preview-zone${index === activeIndex ? " template-preview-zone-active" : ""}`}
+            style={{ left: `${(index * 100) / frames.length}%`, width: `${100 / frames.length}%` }}
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -52,22 +49,32 @@ export function TemplatePreviewGallery({
             aria-hidden={index > 0 ? true : undefined}
             loading="lazy"
             decoding="async"
-            className={
-              index === 0
-                ? "template-preview-frame template-preview-frame-active"
-                : "template-preview-frame"
-            }
+            className={`template-preview-frame${index === activeIndex ? " template-preview-frame-selected" : ""}`}
           />
         </Fragment>
       ))}
+
+      <input
+        type="range"
+        min={0}
+        max={frames.length - 1}
+        value={activeIndex}
+        onChange={(e) => setActiveIndex(Number(e.target.value))}
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+        aria-label={`Browse ${name} preview pages`}
+        aria-valuetext={`Page ${activeIndex + 1} of ${frames.length}`}
+        className="template-preview-scrubber focus-visible:opacity-100"
+      />
+
       {showHint && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center"
-        >
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
           <span className="hud-label template-preview-hint-flash inline-flex items-center gap-1.5 bg-bg/95 px-2.5 py-1 text-[10px] text-ink">
             <ChevronLeftIcon className="h-3 w-3" />
-            Hover left / right
+            <span className="template-preview-hint-hover">Hover left / right</span>
+            <span className="template-preview-hint-touch">Tap or drag pages</span>
             <ChevronRightIcon className="h-3 w-3" />
           </span>
         </span>

@@ -469,7 +469,7 @@ export function MarketplaceBrowser({
                   title="Grid view"
                   aria-label="Grid view"
                   className={twMerge(
-                    "flex w-11 cursor-pointer items-center justify-center border-r border-line transition-colors",
+                    "flex w-11 h-11 cursor-pointer items-center justify-center border-r border-line transition-colors",
                     viewMode === "cards"
                       ? "bg-invert-bg text-invert-fg"
                       : "text-muted hover:text-ink",
@@ -484,7 +484,7 @@ export function MarketplaceBrowser({
                   title="Split view"
                   aria-label="Split view"
                   className={twMerge(
-                    "flex w-11 cursor-pointer items-center justify-center transition-colors",
+                    "flex w-11 h-11 cursor-pointer items-center justify-center transition-colors",
                     viewMode === "split"
                       ? "bg-invert-bg text-invert-fg"
                       : "text-muted hover:text-ink",
