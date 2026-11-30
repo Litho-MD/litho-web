@@ -163,7 +163,7 @@ export function SiteFooter({
           className={twMerge(
             "grid gap-px bg-line",
             embedded
-              ? "@sm:grid-cols-2 @3xl:grid-cols-4"
+              ? "@3xl:grid-cols-4"
               : "md:grid-cols-4 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]",
           )}
         >
@@ -171,7 +171,7 @@ export function SiteFooter({
             className={twMerge(
               "bg-bg p-6",
               embedded
-                ? "@sm:col-span-2 @3xl:col-span-4 md:px-8 md:py-7"
+                ? "@3xl:col-span-4 md:px-8 md:py-7"
                 : "md:col-span-4 md:p-10 lg:col-span-1",
             )}
           >

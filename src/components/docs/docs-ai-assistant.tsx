@@ -471,7 +471,7 @@ export function DocsAIAssistant() {
               onChange={(event) => setInput(event.target.value)}
               onKeyDown={handleTextareaKeyDown}
               placeholder="Ask docs…"
-              className="max-h-32 min-h-9.5 flex-1 resize-none bg-transparent px-3 py-2 text-xs leading-snug text-ink placeholder:text-faint focus:outline-none"
+              className="max-h-32 min-h-9.5 flex-1 resize-none bg-transparent px-3 py-2 leading-snug text-ink placeholder:text-faint focus:outline-none"
             />
             {isBusy ? (
               <button

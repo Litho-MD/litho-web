@@ -23,6 +23,7 @@ import { ThemeToggle } from "./theme-toggle";
 interface NavChild {
   label: string;
   description: string;
+  badge?: string;
   site?: SiteKey;
   suffix?: string;
   href?: string;
@@ -43,17 +44,20 @@ const NAV_GROUPS: Record<string, NavGroup> = {
       {
         label: "Markdown Editor",
         description: "Write 3-tier Markdown with live PDF compilation",
+        badge: "coming soon",
         site: "editor",
       },
       {
         label: "PDF Source Extractor",
         description: "Recover original Markdown from ISO 16684-1 XMP",
+        badge: "coming soon",
         site: "editor",
         suffix: "?mode=extract",
       },
       {
         label: "API Playground",
         description: "Inspect OpenAPI schemas and run live test requests",
+        badge: "coming soon",
         site: "docs",
         suffix: "/api-reference/compileDocument",
       },
@@ -66,6 +70,7 @@ const NAV_GROUPS: Record<string, NavGroup> = {
       {
         label: "CLI & MCP Server",
         description: "Local Python compiler, sandbox worker, and AI tools",
+        badge: "coming soon",
         href: CORE_REPO_URL,
         external: true,
       },
@@ -137,16 +142,33 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
     "flex items-center gap-1.5 px-1.5 py-0.5 group-hover:bg-invert-bg group-hover:text-invert-fg";
   const pillActive = "bg-invert-bg text-invert-fg";
 
+  const renderBadge = (badge: string, active = false) => (
+    <span
+      className={twMerge(
+        "border px-1.5 py-0.5 font-mono text-[10px] leading-none uppercase tracking-widest group-hover:border-invert-fg/25 group-hover:text-invert-fg/75",
+        active
+          ? "border-invert-fg/25 text-invert-fg/75"
+          : "border-line text-faint",
+      )}
+    >
+      {badge}
+    </span>
+  );
+
   const renderSiteNavLink = (
     siteKey: SiteKey,
     label: string,
+    badge?: string,
     extraLiClass = "",
   ) => {
     const { href, external } = resolveLink(siteKey);
     const current = isActive(siteKey);
     const cls = twMerge(linkWrap, current ? "text-ink" : "text-muted hover:text-ink");
     const inner = (
-      <span className={twMerge(pillBase, current && pillActive)}>{label}</span>
+      <span className={twMerge(pillBase, current && pillActive)}>
+        {label}
+        {badge && renderBadge(badge, current)}
+      </span>
     );
 
     return (
@@ -201,18 +223,21 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
                   ? resolveLink(item.site, item.suffix ?? "")
                   : { href: item.href ?? "/", external: Boolean(item.external) };
                 const rowClass =
-                  "group/item block bg-bg px-4 py-3 transition-colors hover:bg-invert-bg hover:text-invert-fg";
+                  "group group/item block bg-bg px-4 py-3 transition-colors hover:bg-invert-bg hover:text-invert-fg";
 
                 const content = (
                   <>
                     <div className="hud-label flex items-center justify-between gap-2 text-ink group-hover/item:text-invert-fg">
                       <span>{item.label}</span>
-                      {item.external && (
-                        <ArrowUpRightIcon
-                          aria-hidden="true"
-                          className="h-3.5 w-3.5 shrink-0 text-faint group-hover/item:text-invert-fg/75"
-                        />
-                      )}
+                      <div className="flex items-center gap-2">
+                        {item.badge && renderBadge(item.badge)}
+                        {item.external && (
+                          <ArrowUpRightIcon
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 shrink-0 text-faint group-hover/item:text-invert-fg/75"
+                          />
+                        )}
+                      </div>
                     </div>
                     <div className="mt-1 text-xs leading-snug text-muted group-hover/item:text-invert-fg/75">
                       {item.description}
@@ -267,7 +292,7 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
               className="flex items-center gap-2 border-r border-line px-4 text-ink-strong transition-opacity hover:opacity-70 sm:px-5"
             >
               <LithoMark className="h-5 w-auto" accentTop />
-              <span className="hud-label border border-line bg-bg-raised px-1.5 py-px text-[9px] leading-none text-muted">
+              <span className="border px-1.5 py-0.5 font-mono text-[10px] leading-none uppercase tracking-widest group-hover:border-invert-fg/25 group-hover:text-invert-fg/75 border-line text-faint">
                 alpha
               </span>
             </a>
@@ -278,7 +303,7 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
               className="flex items-center gap-2 border-r border-line px-4 text-ink-strong transition-opacity hover:opacity-70 sm:px-5"
             >
               <LithoMark className="h-5 w-auto" accentTop />
-              <span className="hud-label border border-line bg-bg-raised px-1.5 py-px text-[9px] leading-none text-muted">
+              <span className="border px-1.5 py-0.5 font-mono text-[10px] leading-none uppercase tracking-widest group-hover:border-invert-fg/25 group-hover:text-invert-fg/75 border-line text-faint">
                 alpha
               </span>
             </Link>
@@ -291,11 +316,12 @@ export function SiteNav({ active = "home" }: { active?: SiteKey }) {
             <ul className="flex h-full flex-wrap items-stretch">
               {renderSiteNavLink("home", "Home")}
               {renderDropdown(NAV_GROUPS.workspace)}
-              {renderSiteNavLink("docs", "Docs")}
-              {renderSiteNavLink("download", "Download")}
+              {renderSiteNavLink("docs", "Docs", "coming soon")}
+              {renderSiteNavLink("download", "Download", "coming soon")}
               {renderSiteNavLink(
                 "marketplace",
                 "Templates",
+                "",
                 "ml-1.5 border-l border-line pl-1.5",
               )}
             </ul>

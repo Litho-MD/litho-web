@@ -16,6 +16,41 @@ interface ArtPreset {
 }
 
 const PRESETS: readonly ArtPreset[] = [
+    {
+    name: "IRIS",
+    render(ctx, w, h, t, ink, accent) {
+      // Concentric harmonic aperture & litho plate rosette
+      const rings = 22;
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const maxR = Math.min(w, h) * 0.41;
+
+      for (let ring = 1; ring <= rings; ring += 1) {
+        const frac = ring / rings;
+        const pts = 84;
+        const isAccentRing = ring === 8 || ring === 16;
+
+        ctx.beginPath();
+        for (let i = 0; i <= pts; i += 1) {
+          const theta = (i / pts) * Math.PI * 2;
+          const mod =
+            1 +
+            0.14 * Math.sin(theta * 5 + t * 0.7 + frac * 4.5) +
+            0.07 * Math.cos(theta * 9 - t * 0.5);
+          const r = frac * maxR * mod;
+          const x = cx + Math.cos(theta) * r;
+          const y = cy + Math.sin(theta) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = isAccentRing ? accent : ink;
+        ctx.globalAlpha = isAccentRing ? 0.75 : 0.14 + frac * 0.22;
+        ctx.lineWidth = isAccentRing ? 1.15 : 0.8;
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    },
+  },
   {
     name: "FOLIO",
     render(ctx, w, h, t, ink, accent) {
@@ -88,41 +123,6 @@ const PRESETS: readonly ArtPreset[] = [
           : Math.max(0.07, (z3 + 1.1) * 0.34);
         ctx.fillStyle = highlight ? accent : ink;
         ctx.fillRect(px, py, highlight ? 1.7 : 1.1, highlight ? 1.7 : 1.1);
-      }
-      ctx.globalAlpha = 1;
-    },
-  },
-  {
-    name: "IRIS",
-    render(ctx, w, h, t, ink, accent) {
-      // Concentric harmonic aperture & litho plate rosette
-      const rings = 22;
-      const cx = w * 0.5;
-      const cy = h * 0.5;
-      const maxR = Math.min(w, h) * 0.41;
-
-      for (let ring = 1; ring <= rings; ring += 1) {
-        const frac = ring / rings;
-        const pts = 84;
-        const isAccentRing = ring === 8 || ring === 16;
-
-        ctx.beginPath();
-        for (let i = 0; i <= pts; i += 1) {
-          const theta = (i / pts) * Math.PI * 2;
-          const mod =
-            1 +
-            0.14 * Math.sin(theta * 5 + t * 0.7 + frac * 4.5) +
-            0.07 * Math.cos(theta * 9 - t * 0.5);
-          const r = frac * maxR * mod;
-          const x = cx + Math.cos(theta) * r;
-          const y = cy + Math.sin(theta) * r;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = isAccentRing ? accent : ink;
-        ctx.globalAlpha = isAccentRing ? 0.75 : 0.14 + frac * 0.22;
-        ctx.lineWidth = isAccentRing ? 1.15 : 0.8;
-        ctx.stroke();
       }
       ctx.globalAlpha = 1;
     },
