@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 128" width="360" height="128" role="img" aria-label="Litho">
+  <defs>
+    <linearGradient id="wmd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF8F3"/>
+      <stop offset="100%" stop-color="#ECE7DC"/>
+    </linearGradient>
+    <linearGradient id="wmd-verm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E65232"/>
+      <stop offset="100%" stop-color="#CC391B"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8, 8) scale(0.21875)">
+    <rect x="16" y="16" width="480" height="480" fill="url(#wmd-bg)"/>
+    <rect x="17.5" y="17.5" width="477" height="477" fill="none" stroke="#14161A" stroke-opacity="0.12" stroke-width="3"/>
+    <rect x="138" y="116" width="86" height="80" fill="url(#wmd-verm)"/>
+    <rect x="138" y="214" width="86" height="80" fill="#14161A"/>
+    <path d="M 138 312 H 342 L 384 354 V 396 H 138 Z" fill="#14161A"/>
+  </g>
+  <text x="148" y="92" fill="#F2F1EE" font-family="'Archivo', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="80" font-weight="700" letter-spacing="-2.5">Litho</text>
+</svg>

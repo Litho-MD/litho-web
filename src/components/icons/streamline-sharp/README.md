@@ -1,4 +1,17 @@
-# Streamline Sharp icons
+<p align="center">
+  <img src="https://lithomd.tech/litho-icon.svg" alt="Litho" width="88">
+</p>
+
+<h1 align="center">Streamline Sharp icons</h1>
+
+<p align="center">
+  <strong>Write Markdown. Publish LaTeX-grade PDFs.</strong><br />
+  <a href="https://lithomd.tech">Website</a> ·
+  <a href="https://docs.lithomd.tech">Docs</a> ·
+  <a href="https://editor.lithomd.tech">Editor</a> ·
+  <a href="https://download.lithomd.tech">Download</a> ·
+  <a href="https://marketplace.lithomd.tech">Marketplace</a>
+</p>
 
 Icons are the Streamline Sharp set from https://www.shadcn.io/icons/streamline-sharp,
 licensed CC BY 4.0. Credit: Icons by Streamline, CC BY 4.0.

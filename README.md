@@ -1,4 +1,19 @@
-# litho-web
+<p align="center">
+  <img src="https://lithomd.tech/litho-icon.svg" alt="Litho" width="88">
+</p>
+
+<h1 align="center">litho-web</h1>
+
+<p align="center">
+  <strong>Write Markdown. Publish LaTeX-grade PDFs.</strong><br />
+  <a href="https://lithomd.tech">Website</a> ·
+  <a href="https://docs.lithomd.tech">Docs</a> ·
+  <a href="https://editor.lithomd.tech">Editor</a> ·
+  <a href="https://download.lithomd.tech">Download</a> ·
+  <a href="https://marketplace.lithomd.tech">Marketplace</a>
+</p>
+
+![Screenshot 1](https://raw.githubusercontent.com/Litho-MD/litho-web/main/screenshots/screenshot_1.png)
 
 Unified Next.js 16 web application for **Litho** serving five domains from one Vercel project via hostname routing (`src/proxy.ts`):
 
