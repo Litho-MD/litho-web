@@ -1,29 +1,32 @@
 <p align="center">
-  <img src="https://lithomd.tech/litho-icon.svg" alt="Litho" width="88">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/banner.svg?title=litho-web&amp;tagline=Docs%20%C2%B7%20Editor%20%C2%B7%20Downloads%20%C2%B7%20Marketplace&amp;kicker=WEB&amp;theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://lithomd.tech/api/svg/banner.svg?title=litho-web&amp;tagline=Docs%20%C2%B7%20Editor%20%C2%B7%20Downloads%20%C2%B7%20Marketplace&amp;kicker=WEB">
+    <img src="https://lithomd.tech/api/svg/banner.svg?title=litho-web&amp;tagline=Docs%20%C2%B7%20Editor%20%C2%B7%20Downloads%20%C2%B7%20Marketplace&amp;kicker=WEB" alt="litho-web — Docs, Editor, Downloads, and Marketplace">
+  </picture>
 </p>
-
-<h1 align="center">litho-web</h1>
 
 <p align="center">
-  <strong>Write Markdown. Publish LaTeX-grade PDFs.</strong><br />
-  <a href="https://lithomd.tech">Website</a> ·
-  <a href="https://docs.lithomd.tech">Docs</a> ·
-  <a href="https://editor.lithomd.tech">Editor</a> ·
-  <a href="https://download.lithomd.tech">Download</a> ·
-  <a href="https://marketplace.lithomd.tech">Marketplace</a>
+  <a href="https://lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Website&amp;num=01&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Website&amp;num=01" alt="Litho Website"></picture></a>
+  <a href="https://docs.lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Docs&amp;num=02&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Docs&amp;num=02" alt="Litho Docs"></picture></a>
+  <a href="https://editor.lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Editor&amp;num=03&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Editor&amp;num=03" alt="Litho Editor"></picture></a>
+  <a href="https://download.lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Download&amp;num=04&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Download&amp;num=04" alt="Litho Download"></picture></a>
+  <a href="https://marketplace.lithomd.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="https://lithomd.tech/api/svg/button.svg?label=Marketplace&amp;num=05&amp;theme=dark"><img src="https://lithomd.tech/api/svg/button.svg?label=Marketplace&amp;num=05" alt="Litho Marketplace"></picture></a>
 </p>
-
-![Screenshot 1](https://raw.githubusercontent.com/Litho-MD/litho-web/main/screenshots/screenshot_1.png)
 
 Unified Next.js 16 web application for **Litho** serving five domains from one Vercel project via hostname routing (`src/proxy.ts`):
 
-| Domain | Internal Route | Role |
-| :--- | :--- | :--- |
-| `lithomd.tech` | `/` | Home & overview |
-| `docs.lithomd.tech` | `/docs` | Documentation |
-| `editor.lithomd.tech` | `/editor` | Web editor & XMP source extractor |
-| `download.lithomd.tech` | `/download` | Desktop download (coming soon) |
-| `marketplace.lithomd.tech` | `/marketplace` | Template catalog |
+| Domain                     | Internal Route | Role                              |
+| :------------------------- | :------------- | :-------------------------------- |
+| `lithomd.tech`             | `/`            | Home & overview                   |
+| `docs.lithomd.tech`        | `/docs`        | Documentation                     |
+| `editor.lithomd.tech`      | `/editor`      | Web editor & XMP source extractor |
+| `download.lithomd.tech`    | `/download`    | Desktop download (coming soon)    |
+| `marketplace.lithomd.tech` | `/marketplace` | Template catalog                  |
+
+## Screenshot
+
+![Screenshot 1](https://github.com/Litho-MD/litho-web/blob/main/screenshorts/screenshot_1.png?raw=true)
 
 ## Development
 
@@ -47,5 +50,6 @@ Visit `http://localhost:3000` (path links `/docs`, `/editor`, `/download`, `/mar
 
 ## Credits
 
-Icons by Streamline, CC BY 4.0 ([Streamline Sharp via shadcn.io](https://www.shadcn.io/icons/streamline-sharp)).
-Icon components live in `src/components/icons/streamline-sharp/` and need no runtime icon package.
+Icons: [Streamline Sharp](https://www.shadcn.io/icons/streamline-sharp), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Design inspiration: [Artcraft](https://getartcraft.com).
