@@ -49,7 +49,7 @@ export function TemplatePreviewGallery({
             aria-hidden={index > 0 ? true : undefined}
             loading="lazy"
             decoding="async"
-            className={`template-preview-frame${index === activeIndex ? " template-preview-frame-selected" : ""}`}
+            className={`template-preview-frame${index === 0 ? " template-preview-frame-active" : ""}${index === activeIndex ? " template-preview-frame-selected" : ""}`}
           />
         </Fragment>
       ))}
